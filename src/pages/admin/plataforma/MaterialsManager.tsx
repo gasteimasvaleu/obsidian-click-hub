@@ -413,7 +413,7 @@ export default function MaterialsManager() {
                 onRemove={() =>
                   setFormData({ ...formData, file_url: "", file_type: "" })
                 }
-                maxSizeMB={20}
+                maxSizeMB={50}
               />
 
               <div className="flex justify-end gap-2">
