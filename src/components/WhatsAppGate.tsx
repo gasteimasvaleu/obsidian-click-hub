@@ -30,6 +30,13 @@ export function WhatsAppGate({ children }: { children: ReactNode }) {
     return () => { alive = false; };
   }, [user]);
 
+  useEffect(() => {
+    if (status !== "needed") return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
+  }, [status]);
+
   if (status === "ok") return <>{children}</>;
   if (status === "checking") {
     return <div className="min-h-screen bg-background flex items-center justify-center"><div className="text-primary text-xl">Carregando...</div></div>;
@@ -48,7 +55,9 @@ export function WhatsAppGate({ children }: { children: ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4">
+    <>
+    <div aria-hidden="true" {...({ inert: "" } as Record<string, string>)}>{children}</div>
+    <div className="fixed inset-0 z-[9998] flex items-center justify-center bg-black/40 px-4 backdrop-blur-sm">
       <form onSubmit={save} className="w-full max-w-md">
         <BubbleSection title="Qual o seu WhatsApp?" as="h1">
           <label htmlFor="whatsapp" className="mb-2 block text-sm font-semibold">WhatsApp com DDD</label>
@@ -65,5 +74,6 @@ export function WhatsAppGate({ children }: { children: ReactNode }) {
         </BubbleSection>
       </form>
     </div>
+    </>
   );
 }
