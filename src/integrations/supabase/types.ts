@@ -25,6 +25,7 @@ export type Database = {
           name: string
           testament: string
         }
+        ComputedFields: never
         Insert: {
           abbrev: string
           book_order: number
@@ -55,6 +56,7 @@ export type Database = {
           id: string
           verses_count: number
         }
+        ComputedFields: never
         Insert: {
           book_id: string
           chapter_number: number
@@ -90,6 +92,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           audience?: string
           created_at?: string
@@ -121,6 +124,7 @@ export type Database = {
           study_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -156,6 +160,7 @@ export type Database = {
           theological_comment: string | null
           verse_number: number
         }
+        ComputedFields: never
         Insert: {
           chapter_id: string
           created_at?: string | null
@@ -194,6 +199,7 @@ export type Database = {
           image_url: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           available?: boolean
           category?: string
@@ -226,6 +232,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -257,6 +264,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -289,6 +297,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -323,6 +332,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           available?: boolean | null
           banner_desktop?: string | null
@@ -377,6 +387,7 @@ export type Database = {
           video_desktop: string | null
           video_mobile: string | null
         }
+        ComputedFields: never
         Insert: {
           available?: boolean | null
           banner_desktop?: string | null
@@ -433,6 +444,7 @@ export type Database = {
           verse_start: number
           verse_text: string
         }
+        ComputedFields: never
         Insert: {
           available?: boolean | null
           book_name: string
@@ -478,15 +490,16 @@ export type Database = {
           color: string
           created_at: string
           date: string
-          readings: Json
+          readings: NonNullable<Json>
           reflection: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
           date: string
-          readings?: Json
+          readings?: NonNullable<Json>
           reflection?: string | null
           title: string
         }
@@ -494,7 +507,7 @@ export type Database = {
           color?: string
           created_at?: string
           date?: string
-          readings?: Json
+          readings?: NonNullable<Json>
           reflection?: string | null
           title?: string
         }
@@ -516,6 +529,7 @@ export type Database = {
           updated_at: string | null
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           available?: boolean | null
           content_type?: string
@@ -555,6 +569,7 @@ export type Database = {
           lesson_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -573,7 +588,7 @@ export type Database = {
         Row: {
           available: boolean | null
           color: string
-          content_json: Json
+          content_json: NonNullable<Json>
           created_at: string | null
           description: string
           difficulty: string
@@ -583,10 +598,11 @@ export type Database = {
           type: Database["public"]["Enums"]["game_type"]
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           available?: boolean | null
           color: string
-          content_json: Json
+          content_json: NonNullable<Json>
           created_at?: string | null
           description: string
           difficulty: string
@@ -599,7 +615,7 @@ export type Database = {
         Update: {
           available?: boolean | null
           color?: string
-          content_json?: Json
+          content_json?: NonNullable<Json>
           created_at?: string | null
           description?: string
           difficulty?: string
@@ -621,6 +637,7 @@ export type Database = {
           link_to: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           available?: boolean
           created_at?: string
@@ -652,6 +669,7 @@ export type Database = {
           lesson_id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_order?: number
@@ -698,6 +716,7 @@ export type Database = {
           video_source: string | null
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           available?: boolean | null
           created_at?: string
@@ -749,6 +768,7 @@ export type Database = {
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           available?: boolean | null
           course_id: string
@@ -787,6 +807,7 @@ export type Database = {
           updated_at: string | null
           value: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -815,6 +836,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           available?: boolean | null
           category: string
@@ -849,6 +871,7 @@ export type Database = {
           phone: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string | null
@@ -876,6 +899,7 @@ export type Database = {
           mystery_set: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           id?: string
@@ -900,6 +924,7 @@ export type Database = {
           is_active: boolean
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -938,6 +963,7 @@ export type Database = {
           whatsapp_optin: boolean | null
           whatsapp_optin_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email: string
@@ -987,6 +1013,7 @@ export type Database = {
           testimonial: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           audio_url?: string | null
@@ -1023,6 +1050,7 @@ export type Database = {
           points_earned: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           activity_id?: string | null
           activity_title?: string | null
@@ -1058,6 +1086,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           badge_type: string
           earned_at?: string
@@ -1091,6 +1120,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           colored_image_url: string
           created_at?: string
@@ -1139,6 +1169,7 @@ export type Database = {
           user_id: string
           user_notes: string | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string | null
@@ -1176,6 +1207,7 @@ export type Database = {
           prayer_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -1205,6 +1237,7 @@ export type Database = {
           user_id: string
           verse_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -1235,6 +1268,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content_id: string
           content_type: string
@@ -1276,6 +1310,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bible_chapters_read?: number | null
           coloring_completed?: number
@@ -1325,6 +1360,7 @@ export type Database = {
           read_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           chapter_id: string
           id?: string
@@ -1354,6 +1390,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -1377,6 +1414,7 @@ export type Database = {
           user_id: string
           verse_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -1408,9 +1446,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      expire_overdue_subscriptions: { Args: never; Returns: undefined }
+      expire_overdue_subscriptions: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       get_random_verse: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           book_name: string
           chapter: number
