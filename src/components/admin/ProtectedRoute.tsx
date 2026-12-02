@@ -2,6 +2,7 @@ import { ReactNode, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
+import { WhatsAppGate } from '@/components/WhatsAppGate';
 
 interface ProtectedRouteProps {
   children: ReactNode;
@@ -35,5 +36,5 @@ export const ProtectedRoute = ({ children, requireAdmin = false }: ProtectedRout
     return null;
   }
 
-  return requireAdmin ? <div className="min-h-screen bg-background text-foreground">{children}</div> : <>{children}</>;
+  return requireAdmin ? <div className="min-h-screen bg-background text-foreground">{children}</div> : <WhatsAppGate>{children}</WhatsAppGate>;
 };

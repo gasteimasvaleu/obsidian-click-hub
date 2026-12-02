@@ -1466,6 +1466,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      my_phone_status: { Args: Record<PropertyKey, never>; Returns: boolean }
       update_my_whatsapp: {
         Args: { _optin?: boolean; _phone?: string }
         Returns: undefined
