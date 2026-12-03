@@ -7,6 +7,7 @@
 - Ao tocar numa figurinha liberada: card com a imagem grande, uma história curta e o dia de festa do santo.
 - Contador "12 de 30 figurinhas" no topo da aba.
 - Ganho automático com base no que o app já registra (terço, aulas, quizzes, devocionais, dias seguidos).
+- Quando ganhar uma figurinha, ela aparece na tela em qualquer página: surge girando e crescendo do centro, com brilho e confete colorido, o nome do santo e os botões "Ver no álbum" e "Continuar". Se ganhar várias de uma vez, elas aparecem uma depois da outra.
 
 ## 2. Nova página "Primeira Comunhão e Crisma"
 - Página no menu Mais, com vídeo de topo e duas trilhas em SPLIT_BAR: Primeira Comunhão | Crisma.
@@ -32,7 +33,7 @@
 3. Primeira Comunhão e Crisma
 
 ## Detalhes técnicos
-- Figurinhas: catálogo fixo em `src/lib/figurinhas/` (id, santo, regra de desbloqueio), regras testadas com vitest; tabela `user_stickers` (user_id, sticker_id, unlocked_at; RLS própria) preenchida ao abrir a aba, comparando com user_progress, rosary_sessions, free_lesson_views/progresso de aulas e quizzes. Imagens 2D geradas e salvas em `src/assets/figurinhas/`.
+- Figurinhas: catálogo fixo em `src/lib/figurinhas/` (id, santo, regra de desbloqueio), regras testadas com vitest; tabela `user_stickers` (user_id, sticker_id, unlocked_at; RLS própria) preenchida ao abrir a aba, comparando com user_progress, rosary_sessions, free_lesson_views/progresso de aulas e quizzes. Verificação logo após o terço, aula, quiz ou devocional terminar (não só ao abrir a aba); revelação global montada no layout protegido, animação com framer-motion e confete com canvas-confetti, respeitando prefers-reduced-motion. Imagens 2D geradas e salvas em `src/assets/figurinhas/`.
 - Sacramentos: rota `/sacramentos`, conteúdo em `src/lib/sacramentos/` (TS), tabela `sacrament_progress` (user_id, track, step, quiz_score, completed_at; RLS própria); certificado reaproveita o gerador atual.
 - Calendário: `src/lib/liturgia/calendario.ts` (cálculo da Páscoa, Advento, Quaresma, tempo comum, cor do dia) com testes; a cor real vem de `daily_liturgy` quando já em cache; Coroa do Advento guarda as velas acesas em tabela `advent_wreath` (user_id, year, week).
 - Itens novos no menu Mais com imagens 2D, seguindo o padrão visual (BubbleSection, SPLIT_BAR, container max-w-[58rem]).
