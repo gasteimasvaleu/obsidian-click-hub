@@ -33,6 +33,8 @@ export const ChatInterface = ({ open, onClose }: ChatInterfaceProps) => {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [viewportHeight, setViewportHeight] = useState<number | null>(null);
+  const [viewportTop, setViewportTop] = useState(0);
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
   const { toast } = useToast();
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -54,7 +56,10 @@ export const ChatInterface = ({ open, onClose }: ChatInterfaceProps) => {
 
     const getViewportHeight = () => window.visualViewport?.height ?? window.innerHeight;
     const updateViewportHeight = () => {
+      const vvp = window.visualViewport;
       setViewportHeight(getViewportHeight());
+      setViewportTop(vvp?.offsetTop ?? 0);
+      setKeyboardOpen(vvp ? window.innerHeight - vvp.height > 150 : false);
     };
 
     updateViewportHeight();
@@ -187,8 +192,9 @@ export const ChatInterface = ({ open, onClose }: ChatInterfaceProps) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col bg-black/60 backdrop-blur-sm"
+      className={`fixed left-0 right-0 ${keyboardOpen ? "z-[60]" : "z-50"} flex flex-col bg-black/60 backdrop-blur-sm`}
       style={{
+        top: `${viewportTop}px`,
         height: viewportHeight ? `${viewportHeight}px` : "100dvh",
       }}
     >
@@ -197,7 +203,7 @@ export const ChatInterface = ({ open, onClose }: ChatInterfaceProps) => {
         className="flex flex-1 flex-col min-h-0 p-3"
         style={{
           paddingTop: "calc(env(safe-area-inset-top, 0px) + 0.75rem)",
-          paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 5.5rem)",
+          paddingBottom: keyboardOpen ? "0.75rem" : "calc(env(safe-area-inset-bottom, 0px) + 5.5rem)",
         }}
       >
         {/* Card */}
