@@ -12,6 +12,7 @@ import { MYSTERIES, MYSTERY_SET_NAMES, PRAYERS, mysteryForDay } from "@/lib/terc
 import { SEQUENCE } from "@/lib/terco/sequence";
 import { toast } from "sonner";
 import tercoTopoVideo from "@/assets/terco/terco-topo.mp4.asset.json";
+import { checkStickers } from "@/lib/figurinhas/imagens";
 
 const RosaryScene = lazy(() => import("@/components/terco/RosaryScene"));
 
@@ -82,6 +83,7 @@ const Terco = () => {
       const { error } = await supabase.from("rosary_sessions" as any).insert({ user_id: user.id, mystery_set: set } as any);
       if (error) toast.error("Não foi possível salvar no histórico");
       qc.invalidateQueries({ queryKey: ["rosary_sessions"] });
+      checkStickers();
     }
   };
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
+import { checkStickers } from '@/lib/figurinhas/imagens';
 
 interface UserProgress {
   total_points: number;
@@ -145,6 +146,7 @@ export const useUserProgress = () => {
       console.error('Error updating progress:', error);
     } else {
       setProgress({ ...progress, ...updates });
+      checkStickers();
       checkBadges(updates);
     }
   };

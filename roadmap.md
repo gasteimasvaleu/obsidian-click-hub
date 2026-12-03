@@ -1,5 +1,15 @@
 # Roadmap
 
+## Calendário, Figurinhas e Sacramentos (dez/2026)
+- [x] Calendário litúrgico, faixa do tempo na home e Liturgia, Coroa do Advento, Presépio, Quaresma, Via-Sacra
+- [x] Aba Figurinhas (30 santos) com revelação animada e confete
+- [x] Página Primeira Comunhão e Crisma com quizzes e certificado
+- [ ] (usuário) Enviar vídeo de topo para a página Comunhão e Crisma
+- [ ] (usuário) Revisar textos e quizzes da Primeira Comunhão/Crisma e histórias dos santos
+- [ ] (usuário) Publicar build Web no Appflow, canal Production
+
+# Roadmap
+
 Tudo verificado no repositório: iPhone 1.3 (build 37) e Android 2.2.4 (código 9) já estão no GitHub.
 
 - [ ] (usuário) AppFlow: build iOS do commit mais novo → conferir que reporta 1.3 / build 37 → TestFlight → submeter para revisão

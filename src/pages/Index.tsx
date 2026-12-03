@@ -1,3 +1,4 @@
+import { LiturgicalBanner } from "@/components/liturgia/LiturgicalBanner";
 import { BubbleTitleText } from "@/components/ui/bubble-title-text";
 import homeVideo from "@/assets/home_intro_video.mp4.asset.json";
 import { useNavigate } from "react-router-dom";
@@ -97,6 +98,8 @@ const Index = () => {
           />
           </div>
         </div>
+
+        <LiturgicalBanner className="mb-6" />
 
         <Button
           variant="ghost"

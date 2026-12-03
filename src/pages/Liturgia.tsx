@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
@@ -9,11 +10,25 @@ import { GlassCard } from "@/components/GlassCard";
 import liturgiaTopoVideo from "@/assets/liturgia/liturgia-topo.mp4.asset.json";
 import { supabase } from "@/integrations/supabase/client";
 import { colorSwatch, isoDate, normalizeReadings, shiftDate } from "@/lib/liturgia/normalize";
+import { diaLiturgico } from "@/lib/liturgia/calendario";
+import { LiturgicalBanner } from "@/components/liturgia/LiturgicalBanner";
+import { LiturgicalCalendar } from "@/components/liturgia/LiturgicalCalendar";
+import { AdventWreath } from "@/components/liturgia/AdventWreath";
+import { Presepio } from "@/components/liturgia/Presepio";
+import { Quaresma } from "@/components/liturgia/Quaresma";
+import { ViaSacra } from "@/components/liturgia/ViaSacra";
 
 const today = isoDate(new Date());
 
 const Liturgia = () => {
   const [date, setDate] = useState(today);
+  const [params, setParams] = useSearchParams();
+  const tempoHoje = diaLiturgico(new Date()).tempo;
+  const especial = ({ Advento: AdventWreath, Natal: Presepio, Quaresma, "Semana Santa": ViaSacra } as Record<string, () => JSX.Element>)[tempoHoje];
+  const abas = [["leituras", "Leituras"], ["calendario", "Calendário"], ...(especial ? [["tempo", tempoHoje]] : [])];
+  const aba = abas.some(([k]) => k === params.get("aba")) ? params.get("aba")! : "leituras";
+  const setAba = (k: string) => setParams((p) => { const n = new URLSearchParams(p); n.set("aba", k); return n; }, { replace: true });
+  const Especial = especial;
   const [tab, setTab] = useState("evangelho");
   const { data, isLoading, error } = useQuery({
     queryKey: ["liturgia", date],
@@ -42,6 +57,19 @@ const Liturgia = () => {
         </GlassCard>
         <SectionHeader title="Liturgia Diária" description="As leituras da Missa de cada dia" />
 
+        <LiturgicalBanner className="mb-4" />
+        <div className={`${SPLIT_BAR} mb-6`} role="tablist">
+          {abas.map(([k, l]) => (
+            <button key={k} type="button" role="tab" aria-selected={aba === k} onClick={() => setAba(k)}
+              className={`flex flex-1 items-center justify-center py-3 text-xs font-semibold transition-colors sm:text-sm ${aba === k ? "bg-primary text-primary-foreground" : "text-foreground"}`}>
+              {l}
+            </button>
+          ))}
+        </div>
+
+        {aba === "calendario" && <LiturgicalCalendar onOpenDay={(d) => { setDate(d); setAba("leituras"); }} />}
+        {aba === "tempo" && Especial && <Especial />}
+        {aba === "leituras" && (<>
         <div className="mb-4 flex items-center justify-between">
           <ArrowNavButton direction="left" label="Dia anterior" disabled={daysFromToday <= -7} onClick={() => setDate(shiftDate(date, -1))} />
           <ArrowNavButton direction="right" label="Próximo dia" disabled={daysFromToday >= 7} onClick={() => setDate(shiftDate(date, 1))} />
@@ -88,6 +116,7 @@ const Liturgia = () => {
             )}
           </>
         )}
+        </>)}
       </div>
     </div>
   );

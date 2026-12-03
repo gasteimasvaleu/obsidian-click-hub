@@ -8,7 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import { Trophy, Star, Target, Activity, LogOut, Camera, BookOpen, StickyNote, Trash2, Lock, Crown, Pencil, Loader2 } from 'lucide-react';
+import { Trophy, Star, Target, Activity, LogOut, Camera, BookOpen, StickyNote, Trash2, Lock, Crown, Pencil, Loader2, Sparkles } from 'lucide-react';
 import { useSubscription } from '@/hooks/useSubscription';
 import { APP_BUNDLE_VERSION } from '@/lib/revenuecat';
 import { Paywall } from '@/components/Paywall';
@@ -32,6 +32,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { FuturisticNavbar } from '@/components/FuturisticNavbar';
 import { BubbleSection, SPLIT_BAR } from '@/components/ui/bubble-section';
+import { StickerAlbum } from '@/components/figurinhas/StickerAlbum';
 
 const Profile = () => {
   const { user, loading: authLoading, signOut } = useAuth();
@@ -311,10 +312,11 @@ const Profile = () => {
         </BubbleSection>
 
         <BubbleSection title="Minha jornada" className="relative z-10">
-          <Tabs defaultValue="badges">
+          <Tabs defaultValue={new URLSearchParams(window.location.search).get('aba') === 'figurinhas' ? 'figurinhas' : 'badges'}>
             <TabsList className={`${SPLIT_BAR} !h-auto p-0`}>
               {[
                 { v: 'badges', l: 'Conquistas', i: Trophy },
+                { v: 'figurinhas', l: 'Figurinhas', i: Sparkles },
                 { v: 'activities', l: 'Atividades', i: Activity },
                 { v: 'devotionals', l: 'Devocionais', i: BookOpen },
                 { v: 'notes', l: 'Anotações', i: StickyNote },
@@ -329,6 +331,9 @@ const Profile = () => {
                 </TabsTrigger>
               ))}
             </TabsList>
+              <TabsContent value="figurinhas" className="mt-4">
+                <StickerAlbum />
+              </TabsContent>
               <TabsContent value="badges" className="mt-4">
                 {badges.length === 0 ? (
                   <p className="text-center text-muted-foreground py-8">

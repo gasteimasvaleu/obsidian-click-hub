@@ -1,4 +1,5 @@
 import { stripEmoji } from "@/lib/stripEmoji";
+import { checkStickers } from "@/lib/figurinhas/imagens";
 import { BubbleTitleText } from "@/components/ui/bubble-title-text";
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
 import { useState, useEffect } from "react";
@@ -145,6 +146,7 @@ export default function DailyDevotionalPage() {
       queryClient.invalidateQueries({ queryKey: ['devotional-progress'] });
       queryClient.invalidateQueries({ queryKey: ['user-progress'] });
       toast.success('Devocional concluído! +10 pontos');
+      checkStickers();
     }
   });
 
