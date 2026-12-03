@@ -14,6 +14,31 @@ export type Database = {
   }
   public: {
     Tables: {
+      advent_wreath: {
+        Row: {
+          id: string
+          lit_at: string
+          user_id: string
+          week: number
+          year: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          lit_at?: string
+          user_id: string
+          week: number
+          year: number
+        }
+        Update: {
+          id?: string
+          lit_at?: string
+          user_id?: string
+          week?: number
+          year?: number
+        }
+        Relationships: []
+      }
       bible_books: {
         Row: {
           abbrev: string
@@ -914,6 +939,34 @@ export type Database = {
         }
         Relationships: []
       }
+      sacrament_progress: {
+        Row: {
+          completed_at: string
+          id: string
+          quiz_score: number
+          step: number
+          track: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string
+          id?: string
+          quiz_score?: number
+          step: number
+          track: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string
+          id?: string
+          quiz_score?: number
+          step?: number
+          track?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       story_thumbnails: {
         Row: {
           category: string
@@ -1401,6 +1454,31 @@ export type Database = {
           created_at?: string | null
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_stickers: {
+        Row: {
+          id: string
+          seen: boolean
+          sticker_id: string
+          unlocked_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          seen?: boolean
+          sticker_id: string
+          unlocked_at?: string
+          user_id: string
+        }
+        Update: {
+          id?: string
+          seen?: boolean
+          sticker_id?: string
+          unlocked_at?: string
           user_id?: string
         }
         Relationships: []
