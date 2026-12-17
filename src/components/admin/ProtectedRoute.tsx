@@ -37,5 +37,5 @@ export const ProtectedRoute = ({ children, requireAdmin = false }: ProtectedRout
     return null;
   }
 
-  return requireAdmin ? <div className="min-h-screen bg-background text-foreground">{children}</div> : <WhatsAppGate>{children}<StickerReveal /></WhatsAppGate>;
+  return requireAdmin ? <div className="min-h-screen bg-background text-foreground">{children}</div> : <WhatsAppGate afterGate={<StickerReveal />}>{children}</WhatsAppGate>;
 };

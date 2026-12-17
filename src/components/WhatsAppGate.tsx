@@ -9,7 +9,8 @@ import { isValidPhone, maskPhone, normalizePhone } from "@/lib/whatsapp/phone";
 type Status = "checking" | "needed" | "ok";
 
 /** Pede o WhatsApp antes de liberar as telas, se o usuário ainda não tiver telefone. */
-export function WhatsAppGate({ children }: { children: ReactNode }) {
+/** `afterGate` só aparece depois que o telefone existe, fora da área bloqueada (ex.: figurinha nova). */
+export function WhatsAppGate({ children, afterGate }: { children: ReactNode; afterGate?: ReactNode }) {
   const { user } = useAuth();
   const [status, setStatus] = useState<Status>("checking");
   const [value, setValue] = useState("");
@@ -37,7 +38,7 @@ export function WhatsAppGate({ children }: { children: ReactNode }) {
     return () => { document.body.style.overflow = prev; };
   }, [status]);
 
-  if (status === "ok") return <>{children}</>;
+  if (status === "ok") return <>{children}{afterGate}</>;
   if (status === "checking") {
     return <div className="min-h-screen bg-background flex items-center justify-center"><div className="text-primary text-xl">Carregando...</div></div>;
   }
