@@ -1,10 +1,13 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { decideAccess, fetchProject, type ProjectResult, saveForUser, saveOrphan } from "../_shared/assinatura.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
+
+const HANDLED_EVENTS = ["INITIAL_PURCHASE", "RENEWAL", "PRODUCT_CHANGE", "UNCANCELLATION", "CANCELLATION", "EXPIRATION"];
 
 function isAnonymousId(id: string): boolean {
   return id.startsWith("$RCAnonymousID:");
@@ -63,148 +66,47 @@ Deno.serve(async (req) => {
     );
 
     const resolvedUserId = resolveUserId(event);
-    const rawAppUserId = event.app_user_id;
-    const eventType = event.type;
-    const expirationAt = event.expiration_at_ms
-      ? new Date(event.expiration_at_ms).toISOString()
-      : null;
-    const productId = event.product_id;
-    const originalTransactionId = event.original_transaction_id ?? null;
+    console.log(`Processing: ${event.type} | store: ${event.store} | resolved: ${resolvedUserId} | product: ${event.product_id}`);
 
-    console.log(
-      `Processing: ${eventType} | raw: ${rawAppUserId} | resolved: ${resolvedUserId} | product: ${productId} | txn: ${originalTransactionId}`
-    );
-
-    let subscriptionStatus: string;
-    switch (eventType) {
-      case "INITIAL_PURCHASE":
-      case "RENEWAL":
-      case "PRODUCT_CHANGE":
-      case "UNCANCELLATION":
-        subscriptionStatus = "active";
-        break;
-      case "CANCELLATION":
-        subscriptionStatus = "cancelled";
-        break;
-      case "EXPIRATION":
-        subscriptionStatus = "expired";
-        break;
-      default:
-        console.log(`Unhandled event type: ${eventType}`);
-        return new Response(JSON.stringify({ ok: true }), {
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-    }
-
-    if (resolvedUserId) {
-      const { data: existingSub } = await supabase
-        .from("subscribers")
-        .select("id, product_source")
-        .eq("user_id", resolvedUserId)
-        .maybeSingle();
-
-      if (existingSub?.product_source === "vip") {
-        console.log(`Skipping VIP subscriber ${resolvedUserId}`);
-      } else if (existingSub) {
-        await supabase
-          .from("subscribers")
-          .update({
-            subscription_status: subscriptionStatus,
-            subscription_expires_at: expirationAt,
-            product_source: "revenuecat",
-            transaction_id: originalTransactionId,
-            updated_at: new Date().toISOString(),
-          })
-          .eq("id", existingSub.id);
-        console.log(`Updated subscriber for user ${resolvedUserId}`);
-      } else {
-        const { data: profile } = await supabase
-          .from("profiles")
-          .select("email, full_name")
-          .eq("id", resolvedUserId)
-          .maybeSingle();
-
-        if (profile) {
-          await supabase.from("subscribers").insert({
-            user_id: resolvedUserId,
-            email: profile.email,
-            full_name: profile.full_name,
-            subscription_status: subscriptionStatus,
-            subscription_expires_at: expirationAt,
-            product_source: "revenuecat",
-            transaction_id: originalTransactionId,
-          });
-          console.log(`Inserted subscriber for user ${resolvedUserId}`);
-        } else {
-          await upsertOrphanRecord(supabase, originalTransactionId, {
-            user_id: resolvedUserId,
-            subscription_status: subscriptionStatus,
-            subscription_expires_at: expirationAt,
-            product_source: "revenuecat",
-          });
-        }
-      }
-    } else {
-      console.log(`Anonymous purchase (${rawAppUserId}), creating orphan record`);
-      await upsertOrphanRecord(supabase, originalTransactionId, {
-        subscription_status: subscriptionStatus,
-        subscription_expires_at: expirationAt,
-        product_source: "revenuecat",
+    if (!HANDLED_EVENTS.includes(event.type)) {
+      console.log(`Unhandled event type: ${event.type}`);
+      return new Response(JSON.stringify({ ok: true }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+
+    const iosKey = Deno.env.get("REVENUECAT_SECRET_API_KEY_IOS");
+    const androidKey = Deno.env.get("REVENUECAT_SECRET_API_KEY_ANDROID");
+    const [ownKey, otherKey] = event.store === "PLAY_STORE" ? [androidKey, iosKey] : [iosKey, androidKey];
+    // An anonymous ID only exists in the project that sent the event.
+    const none: ProjectResult = { ok: true, best: null };
+    const [own, other] = await Promise.all([
+      fetchProject(resolvedUserId ?? event.app_user_id, ownKey),
+      resolvedUserId ? fetchProject(resolvedUserId, otherKey) : none,
+    ]);
+
+    const access = decideAccess(event, own, other, Date.now());
+    if (access === "retry") {
+      // Any status other than 200 makes RevenueCat deliver the event again.
+      return new Response(JSON.stringify({ error: "RevenueCat unavailable, retry later" }), {
+        status: 503,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const saved = resolvedUserId ? await saveForUser(supabase, resolvedUserId, access) : "no_user";
+    if (saved === "no_user") await saveOrphan(supabase, access, event.id);
+    console.log(`Result: ${saved} | ${access.status} until ${access.expiresAt} | ${access.source}`);
 
     return new Response(JSON.stringify({ ok: true }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error) {
     console.error("RevenueCat webhook error:", error);
-    const message = error instanceof Error ? error.message : "Unknown error";
+    const message = (error as { message?: string })?.message ?? "Unknown error";
     return new Response(JSON.stringify({ error: message }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
 });
-
-async function upsertOrphanRecord(
-  supabase: any,
-  originalTransactionId: string | null,
-  data: {
-    user_id?: string;
-    subscription_status: string;
-    subscription_expires_at: string | null;
-    product_source: string;
-  }
-) {
-  if (originalTransactionId) {
-    const { data: existing } = await supabase
-      .from("subscribers")
-      .select("id")
-      .eq("transaction_id", originalTransactionId)
-      .maybeSingle();
-
-    if (existing) {
-      await supabase
-        .from("subscribers")
-        .update({
-          ...data,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("id", existing.id);
-      console.log(`Updated orphan record for txn ${originalTransactionId}`);
-      return;
-    }
-  }
-
-  const { error } = await supabase.from("subscribers").insert({
-    email: `anonymous+${originalTransactionId ?? Date.now()}@revenuecat.local`,
-    ...data,
-    transaction_id: originalTransactionId,
-  });
-
-  if (error) {
-    console.error("Failed to insert orphan record:", error);
-  } else {
-    console.log(`Created orphan record for txn ${originalTransactionId}`);
-  }
-}
