@@ -6,7 +6,8 @@ import { useAuth } from "@/contexts/AuthContext";
 
 /**
  * Top bar: logo on the left, round menu button on the right that expands to the left.
- * Height = safe area + 3.25rem; PageContainer starts at safe area + 4rem (12px gap).
+ * Height = safe area + 3.25rem from the screen top; body already pads the safe area,
+ * so PageContainer's 4rem lands 12px below the bar.
  */
 export const FuturisticNavbar = (_props: { light?: boolean }) => {
   const { user, isAdmin, signOut } = useAuth();

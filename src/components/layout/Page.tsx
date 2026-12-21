@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Page body. Owns width, side margins and the distance from the top bar (set once here).
+ * The status-bar area is already padded by `body` (iOS contentInset 'never'), so the top is a plain 4rem.
  * Pages only add bottom spacing (pb-*) when they need more than the default,
  * which already clears the floating bottom menu and the iPhone safe area.
  * Not for full-screen chats, modals or the paywall.
@@ -11,7 +12,7 @@ export function PageContainer({ children, className }: { children: ReactNode; cl
   return (
     <main
       className={cn(
-        "mx-auto w-full max-w-4xl px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] pb-[calc(env(safe-area-inset-bottom)+7rem)]",
+        "mx-auto w-full max-w-4xl px-[13px] pt-16 pb-[calc(env(safe-area-inset-bottom)+6rem)]",
         className,
       )}
     >

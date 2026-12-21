@@ -4,7 +4,7 @@ import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 export const DevotionalSkeleton = () => (
   <div className="min-h-screen bg-background pb-24">
     <FuturisticNavbar />
-    <div className="mx-auto w-full max-w-4xl space-y-6 px-[13px] pt-[calc(env(safe-area-inset-top)+4rem)] pb-[calc(env(safe-area-inset-bottom)+7rem)]">
+    <div className="mx-auto w-full max-w-4xl space-y-6 px-[13px] pt-16 pb-[calc(env(safe-area-inset-bottom)+6rem)]">
       {/* Video banner */}
       <div className="flex justify-center w-full">
         <Skeleton className="w-full max-w-[500px] h-[200px] rounded-xl" />

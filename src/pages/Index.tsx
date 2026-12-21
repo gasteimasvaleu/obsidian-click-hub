@@ -75,7 +75,7 @@ const Index = () => {
   return (
     <div className="home-light min-h-screen bg-background text-foreground relative flex flex-col">
       <FuturisticNavbar light />
-      <PageContainer>
+      <PageContainer className="pb-0">
         <div className="flex justify-center pb-4">
           <div className="glass-panel relative w-full max-w-[500px] md:max-w-none overflow-hidden rounded-3xl">
           <video
@@ -143,7 +143,7 @@ const Index = () => {
                 key={action.title}
                 type="button"
                 onClick={action.action}
-                className={`glow-card ${color} relative ${isLast ? "min-h-[120px] items-start" : "h-[88px] items-center"} flex w-full ${onLight ? "text-foreground" : "text-feature-foreground"} transition-transform duration-200 active:scale-[0.98] ${index > 0 ? "-mt-4" : ""} rounded-t-3xl px-6 py-5 text-left`}
+                className={`glow-card ${color} relative ${isLast ? "items-start pb-[calc(env(safe-area-inset-bottom)+7rem)]" : "h-[88px] items-center"} flex w-full ${onLight ? "text-foreground" : "text-feature-foreground"} transition-transform duration-200 active:scale-[0.98] ${index > 0 ? "-mt-4" : ""} rounded-t-3xl px-6 py-5 text-left`}
                 style={{ zIndex: index + 1 }}
                 aria-label={`Abrir ${action.title}`}
               >

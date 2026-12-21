@@ -78,7 +78,7 @@ export function NavBar({ items, className }: NavBarProps) {
           "water-glass water-lens fixed inset-x-3 z-50 mx-auto max-w-md rounded-full",
           className,
         )}
-        style={{ bottom: 'calc(env(safe-area-inset-bottom) + 0.5rem)' }}
+        style={{ bottom: 'max(0.5rem, calc(env(safe-area-inset-bottom) - 0.75rem))' }}
       >
         <div className="grid h-16 grid-cols-5 items-center px-1">
           {items.map((item) => {
