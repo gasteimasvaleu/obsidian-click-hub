@@ -4,6 +4,7 @@ import { Icon3D, type Icon3DName } from "@/components/Icon3D";
 import { CylinderCarousel } from "@/components/ui/3d-cylinder-carousel";
 import { BubbleTitleText } from "@/components/ui/bubble-title-text";
 import homeVideo from "@/assets/home_intro_video.mp4.asset.json";
+import homePoster from "@/assets/home_intro_poster.webp";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
@@ -81,6 +82,7 @@ const Index = () => {
           <video
             ref={heroVideoRef}
             src={homeVideo.url}
+            poster={homePoster}
             className="block w-full max-h-[260px] object-contain md:max-h-none md:aspect-video md:object-cover"
             autoPlay muted playsInline
             onEnded={(e) => {

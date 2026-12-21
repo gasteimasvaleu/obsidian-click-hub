@@ -7,6 +7,8 @@ interface ResponsiveHeroBannerProps {
   bannerMobile?: string;
   videoDesktop?: string;
   videoMobile?: string;
+  /** Still picture (the first frame) shown until the video can play. */
+  poster?: string;
   useVideo?: boolean;
   title?: string;
   description?: string;
@@ -22,6 +24,7 @@ export function ResponsiveHeroBanner({
   bannerMobile,
   videoDesktop,
   videoMobile,
+  poster,
   useVideo = false,
   title,
   description,
@@ -64,6 +67,7 @@ export function ResponsiveHeroBanner({
         {showVideo ? (
           <video
             src={video}
+            poster={poster}
             autoPlay
             muted
             loop
