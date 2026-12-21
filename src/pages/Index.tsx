@@ -1,6 +1,7 @@
 import { LiturgicalBanner } from "@/components/liturgia/LiturgicalBanner";
 import { PageContainer } from "@/components/layout/Page";
 import { Icon3D, type Icon3DName } from "@/components/Icon3D";
+import { CylinderCarousel } from "@/components/ui/3d-cylinder-carousel";
 import { BubbleTitleText } from "@/components/ui/bubble-title-text";
 import homeVideo from "@/assets/home_intro_video.mp4.asset.json";
 import { useNavigate } from "react-router-dom";
@@ -13,6 +14,21 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
+
+/** Neighbours in the cylinder alternate a strong tone (white text) and a light one (dark text). */
+const features: { title: string; icon: Icon3DName; color: string; to: string }[] = [
+  { title: "Bíblia Interativa", icon: "biblia", color: "glow-vivid-blue", to: "/biblia" },
+  { title: "Estudo Bíblico", icon: "estudo-biblico", color: "glow-lime", to: "/estudo" },
+  { title: "Devocional Diário", icon: "devocional", color: "glow-vivid-purple", to: "/devocional" },
+  { title: "Orações", icon: "oracoes", color: "glow-yellow", to: "/oracoes" },
+  { title: "Bíbliafy", icon: "bibliafy", color: "glow-hot-pink", to: "/audiofy" },
+  { title: "Colorir", icon: "colorir", color: "glow-cyan", to: "/colorir" },
+  { title: "Amigo Divino", icon: "amigo-divino", color: "glow-vivid-red", to: "/amigodivino" },
+  { title: "Guia para Pais", icon: "guia-pais", color: "glow-orange", to: "/guia-pais" },
+  { title: "Games", icon: "games", color: "glow-electric-blue", to: "/games" },
+  { title: "Terço", icon: "terco", color: "glow-yellow", to: "/terco" },
+];
+const lightColors = ["glow-lime", "glow-yellow", "glow-cyan", "glow-orange"];
 
 const Index = () => {
   const navigate = useNavigate();
@@ -57,27 +73,10 @@ const Index = () => {
     action: () => navigate('/plataforma'),
   };
 
-  /** Cards alternate vivid colours by position (strong, then light), so neighbours never look alike. */
-  const cardColors = ["glow-vivid-blue", "glow-lime", "glow-vivid-purple", "glow-yellow", "glow-hot-pink", "glow-cyan", "glow-vivid-red", "glow-orange", "glow-electric-blue", "glow-lime"];
-  /** Light tones take dark text and a dark arrow circle. */
-  const lightColors = ["glow-lime", "glow-yellow", "glow-cyan", "glow-orange"];
-  const featureActions = [
-    { title: "Bíblia Interativa", icon: "biblia" as Icon3DName, action: () => navigate('/biblia') },
-    { title: "Estudo Bíblico", icon: "estudo-biblico" as Icon3DName, action: () => navigate('/estudo') },
-    { title: "Devocional Diário", icon: "devocional" as Icon3DName, action: () => navigate('/devocional') },
-    { title: "Orações", icon: "oracoes" as Icon3DName, action: () => navigate('/oracoes') },
-    { title: "Bíbliafy", icon: "bibliafy" as Icon3DName, action: () => navigate('/audiofy') },
-    { title: "Colorir", icon: "colorir" as Icon3DName, action: () => navigate('/colorir') },
-    { title: "Amigo Divino", icon: "amigo-divino" as Icon3DName, action: () => navigate('/amigodivino') },
-    { title: "Guia para Pais", icon: "guia-pais" as Icon3DName, action: () => navigate('/guia-pais') },
-    { title: "Games", icon: "games" as Icon3DName, action: () => navigate('/games') },
-    { title: "Terço", icon: "terco" as Icon3DName, action: () => navigate('/terco') },
-  ];
-
   return (
     <div className="home-light min-h-screen bg-background text-foreground relative flex flex-col">
       <FuturisticNavbar light />
-      <PageContainer className="pb-0">
+      <PageContainer>
         <div className="flex justify-center pb-4">
           <div className="glass-panel relative w-full max-w-[500px] md:max-w-none overflow-hidden rounded-3xl">
           <video
@@ -135,39 +134,28 @@ const Index = () => {
           </section>
         )}
 
-        <div className="-mx-[13px] overflow-hidden rounded-t-3xl sm:mx-0">
-          {featureActions.map((action, index) => {
-            const isLast = index === featureActions.length - 1;
-            const color = cardColors[index % cardColors.length];
+        <CylinderCarousel
+          label="Funções do app"
+          className="-mx-[13px] -mt-4"
+          stageClassName="h-[350px] md:h-[440px]"
+          onSelect={(i) => navigate(features[i].to)}
+          items={features.map(({ title, icon, color }) => {
             const onLight = lightColors.includes(color);
-            return (
-              <button
-                key={action.title}
-                type="button"
-                onClick={action.action}
-                className={`glow-card ${color} relative ${isLast ? "items-start pb-[calc(env(safe-area-inset-bottom)+7rem)]" : "h-[88px] items-center"} flex w-full ${onLight ? "text-foreground" : "text-feature-foreground"} transition-transform duration-200 active:scale-[0.98] ${index > 0 ? "-mt-4" : ""} rounded-t-3xl px-6 py-5 text-left`}
-                style={{ zIndex: index + 1 }}
-                aria-label={`Abrir ${action.title}`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/2 animate-shine motion-reduce:animate-none"
-                  style={{
-                    background: "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.35) 50%, transparent 100%)",
-                    animationDelay: `${1.2 + index * 0.5}s`,
-                  }}
-                />
-                <div className="flex min-w-0 flex-1 items-center gap-3">
-                  <Icon3D name={action.icon} className="drop-shadow-md" />
-                  <span className="truncate text-lg font-bold">{action.title}</span>
-                </div>
-                <span className={`ml-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border ${onLight ? "border-foreground/25 bg-white/45 text-foreground" : "border-feature-foreground/40 bg-feature-foreground/20 text-feature-foreground"}`}>
-                  <ArrowRight size={24} aria-hidden="true" />
+            return {
+              id: icon,
+              title,
+              thumb: <Icon3D name={icon} loading="eager" className="size-7" />,
+              card: (
+                <span className={`glow-card ${color} flex h-full w-full flex-col items-center rounded-[28px] px-4 pb-6 pt-5 ${onLight ? "text-foreground" : "text-feature-foreground"}`}>
+                  <span className="flex min-h-0 w-full flex-1 items-center justify-center">
+                    <Icon3D name={icon} loading="eager" className="h-full w-full drop-shadow-xl" />
+                  </span>
+                  <span className="mt-3 w-full text-balance text-center text-2xl font-extrabold leading-tight">{title}</span>
                 </span>
-              </button>
-            );
+              ),
+            };
           })}
-        </div>
+        />
       </PageContainer>
     </div>
   );

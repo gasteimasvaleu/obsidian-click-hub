@@ -48,13 +48,14 @@ function icon3DSrc(name: Icon3DName): string {
 }
 
 /** The app's 3D area icon. Everywhere else the app uses lucide icons. */
-export function Icon3D({ name, className }: { name: Icon3DName; className?: string }) {
+export function Icon3D({ name, className, loading = "lazy" }: { name: Icon3DName; className?: string; loading?: "lazy" | "eager" }) {
   return (
     <img
       src={icon3DSrc(name)}
       alt=""
       aria-hidden="true"
-      loading="lazy"
+      loading={loading}
+      draggable={false}
       width={40}
       height={40}
       className={cn("size-10 shrink-0 object-contain", className)}
