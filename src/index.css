@@ -36,6 +36,13 @@ All colors MUST be HSL.
     --glow-parents: 330 80% 45%;
     --glow-games: 95 75% 30%;
     --glow-community: 245 80% 55%;
+    /* Extra tones for the alternating Home cards (white bold text ≥3:1; yellow takes dark text). */
+    --glow-orange: 22 100% 46%;
+    --glow-yellow: 46 100% 52%;
+    --glow-teal: 188 92% 30%;
+    --glow-red: 355 80% 46%;
+    --glow-green: 150 78% 28%;
+    --glow-indigo: 242 72% 54%;
     --user-glow-deep: 270 80% 50%;        /* set from the user's color by ThemePreferencesContext */
 
     --user-accent: 268 70% 56%;
@@ -536,6 +543,13 @@ All colors MUST be HSL.
   .glow-parents { --glow: var(--glow-parents); }
   .glow-games { --glow: var(--glow-games); }
   .glow-community { --glow: var(--glow-community); }
+  .glow-orange { --glow: var(--glow-orange); }
+  .glow-teal { --glow: var(--glow-teal); }
+  .glow-red { --glow: var(--glow-red); }
+  .glow-green { --glow: var(--glow-green); }
+  .glow-indigo { --glow: var(--glow-indigo); }
+  /* Light card: yellow needs dark text and a dark arrow circle. */
+  .glow-yellow { --glow: var(--glow-yellow); color: hsl(var(--foreground)); }
 
   .liquid-glass {
     background: hsl(0 0% 100% / 0.72);

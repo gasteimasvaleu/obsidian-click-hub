@@ -57,17 +57,19 @@ const Index = () => {
     action: () => navigate('/plataforma'),
   };
 
+  /** Cards alternate colours by position, so neighbours never look alike. */
+  const cardColors = ["glow-bible", "glow-orange", "glow-devotional", "glow-yellow", "glow-teal", "glow-red", "glow-green", "glow-parents", "glow-indigo", "glow-orange"];
   const featureActions = [
-    { title: "Bíblia Interativa", icon: "biblia" as Icon3DName, action: () => navigate('/biblia'), color: "glow-bible" },
-    { title: "Estudo Bíblico", icon: "estudo-biblico" as Icon3DName, action: () => navigate('/estudo'), color: "glow-bible" },
-    { title: "Devocional Diário", icon: "devocional" as Icon3DName, action: () => navigate('/devocional'), color: "glow-devotional" },
-    { title: "Orações", icon: "oracoes" as Icon3DName, action: () => navigate('/oracoes'), color: "glow-prayer" },
-    { title: "Bíbliafy", icon: "bibliafy" as Icon3DName, action: () => navigate('/audiofy'), color: "glow-music" },
-    { title: "Colorir", icon: "colorir" as Icon3DName, action: () => navigate('/colorir'), color: "glow-coloring" },
-    { title: "Amigo Divino", icon: "amigo-divino" as Icon3DName, action: () => navigate('/amigodivino'), color: "glow-friend" },
-    { title: "Guia para Pais", icon: "guia-pais" as Icon3DName, action: () => navigate('/guia-pais'), color: "glow-parents" },
-    { title: "Games", icon: "games" as Icon3DName, action: () => navigate('/games'), color: "glow-games" },
-    { title: "Terço", icon: "terco" as Icon3DName, action: () => navigate('/terco'), color: "glow-community" },
+    { title: "Bíblia Interativa", icon: "biblia" as Icon3DName, action: () => navigate('/biblia') },
+    { title: "Estudo Bíblico", icon: "estudo-biblico" as Icon3DName, action: () => navigate('/estudo') },
+    { title: "Devocional Diário", icon: "devocional" as Icon3DName, action: () => navigate('/devocional') },
+    { title: "Orações", icon: "oracoes" as Icon3DName, action: () => navigate('/oracoes') },
+    { title: "Bíbliafy", icon: "bibliafy" as Icon3DName, action: () => navigate('/audiofy') },
+    { title: "Colorir", icon: "colorir" as Icon3DName, action: () => navigate('/colorir') },
+    { title: "Amigo Divino", icon: "amigo-divino" as Icon3DName, action: () => navigate('/amigodivino') },
+    { title: "Guia para Pais", icon: "guia-pais" as Icon3DName, action: () => navigate('/guia-pais') },
+    { title: "Games", icon: "games" as Icon3DName, action: () => navigate('/games') },
+    { title: "Terço", icon: "terco" as Icon3DName, action: () => navigate('/terco') },
   ];
 
   return (
@@ -134,12 +136,14 @@ const Index = () => {
         <div className="-mx-[13px] overflow-hidden rounded-t-3xl sm:mx-0">
           {featureActions.map((action, index) => {
             const isLast = index === featureActions.length - 1;
+            const color = cardColors[index % cardColors.length];
+            const onLight = color === "glow-yellow";
             return (
               <button
                 key={action.title}
                 type="button"
                 onClick={action.action}
-                className={`glow-card ${action.color} relative ${isLast ? "min-h-[120px] items-start" : "h-[88px] items-center"} flex w-full text-feature-foreground transition-transform duration-200 active:scale-[0.98] ${index > 0 ? "-mt-4" : ""} rounded-t-3xl px-6 py-5 text-left`}
+                className={`glow-card ${color} relative ${isLast ? "min-h-[120px] items-start" : "h-[88px] items-center"} flex w-full ${onLight ? "text-foreground" : "text-feature-foreground"} transition-transform duration-200 active:scale-[0.98] ${index > 0 ? "-mt-4" : ""} rounded-t-3xl px-6 py-5 text-left`}
                 style={{ zIndex: index + 1 }}
                 aria-label={`Abrir ${action.title}`}
               >
@@ -155,7 +159,7 @@ const Index = () => {
                   <Icon3D name={action.icon} className="drop-shadow-md" />
                   <span className="truncate text-lg font-bold">{action.title}</span>
                 </div>
-                <span className="ml-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-feature-foreground/40 bg-feature-foreground/20 text-feature-foreground">
+                <span className={`ml-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border ${onLight ? "border-foreground/25 bg-white/45 text-foreground" : "border-feature-foreground/40 bg-feature-foreground/20 text-feature-foreground"}`}>
                   <ArrowRight size={24} aria-hidden="true" />
                 </span>
               </button>
