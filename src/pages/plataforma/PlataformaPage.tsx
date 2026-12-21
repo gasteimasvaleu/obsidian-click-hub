@@ -1,4 +1,4 @@
-import heroVideo from "@/assets/plataforma_hero_video.mp4.asset.json";
+import homeVideo from "@/assets/home_intro_video.mp4.asset.json";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { ResponsiveHeroBanner } from "@/components/plataforma/ResponsiveHeroBanner";
@@ -152,8 +152,8 @@ export default function PlataformaPage() {
       <ResponsiveHeroBanner
         bannerDesktop={settings?.hero_banner_desktop || undefined}
         bannerMobile={settings?.hero_banner_mobile || undefined}
-        videoDesktop={heroVideo.url}
-        videoMobile={heroVideo.url}
+        videoDesktop={homeVideo.url}
+        videoMobile={homeVideo.url}
         useVideo
         title={settings?.hero_title || ""}
         description={settings?.hero_description || ""}
