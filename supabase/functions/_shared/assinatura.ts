@@ -107,6 +107,12 @@ function check<T>({ data, error }: { data: T; error: unknown }): T {
 }
 
 const COLUMNS = "id, product_source, subscription_status, subscription_expires_at";
+type SubscriberRow = {
+  id: string;
+  product_source: string | null;
+  subscription_status: string | null;
+  subscription_expires_at: string | null;
+};
 
 /** Saves the access on the user's row. `db` must be a service-role client. */
 export async function saveForUser(
@@ -115,7 +121,7 @@ export async function saveForUser(
   userId: string,
   access: Access,
 ): Promise<"saved" | "manual" | "no_user"> {
-  const [own] = check(await db.from("subscribers").select(COLUMNS).eq("user_id", userId)) ?? [];
+  const [own] = check<SubscriberRow[] | null>(await db.from("subscribers").select(COLUMNS).eq("user_id", userId)) ?? [];
   if (own) {
     if (isManual(own)) return "manual";
     check(await db.from("subscribers").update(toRow(access)).eq("id", own.id));
@@ -128,7 +134,7 @@ export async function saveForUser(
   const email: string = auth.user.email ?? `${userId}@user.local`;
 
   // A row created by e-mail (VIP invite, old purchase) may not be linked to the account yet.
-  const [byEmail] = check(
+  const [byEmail] = check<SubscriberRow[] | null>(
     await db.from("subscribers").select(COLUMNS).is("user_id", null).in("email", [...new Set([email, email.toLowerCase()])]),
   ) ?? [];
   if (byEmail) {
@@ -137,7 +143,7 @@ export async function saveForUser(
     return manual ? "manual" : "saved";
   }
 
-  const profile = check(await db.from("profiles").select("full_name").eq("id", userId).maybeSingle());
+  const profile = check<{ full_name: string | null } | null>(await db.from("profiles").select("full_name").eq("id", userId).maybeSingle());
   check(await db.from("subscribers").insert({ ...toRow(access), user_id: userId, email, full_name: profile?.full_name ?? null }));
   return "saved";
 }

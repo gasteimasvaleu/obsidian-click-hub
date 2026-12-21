@@ -1,4 +1,4 @@
-import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { corsHeaders } from "jsr:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3";
 import { phoneKey } from "./key.ts";
@@ -45,7 +45,7 @@ Deno.serve(async (req) => {
   const subscribers: DetailSubscriber[] = [];
   const pageSize = 1000;
   for (let from = 0; phones.length > 0 || detail; from += pageSize) {
-    const select = detail ? "user_id, phone, subscription_status, subscription_expires_at" : "phone";
+    const select = detail ? "user_id,phone,subscription_status,subscription_expires_at" : "phone";
     const query = admin.from("subscribers").select(select);
     const { data, error } = detail
       ? await query.range(from, from + pageSize - 1)

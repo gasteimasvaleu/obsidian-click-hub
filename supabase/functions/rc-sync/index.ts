@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { corsHeaders } from "jsr:@supabase/supabase-js@2/cors";
 import { activeAccess, fetchProject, saveForUser } from "../_shared/assinatura.ts";
 
 const json = (body: unknown, status = 200) =>
