@@ -558,6 +558,34 @@ All colors MUST be HSL.
   .glow-cyan { --glow: var(--glow-cyan); color: hsl(var(--foreground)); }
   .glow-orange { --glow: var(--glow-orange); color: hsl(var(--foreground)); }
 
+  /* Lit from the edges: vivid sides, a pale glow along the top and a deep centre of the
+     same hue, so white text and the 3D icons stand out on every tone. Set the tone with
+     .glow-<color>. Plain gradients only (no blur), so it stays cheap while the cards spin. */
+  .aura-card {
+    --aura: hsl(var(--glow, var(--user-glow-deep)));
+    --aura-deep: color-mix(in srgb, var(--aura) 42%, black);
+    --aura-pale: color-mix(in srgb, var(--aura) 42%, white);
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, var(--aura-pale) 0%, color-mix(in srgb, var(--aura-pale) 45%, transparent) 14%, transparent 36%),
+      linear-gradient(0deg, color-mix(in srgb, var(--aura-pale) 45%, transparent) 0%, transparent 12%),
+      radial-gradient(ellipse 66% 52% at 50% 62%,
+        var(--aura-deep) 0%,
+        color-mix(in srgb, var(--aura-deep) 94%, transparent) 38%,
+        color-mix(in srgb, var(--aura-deep) 62%, transparent) 66%,
+        color-mix(in srgb, var(--aura-deep) 22%, transparent) 86%,
+        transparent 100%),
+      var(--aura);
+    box-shadow:
+      inset 0 0 0 1px hsl(0 0% 100% / 0.28),
+      0 18px 34px -20px var(--aura);
+  }
+  /* Darkened yellow, orange and lime turn muddy, so their centre leans to amber, rust and leaf. */
+  .aura-card.glow-yellow { --aura-deep: hsl(30 95% 25%); }
+  .aura-card.glow-orange { --aura-deep: hsl(14 90% 25%); }
+  .aura-card.glow-lime { --aura-deep: hsl(104 85% 11%); }
+
   .liquid-glass {
     background: hsl(0 0% 100% / 0.72);
     -webkit-backdrop-filter: blur(24px) saturate(1.6);

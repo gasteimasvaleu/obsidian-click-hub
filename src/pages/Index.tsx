@@ -15,7 +15,7 @@ import { supabase } from "@/integrations/supabase/client";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 
-/** Neighbours in the cylinder alternate a strong tone (white text) and a light one (dark text). */
+/** Neighbours in the cylinder never share a tone. */
 const features: { title: string; icon: Icon3DName; color: string; to: string }[] = [
   { title: "Bíblia Interativa", icon: "biblia", color: "glow-vivid-blue", to: "/biblia" },
   { title: "Estudo Bíblico", icon: "estudo-biblico", color: "glow-lime", to: "/estudo" },
@@ -28,7 +28,6 @@ const features: { title: string; icon: Icon3DName; color: string; to: string }[]
   { title: "Games", icon: "games", color: "glow-electric-blue", to: "/games" },
   { title: "Terço", icon: "terco", color: "glow-yellow", to: "/terco" },
 ];
-const lightColors = ["glow-lime", "glow-yellow", "glow-cyan", "glow-orange"];
 
 const Index = () => {
   const navigate = useNavigate();
@@ -116,22 +115,19 @@ const Index = () => {
           className="-mx-[13px] -mt-4"
           stageClassName="h-[350px] md:h-[440px]"
           onSelect={(i) => navigate(features[i].to)}
-          items={features.map(({ title, icon, color }) => {
-            const onLight = lightColors.includes(color);
-            return {
-              id: icon,
-              title,
-              thumb: <Icon3D name={icon} loading="eager" className="size-7" />,
-              card: (
-                <span className={`glow-card ${color} flex h-full w-full flex-col items-center rounded-[28px] px-4 pb-6 pt-5 ${onLight ? "text-foreground" : "text-feature-foreground"}`}>
-                  <span className="flex min-h-0 w-full flex-1 items-center justify-center">
-                    <Icon3D name={icon} loading="eager" className="h-full w-full drop-shadow-xl" />
-                  </span>
-                  <span className="mt-3 w-full text-balance text-center text-2xl font-extrabold leading-tight">{title}</span>
+          items={features.map(({ title, icon, color }) => ({
+            id: icon,
+            title,
+            thumb: <Icon3D name={icon} loading="eager" className="size-7" />,
+            card: (
+              <span className={`aura-card ${color} flex h-full w-full flex-col items-center rounded-[28px] px-4 pb-6 pt-5 text-white`}>
+                <span className="flex min-h-0 w-full flex-1 items-center justify-center">
+                  <Icon3D name={icon} loading="eager" className="h-full w-full drop-shadow-xl" />
                 </span>
-              ),
-            };
-          })}
+                <span className="mt-3 w-full text-balance text-center text-2xl font-extrabold leading-tight">{title}</span>
+              </span>
+            ),
+          }))}
         />
 
         {highlights.length > 0 && (
