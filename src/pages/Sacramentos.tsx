@@ -83,7 +83,6 @@ const Sacramentos = () => {
         <GlassCard className="mb-6 w-full overflow-hidden p-0">
           <video src={sacramentosTopoVideo.url} className="aspect-video h-auto w-full object-cover" autoPlay loop muted playsInline
             onError={(e) => (e.target as HTMLVideoElement).classList.add("hidden")} />
-          <p className="p-4 text-sm leading-relaxed text-foreground/90">Uma preparação em etapas para viver os sacramentos com alegria. Leia junto com a criança, rezem e respondam o quiz para abrir a próxima etapa.</p>
         </GlassCard>
         <SectionHeader title="Primeira Comunhão e Crisma" description={t.descricao} />
 
