@@ -36,13 +36,17 @@ All colors MUST be HSL.
     --glow-parents: 330 80% 45%;
     --glow-games: 95 75% 30%;
     --glow-community: 245 80% 55%;
-    /* Extra tones for the alternating Home cards (white bold text ≥3:1; yellow takes dark text). */
-    --glow-orange: 22 100% 46%;
-    --glow-yellow: 46 100% 52%;
-    --glow-teal: 188 92% 30%;
-    --glow-red: 355 80% 46%;
-    --glow-green: 150 78% 28%;
-    --glow-indigo: 242 72% 54%;
+    /* Vivid tones for the alternating Home cards. Strong ones take white text (≥4:1),
+       light ones (lime, yellow, cyan, orange) take dark text (≥6:1). */
+    --glow-vivid-blue: 212 100% 48%;
+    --glow-lime: 82 90% 50%;
+    --glow-vivid-purple: 276 95% 55%;
+    --glow-yellow: 48 100% 52%;
+    --glow-hot-pink: 326 100% 48%;
+    --glow-cyan: 186 90% 48%;
+    --glow-vivid-red: 356 92% 50%;
+    --glow-orange: 28 100% 52%;
+    --glow-electric-blue: 232 95% 60%;
     --user-glow-deep: 270 80% 50%;        /* set from the user's color by ThemePreferencesContext */
 
     --user-accent: 268 70% 56%;
@@ -543,13 +547,16 @@ All colors MUST be HSL.
   .glow-parents { --glow: var(--glow-parents); }
   .glow-games { --glow: var(--glow-games); }
   .glow-community { --glow: var(--glow-community); }
-  .glow-orange { --glow: var(--glow-orange); }
-  .glow-teal { --glow: var(--glow-teal); }
-  .glow-red { --glow: var(--glow-red); }
-  .glow-green { --glow: var(--glow-green); }
-  .glow-indigo { --glow: var(--glow-indigo); }
-  /* Light card: yellow needs dark text and a dark arrow circle. */
+  .glow-vivid-blue { --glow: var(--glow-vivid-blue); }
+  .glow-vivid-purple { --glow: var(--glow-vivid-purple); }
+  .glow-hot-pink { --glow: var(--glow-hot-pink); }
+  .glow-vivid-red { --glow: var(--glow-vivid-red); }
+  .glow-electric-blue { --glow: var(--glow-electric-blue); }
+  /* Light tones: dark text and a dark arrow circle (set in Index.tsx). */
+  .glow-lime { --glow: var(--glow-lime); color: hsl(var(--foreground)); }
   .glow-yellow { --glow: var(--glow-yellow); color: hsl(var(--foreground)); }
+  .glow-cyan { --glow: var(--glow-cyan); color: hsl(var(--foreground)); }
+  .glow-orange { --glow: var(--glow-orange); color: hsl(var(--foreground)); }
 
   .liquid-glass {
     background: hsl(0 0% 100% / 0.72);

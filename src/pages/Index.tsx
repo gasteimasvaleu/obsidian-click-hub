@@ -57,8 +57,10 @@ const Index = () => {
     action: () => navigate('/plataforma'),
   };
 
-  /** Cards alternate colours by position, so neighbours never look alike. */
-  const cardColors = ["glow-bible", "glow-orange", "glow-devotional", "glow-yellow", "glow-teal", "glow-red", "glow-green", "glow-parents", "glow-indigo", "glow-orange"];
+  /** Cards alternate vivid colours by position (strong, then light), so neighbours never look alike. */
+  const cardColors = ["glow-vivid-blue", "glow-lime", "glow-vivid-purple", "glow-yellow", "glow-hot-pink", "glow-cyan", "glow-vivid-red", "glow-orange", "glow-electric-blue", "glow-lime"];
+  /** Light tones take dark text and a dark arrow circle. */
+  const lightColors = ["glow-lime", "glow-yellow", "glow-cyan", "glow-orange"];
   const featureActions = [
     { title: "Bíblia Interativa", icon: "biblia" as Icon3DName, action: () => navigate('/biblia') },
     { title: "Estudo Bíblico", icon: "estudo-biblico" as Icon3DName, action: () => navigate('/estudo') },
@@ -137,7 +139,7 @@ const Index = () => {
           {featureActions.map((action, index) => {
             const isLast = index === featureActions.length - 1;
             const color = cardColors[index % cardColors.length];
-            const onLight = color === "glow-yellow";
+            const onLight = lightColors.includes(color);
             return (
               <button
                 key={action.title}
