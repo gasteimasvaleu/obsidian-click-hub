@@ -15,7 +15,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { TRILHAS, aprovado, etapaLiberada, type Trilha } from "@/lib/sacramentos/conteudo";
 import { checkStickers } from "@/lib/figurinhas/imagens";
-import capa from "@/assets/more-menu/sacramentos.webp";
+import sacramentosTopoVideo from "@/assets/sacramentos/sacramentos-topo.mp4.asset.json";
 
 function baixarCertificado(nome: string, trilha: string) {
   const c = document.createElement("canvas"); c.width = 1600; c.height = 1130;
@@ -80,9 +80,10 @@ const Sacramentos = () => {
     <div className="min-h-screen bg-background relative">
       <FuturisticNavbar />
       <PageContainer>
-        <GlassCard className="mb-6 flex w-full items-center gap-4 overflow-hidden p-4">
-          <img src={capa} alt="" className="h-20 w-20 shrink-0 object-contain" />
-          <p className="text-sm leading-relaxed text-foreground/90">Uma preparação em etapas para viver os sacramentos com alegria. Leia junto com a criança, rezem e respondam o quiz para abrir a próxima etapa.</p>
+        <GlassCard className="mb-6 w-full overflow-hidden p-0">
+          <video src={sacramentosTopoVideo.url} className="aspect-video h-auto w-full object-cover" autoPlay loop muted playsInline
+            onError={(e) => (e.target as HTMLVideoElement).classList.add("hidden")} />
+          <p className="p-4 text-sm leading-relaxed text-foreground/90">Uma preparação em etapas para viver os sacramentos com alegria. Leia junto com a criança, rezem e respondam o quiz para abrir a próxima etapa.</p>
         </GlassCard>
         <SectionHeader title="Primeira Comunhão e Crisma" description={t.descricao} />
 
