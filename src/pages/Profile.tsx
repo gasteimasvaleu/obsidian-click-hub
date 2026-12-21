@@ -10,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { Trophy, Star, Target, Activity, LogOut, Camera, BookOpen, StickyNote, Trash2, Lock, Crown, Pencil, Loader2, Sparkles } from 'lucide-react';
 import { useSubscription } from '@/hooks/useSubscription';
-import { APP_BUNDLE_VERSION } from '@/lib/revenuecat';
+import { APP_BUNDLE_VERSION, getPlatform, getSubscriptionStore, type SubscriptionStore } from '@/lib/revenuecat';
 import { Paywall } from '@/components/Paywall';
 import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
@@ -19,6 +19,7 @@ import { DevotionalHistoryTab } from '@/components/profile/DevotionalHistoryTab'
 import { VerseNotesTab } from '@/components/profile/VerseNotesTab';
 import { AppearanceSection } from '@/components/profile/AppearanceSection';
 import { WhatsAppOptinSection } from '@/components/profile/WhatsAppOptinSection';
+import { SubscriptionDeletionNotice } from '@/components/profile/SubscriptionDeletionNotice';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/components/ui/sonner';
 import {
@@ -44,6 +45,12 @@ const Profile = () => {
   const { isActive: isPremium, loading: subLoading, refresh: refreshSubscription } = useSubscription();
   const [showPaywall, setShowPaywall] = useState(false);
   const [expiresAt, setExpiresAt] = useState<string | null>(null);
+  // Store that bills this person's active subscription (null = none found).
+  const [subscriptionStore, setSubscriptionStore] = useState<SubscriptionStore | null>(null);
+  const [hasStoreSubscription, setHasStoreSubscription] = useState(false);
+  const platform = getPlatform();
+  const deviceStore: SubscriptionStore | null =
+    platform === 'ios' ? 'app_store' : platform === 'android' ? 'play_store' : null;
   const [profileName, setProfileName] = useState<string>('');
   const [showNameDialog, setShowNameDialog] = useState(false);
   const [nameInput, setNameInput] = useState('');
@@ -118,6 +125,25 @@ const Profile = () => {
     };
     fetchExpiry();
   }, [user, isPremium]);
+
+  // Deleting the account does not cancel a store subscription: find out if there is one to warn about.
+  useEffect(() => {
+    const fetchStoreSubscription = async () => {
+      if (!user) return;
+      const { data } = await supabase
+        .from('subscribers')
+        .select('product_source, subscription_expires_at')
+        .or(`user_id.eq.${user.id}${user.email ? `,email.eq.${user.email}` : ''}`)
+        .eq('subscription_status', 'active')
+        .like('product_source', 'revenuecat%');
+      const current = (data || []).find(
+        (s) => !s.subscription_expires_at || new Date(s.subscription_expires_at) > new Date()
+      );
+      setHasStoreSubscription(!!current);
+      setSubscriptionStore(current ? getSubscriptionStore(current.product_source) ?? deviceStore : null);
+    };
+    fetchStoreSubscription();
+  }, [user, deviceStore]);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -260,6 +286,11 @@ const Profile = () => {
                     Esta ação é irreversível. Todos os seus dados, progresso, conquistas e criações serão permanentemente removidos.
                   </AlertDialogDescription>
                 </AlertDialogHeader>
+                <SubscriptionDeletionNotice
+                  hasStoreSubscription={hasStoreSubscription}
+                  subscriptionStore={subscriptionStore}
+                  deviceStore={deviceStore}
+                />
                 <AlertDialogFooter>
                   <AlertDialogCancel>Cancelar</AlertDialogCancel>
                   <AlertDialogAction onClick={handleDeleteAccount} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">

@@ -175,6 +175,33 @@ export const restorePurchases = async (): Promise<{
   }
 };
 
+export type SubscriptionStore = 'app_store' | 'play_store';
+
+const MANAGE_SUBSCRIPTION_URLS: Record<SubscriptionStore, string> = {
+  app_store: 'https://apps.apple.com/account/subscriptions',
+  play_store: 'https://play.google.com/store/account/subscriptions?package=com.bibliatoonkids.app&sku=bibliatoonkids2',
+};
+
+/**
+ * Which store bills a subscription, from the subscriber row's product_source.
+ * Old rows only say "revenuecat": then the device the person is using is the best guess.
+ */
+export const getSubscriptionStore = (productSource?: string | null): SubscriptionStore | null => {
+  if (productSource === 'revenuecat_app_store') return 'app_store';
+  if (productSource === 'revenuecat_play_store') return 'play_store';
+  if (productSource?.startsWith('revenuecat')) {
+    const platform = getPlatform();
+    if (platform === 'ios') return 'app_store';
+    if (platform === 'android') return 'play_store';
+  }
+  return null;
+};
+
+/** Opens the store page where the person can cancel the subscription (outside the app). */
+export const openManageSubscriptions = (store: SubscriptionStore): void => {
+  window.open(MANAGE_SUBSCRIPTION_URLS[store], '_blank', 'noopener,noreferrer');
+};
+
 /**
  * Sync RevenueCat subscription status to Supabase subscribers table.
  */
