@@ -111,29 +111,6 @@ const Index = () => {
           </span>
         </Button>
 
-        {highlights.length > 0 && (
-          <section className="mb-6">
-            <div className="glow-card glow-user relative mb-3 flex h-[50px] items-center justify-center rounded-3xl text-feature-foreground">
-              <h2 className="bubble-title"><BubbleTitleText text="Confira nossos Lançamentos" /></h2>
-            </div>
-            <div className="overflow-hidden pb-2" ref={emblaRef}>
-              <div className="-ml-3 flex">
-                {highlights.map((h: any) => (
-                  <Button
-                    variant="ghost"
-                    key={h.id}
-                    className="h-auto shrink-0 flex-[0_0_auto] items-start overflow-visible rounded-lg py-0 pl-3 pr-0 hover:bg-transparent"
-                    onClick={() => h.link_to && navigate(h.link_to)}
-                    aria-label={h.title || 'Lançamento'}
-                  >
-                    <img src={h.image_url} alt={h.title || 'Lançamento'} className="aspect-[300/580] w-[108px] rounded-lg object-cover" />
-                  </Button>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
         <CylinderCarousel
           label="Funções do app"
           className="-mx-[13px] -mt-4"
@@ -156,6 +133,29 @@ const Index = () => {
             };
           })}
         />
+
+        {highlights.length > 0 && (
+          <section className="mt-6">
+            <div className="glow-card glow-user relative mb-3 flex h-[50px] items-center justify-center rounded-3xl text-feature-foreground">
+              <h2 className="bubble-title"><BubbleTitleText text="Confira nossos Lançamentos" /></h2>
+            </div>
+            <div className="overflow-hidden pb-2" ref={emblaRef}>
+              <div className="-ml-3 flex">
+                {highlights.map((h: any) => (
+                  <Button
+                    variant="ghost"
+                    key={h.id}
+                    className="h-auto shrink-0 flex-[0_0_auto] items-start overflow-visible rounded-lg py-0 pl-3 pr-0 hover:bg-transparent"
+                    onClick={() => h.link_to && navigate(h.link_to)}
+                    aria-label={h.title || 'Lançamento'}
+                  >
+                    <img src={h.image_url} alt={h.title || 'Lançamento'} className="aspect-[300/580] w-[108px] rounded-lg object-cover" />
+                  </Button>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
       </PageContainer>
     </div>
   );
