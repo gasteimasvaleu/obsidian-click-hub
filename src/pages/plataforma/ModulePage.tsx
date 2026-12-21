@@ -68,7 +68,7 @@ export default function ModulePage() {
     return (
       <PlataformaLayout>
         <Skeleton className="w-full aspect-video" />
-        <div className="p-4 space-y-4">
+        <div className="pt-6 space-y-4">
           {[1, 2, 3].map((i) => (
             <Skeleton key={i} className="h-32 w-full" />
           ))}
@@ -80,7 +80,7 @@ export default function ModulePage() {
   if (!module) {
     return (
       <PlataformaLayout>
-        <div className="flex-1 flex flex-col items-center justify-center px-4">
+        <div className="flex-1 flex flex-col items-center justify-center">
           <h1 className="text-2xl font-bold text-foreground mb-2">
             Módulo não encontrado
           </h1>

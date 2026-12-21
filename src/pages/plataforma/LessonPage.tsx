@@ -85,7 +85,7 @@ export default function LessonPage() {
   if (loadingLesson) {
     return (
       <PlataformaLayout>
-        <div className="p-4">
+        <div className="pt-6">
           <Skeleton className="w-full aspect-video mb-4" />
           <Skeleton className="h-8 w-3/4 mb-2" />
           <Skeleton className="h-4 w-full" />
@@ -97,7 +97,7 @@ export default function LessonPage() {
   if (!lesson) {
     return (
       <PlataformaLayout>
-        <div className="flex-1 flex flex-col items-center justify-center px-4">
+        <div className="flex-1 flex flex-col items-center justify-center">
           <h1 className="text-2xl font-bold text-foreground mb-2">
             Aula não encontrada
           </h1>
@@ -110,7 +110,7 @@ export default function LessonPage() {
   if (access.status === 'loading') {
     return (
       <PlataformaLayout>
-        <div className="p-4"><Skeleton className="w-full aspect-video" /></div>
+        <div className="pt-6"><Skeleton className="w-full aspect-video" /></div>
       </PlataformaLayout>
     );
   }
@@ -127,7 +127,7 @@ export default function LessonPage() {
   return (
     <PlataformaLayout>
       {/* Back button */}
-      <div className="p-4">
+      <div className="pt-6">
         {!access.isSubscriber && access.remaining !== null && (
           <div className="mb-3 rounded-lg border border-primary/30 bg-primary/10 px-3 py-2 text-sm text-foreground">
             {access.remaining > 0

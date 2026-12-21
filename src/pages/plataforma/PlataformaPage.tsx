@@ -120,7 +120,7 @@ export default function PlataformaPage() {
     return (
       <div className="min-h-screen pb-24">
         <Skeleton className="w-full aspect-video" />
-        <div className="p-4 space-y-8">
+        <div className="px-[13px] py-4 space-y-8">
           <Skeleton className="h-8 w-48" />
           <div className="flex gap-4">
             {[1, 2, 3, 4].map((i) => (
@@ -134,7 +134,7 @@ export default function PlataformaPage() {
 
   if (!courses || courses.length === 0) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center pb-24 px-4">
+      <div className="min-h-screen flex flex-col items-center justify-center pb-24 px-[13px]">
         <GraduationCap className="h-16 w-16 text-muted-foreground mb-4" />
         <h1 className="text-2xl font-bold text-foreground mb-2">
           Plataforma de Cursos
