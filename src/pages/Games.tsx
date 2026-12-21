@@ -1,4 +1,5 @@
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
+import { PageContainer } from "@/components/layout/Page";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -100,10 +101,10 @@ const Games = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background">
       <FuturisticNavbar />
       
-      <main className="container mx-auto px-4 pt-16 max-w-[58rem]">
+      <PageContainer>
         {/* Hero Section */}
         <div className="flex justify-center mb-6 animate-fade-in">
           <div className="flex flex-col items-center w-full max-w-4xl">
@@ -228,8 +229,7 @@ const Games = () => {
                 <div key={game.id} role="button" tabIndex={0} onClick={play}
                   onKeyDown={(e) => { if (e.key === "Enter") play(); }}
                   className="flex cursor-pointer flex-col animate-fade-in">
-                  <div className="neon-glow-user feature-bubble bubble-user relative z-[2] rounded-2xl px-4 py-3 text-feature-foreground">
-                    <span className="border-beam" aria-hidden />
+                  <div className="glow-card glow-user relative z-[2] rounded-3xl px-4 py-3 text-feature-foreground">
                     <h3 className="bubble-title relative"><BubbleTitleText text={displayTitle(game.title)} /></h3>
                   </div>
                   <GlassCard className="-mt-4 flex flex-1 flex-col rounded-t-none pt-7">
@@ -271,7 +271,7 @@ const Games = () => {
             </p>
           </div>
         )}
-      </main>
+      </PageContainer>
     </div>
   );
 };

@@ -1,4 +1,5 @@
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
+import { PageContainer } from "@/components/layout/Page";
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
@@ -55,10 +56,10 @@ const ColorirPage = () => {
     : drawings.filter((d) => d.category === selectedCategory);
 
   return (
-    <div className="min-h-screen bg-background pb-32">
+    <div className="min-h-screen bg-background">
       <FuturisticNavbar />
 
-      <main className="container mx-auto px-4 pt-16 max-w-[58rem]">
+      <PageContainer>
         {/* Hero */}
         <div className="flex justify-center mb-6 animate-fade-in">
           <GlassCard className="w-full max-w-4xl p-0 overflow-hidden">
@@ -143,7 +144,7 @@ const ColorirPage = () => {
             ))
           )}
         </div>
-      </main>
+      </PageContainer>
     </div>
   );
 };

@@ -17,13 +17,12 @@ export function ArrowNavButton({ direction = "left", label, to, onClick, disable
   const left = direction === "left";
   const Icon = left ? ChevronLeft : ChevronRight;
   const cls = cn(
-    "neon-glow-user feature-bubble bubble-user relative flex w-full h-12 items-center justify-center overflow-hidden rounded-2xl",
+    "glow-card glow-user relative flex w-full h-12 items-center justify-center overflow-hidden rounded-3xl",
     disabled && "opacity-50 pointer-events-none",
     className
   );
   const inner = (
     <>
-      <span aria-hidden className="border-beam" />
       <span aria-hidden className="relative z-[2] flex items-center -space-x-1">
         {Array.from({ length: COUNT }).map((_, i) => {
           // left: faint on the left, strong on the right; right: strong on the right too (fading behind)

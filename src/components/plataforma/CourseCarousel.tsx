@@ -54,7 +54,7 @@ function SectionDescription({ text: rawText, attached }: { text: string; attache
   const long = text.length > DESCRIPTION_LIMIT;
   const shown = !long || expanded ? text : text.slice(0, DESCRIPTION_LIMIT).trimEnd() + "…";
   return (
-    <div className={cn("glass feature-bubble relative z-[1] rounded-2xl px-4 pb-3 text-sm text-foreground", attached ? "-mt-3 rounded-t-none pt-5" : "pt-3")}>
+    <div className={cn("glass-panel relative z-[1] rounded-3xl px-4 pb-3 text-sm text-foreground", attached ? "-mt-3 rounded-t-none pt-5" : "pt-3")}>
       <p className="relative">
         {shown}
         {long && (
@@ -67,13 +67,13 @@ function SectionDescription({ text: rawText, attached }: { text: string; attache
   );
 }
 
+/** Violet title bubble with an optional description card attached below ("Ver mais" for long text). */
 export function SectionHeader({ title, description, className }: { title?: string; description?: string; className?: string }) {
   if (!title && !description) return null;
   return (
     <div className={cn("mb-4", className)}>
       {title && (
-        <div className="neon-glow-user feature-bubble bubble-user relative z-[2] rounded-2xl px-4 py-3 text-feature-foreground">
-          <span aria-hidden className="border-beam" />
+        <div className="glow-card glow-user relative z-[2] rounded-3xl px-4 py-3 text-feature-foreground">
           <h2 className="bubble-title relative"><BubbleTitleText text={title} /></h2>
         </div>
       )}

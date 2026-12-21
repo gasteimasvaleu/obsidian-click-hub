@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PageContainer } from "@/components/layout/Page";
 import { useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
@@ -50,7 +51,7 @@ const Liturgia = () => {
   return (
     <div className="min-h-screen bg-background relative">
       <FuturisticNavbar />
-      <div className="container mx-auto px-4 pt-16 pb-32 max-w-[58rem]">
+      <PageContainer>
         <GlassCard className="mb-6 w-full overflow-hidden p-0">
           <video src={liturgiaTopoVideo.url} className="aspect-video h-auto w-full object-cover" autoPlay muted playsInline
             onError={(e) => (e.target as HTMLVideoElement).parentElement?.classList.add("hidden")} />
@@ -117,7 +118,7 @@ const Liturgia = () => {
           </>
         )}
         </>)}
-      </div>
+      </PageContainer>
     </div>
   );
 };

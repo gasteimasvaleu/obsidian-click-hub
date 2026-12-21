@@ -1,4 +1,5 @@
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
+import { PageContainer } from "@/components/layout/Page";
 import { useState, useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
@@ -120,7 +121,7 @@ const Oracoes = () => {
   return <div className="min-h-screen bg-background relative">
       <FuturisticNavbar />
 
-      <div className="container mx-auto px-4 pt-16 pb-32 max-w-[58rem]">
+      <PageContainer>
         {/* Header */}
         <div className="flex justify-center mb-8">
           <div className="flex flex-col items-center w-full max-w-4xl">
@@ -164,7 +165,7 @@ const Oracoes = () => {
               {filteredPrayers.map(prayer => <PrayerCard key={prayer.id} id={prayer.id} title={prayer.title} content={prayer.content} isFavorite={favorites.includes(prayer.id)} onToggleFavorite={handleToggleFavorite} />)}
             </div>}
         </div>
-      </div>
+      </PageContainer>
     </div>;
 };
 export default Oracoes;

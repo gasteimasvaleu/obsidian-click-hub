@@ -4,20 +4,22 @@ export interface GlowPaletteItem {
   id: string;
   label: string;
   hsl: string; // HSL triplet without hsl() wrapper, matching the --feature-* tokens
+  /** Lightness of the colored-card middle tone, low enough for white text (>= 3:1). */
+  deep: number;
 }
 
 // Verde Neon (padrão do app) + as 9 cores dos cards da tela inicial
 export const GLOW_PALETTE: GlowPaletteItem[] = [
-  { id: 'neon', label: 'Verde Neon', hsl: '146 100% 50%' },
-  { id: 'bible', label: 'Azul', hsl: '217 91% 60%' },
-  { id: 'devotional', label: 'Roxo', hsl: '270 91% 65%' },
-  { id: 'prayer', label: 'Amarelo', hsl: '48 100% 50%' },
-  { id: 'music', label: 'Vermelho', hsl: '0 84% 55%' },
-  { id: 'coloring', label: 'Verde-limão', hsl: '80 92% 42%' },
-  { id: 'friend', label: 'Verde', hsl: '158 84% 38%' },
-  { id: 'parents', label: 'Rosa', hsl: '330 85% 62%' },
-  { id: 'games', label: 'Lima', hsl: '95 75% 40%' },
-  { id: 'community', label: 'Índigo', hsl: '245 85% 60%' },
+  { id: 'neon', label: 'Verde Neon', hsl: '146 100% 50%', deep: 30 },
+  { id: 'bible', label: 'Azul', hsl: '217 91% 60%', deep: 50 },
+  { id: 'devotional', label: 'Roxo', hsl: '270 91% 65%', deep: 50 },
+  { id: 'prayer', label: 'Amarelo', hsl: '48 100% 50%', deep: 34 },
+  { id: 'music', label: 'Vermelho', hsl: '0 84% 55%', deep: 46 },
+  { id: 'coloring', label: 'Verde-limão', hsl: '80 92% 42%', deep: 30 },
+  { id: 'friend', label: 'Verde', hsl: '158 84% 38%', deep: 30 },
+  { id: 'parents', label: 'Rosa', hsl: '330 85% 62%', deep: 45 },
+  { id: 'games', label: 'Lima', hsl: '95 75% 40%', deep: 30 },
+  { id: 'community', label: 'Índigo', hsl: '245 85% 60%', deep: 55 },
 ];
 
 export type GlowColor = string;
@@ -58,6 +60,7 @@ const applyGlowCssVars = (color: GlowColor) => {
   document.documentElement.style.setProperty('--user-accent-strong', `${hue} ${saturation} 30%`);
   document.documentElement.style.setProperty('--user-title-end', `${hue} ${saturation} 90%`);
   document.documentElement.style.setProperty('--user-glow-color', `hsl(${item.hsl})`);
+  document.documentElement.style.setProperty('--user-glow-deep', `${hue} ${saturation} ${item.deep}%`);
   document.documentElement.style.setProperty('--user-glow', `hsl(${item.hsl} / 0.4)`);
   document.documentElement.style.setProperty('--user-glow-hover', `hsl(${item.hsl} / 0.3)`);
 };

@@ -1,4 +1,5 @@
 import { ArrowNavButton } from "@/components/plataforma/BackArrowButton";
+import { PageContainer } from "@/components/layout/Page";
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
@@ -68,10 +69,10 @@ const MyCreationsPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background">
       <FuturisticNavbar />
 
-      <main className="container mx-auto px-4 pt-16 max-w-[58rem]">
+      <PageContainer>
         <ArrowNavButton direction="left" label="Voltar" onClick={() => navigate('/colorir')} className="mb-4" />
 
         <SectionHeader title="Minhas Criações" className="mb-0" />
@@ -114,7 +115,7 @@ const MyCreationsPage = () => {
             ))}
           </div>
         )}
-      </main>
+      </PageContainer>
 
       <ShareModal
         open={shareModal.open}

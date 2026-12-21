@@ -209,8 +209,7 @@ export const ChatInterface = ({ open, onClose }: ChatInterfaceProps) => {
         {/* Card */}
         <div className="flex flex-1 flex-col rounded-2xl overflow-hidden min-h-0 border border-border/40 shadow-2xl">
           {/* Header */}
-          <div className="shrink-0 neon-glow-user feature-bubble bubble-user relative z-[2] rounded-2xl px-4 text-feature-foreground">
-            <span aria-hidden className="border-beam" />
+          <div className="shrink-0 glow-card glow-user relative z-[2] rounded-3xl px-4 text-feature-foreground">
             <div className="relative z-[2] flex items-center gap-3 py-3">
               <img src={amigoDivinoImg} alt="" className="h-10 w-10 object-contain shrink-0" />
               <h1 className="bubble-title"><BubbleTitleText text="Amigo Divino" /></h1>
@@ -281,7 +280,7 @@ export const ChatInterface = ({ open, onClose }: ChatInterfaceProps) => {
                     }`}
                   >
                     {message.role === "assistant" ? (
-                      <div className="prose prose-invert prose-sm max-w-none prose-p:my-1 prose-ul:my-1 prose-ol:my-1 prose-li:my-0.5 prose-headings:my-2 prose-strong:text-primary">
+                      <div className="ai-text max-w-none">
                         <ReactMarkdown>{message.content}</ReactMarkdown>
                       </div>
                     ) : (

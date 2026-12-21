@@ -1,4 +1,5 @@
 import { ArrowNavButton } from "@/components/plataforma/BackArrowButton";
+import { PageContainer } from "@/components/layout/Page";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 import { BubbleSection } from "@/components/ui/bubble-section";
 import { useNavigate } from "react-router-dom";
@@ -32,7 +33,7 @@ const PoliticaFamilia = () => {
   return (
     <div className="min-h-screen bg-background pb-36">
       <FuturisticNavbar />
-      <div className="container mx-auto px-4 pt-20 max-w-[58rem]">
+      <PageContainer>
         <ArrowNavButton direction="left" label="Voltar" onClick={() => navigate(-1)} className="mb-6" />
 
         <BubbleSection title="Política de Famílias e Privacidade" as="h1">
@@ -56,7 +57,7 @@ const PoliticaFamilia = () => {
             </a>
           </p>
         </div>
-      </div>
+      </PageContainer>
     </div>
   );
 };

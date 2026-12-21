@@ -1,4 +1,5 @@
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
+import { PageContainer } from "@/components/layout/Page";
 
 interface PlataformaLayoutProps {
   children: React.ReactNode;
@@ -6,9 +7,9 @@ interface PlataformaLayoutProps {
 
 export function PlataformaLayout({ children }: PlataformaLayoutProps) {
   return (
-    <div className="min-h-screen pb-24 pt-16">
+    <div className="min-h-screen">
       <FuturisticNavbar />
-      <div className="mx-auto w-full max-w-[58rem]">{children}</div>
+      <PageContainer>{children}</PageContainer>
     </div>
   );
 }

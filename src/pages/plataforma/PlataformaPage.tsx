@@ -165,10 +165,9 @@ export default function PlataformaPage() {
       <SectionHeader
         title={settings?.hero_title || ""}
         description={settings?.hero_description || ""}
-        className="mb-0 px-4"
       />
 
-      <div className="py-8 space-y-10">
+      <div className="space-y-8 pt-4">
         {/* Courses Carousel */}
         <CourseCarousel
           title={settings?.carousel_title || "Cursos"}
@@ -179,7 +178,6 @@ export default function PlataformaPage() {
             thumbnail: course.thumbnail || undefined,
             linkTo: `/plataforma/curso/${course.id}`,
           }))}
-          className="px-4"
         />
 
         {/* Custom Carousels - Modules from selected courses */}
@@ -199,8 +197,7 @@ export default function PlataformaPage() {
                 linkTo: `/plataforma/modulo/${module.id}`,
               }))}
               ratio={300 / 580}
-              className="px-4"
-            />
+                />
           );
         })}
       </div>

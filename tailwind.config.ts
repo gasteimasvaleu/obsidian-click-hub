@@ -44,6 +44,12 @@ export default {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
         },
+        progress: {
+          DEFAULT: "hsl(var(--progress) / <alpha-value>)",
+          strong: "hsl(var(--progress-strong) / <alpha-value>)",
+          soft: "hsl(var(--progress-soft) / <alpha-value>)",
+          foreground: "hsl(var(--progress-foreground))",
+        },
         feature: {
           bible: "hsl(var(--feature-bible) / <alpha-value>)",
           devotional: "hsl(var(--feature-devotional) / <alpha-value>)",

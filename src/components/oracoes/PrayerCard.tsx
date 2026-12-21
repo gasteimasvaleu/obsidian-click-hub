@@ -57,8 +57,7 @@ export const PrayerCard = ({
 
   return (
     <div>
-      <div className="neon-glow-user feature-bubble bubble-user relative z-[2] rounded-2xl py-3 pl-4 pr-14 text-feature-foreground">
-        <span aria-hidden className="border-beam" />
+      <div className="glow-card glow-user relative z-[2] rounded-3xl py-3 pl-4 pr-14 text-feature-foreground">
         <h3 className="bubble-title relative"><BubbleTitleText text={title} /></h3>
         <button
           onClick={() => onToggleFavorite(id)}

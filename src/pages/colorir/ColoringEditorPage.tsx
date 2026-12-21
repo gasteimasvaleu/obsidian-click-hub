@@ -123,8 +123,7 @@ const ColoringEditorPage = () => {
       {/* Header */}
       <div className="px-3 pt-3 space-y-3">
         <ArrowNavButton direction="left" label="Voltar" onClick={() => navigate(-1)} />
-        <h1 className="neon-glow-user feature-bubble bubble-user relative z-[2] rounded-2xl px-4 py-3 text-feature-foreground">
-          <span aria-hidden className="border-beam" />
+        <h1 className="glow-card glow-user relative z-[2] rounded-3xl px-4 py-3 text-feature-foreground">
           <span className="bubble-title relative block truncate"><BubbleTitleText text={drawingTitle} /></span>
         </h1>
       </div>

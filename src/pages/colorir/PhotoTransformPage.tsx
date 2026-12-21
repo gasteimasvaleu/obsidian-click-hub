@@ -1,4 +1,5 @@
 import { ArrowNavButton } from "@/components/plataforma/BackArrowButton";
+import { PageContainer } from "@/components/layout/Page";
 import { useNavigate } from 'react-router-dom';
 import { FuturisticNavbar } from '@/components/FuturisticNavbar';
 import { GlassCard } from '@/components/GlassCard';
@@ -29,10 +30,10 @@ const PhotoTransformPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background">
       <FuturisticNavbar />
 
-      <main className="container mx-auto px-4 pt-16 max-w-[58rem]">
+      <PageContainer>
         <ArrowNavButton direction="left" label="Voltar" onClick={() => navigate('/colorir')} className="mb-4" />
 
         <div className="mb-6">
@@ -48,7 +49,7 @@ const PhotoTransformPage = () => {
         <div onClick={handlePageInteraction}>
           <PhotoUploader onTransformed={handleTransformed} />
         </div>
-      </main>
+      </PageContainer>
 
       <AIConsentDialog
         open={showConsent}

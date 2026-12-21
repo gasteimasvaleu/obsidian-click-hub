@@ -242,12 +242,11 @@ const Login = () => {
       <div aria-hidden className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-80 w-80 rounded-full bg-primary/25 blur-3xl" />
       <div className="relative w-full max-w-md space-y-5">
 
-        <div className="relative neon-glow-user feature-bubble bubble-user rounded-3xl px-4 pt-4 overflow-hidden">
-          <div className="border-beam" aria-hidden />
+        <div className="relative glow-card glow-user rounded-3xl px-4 pt-4 overflow-hidden">
           <img src={freiImg.url} alt="Bem-vindo ao BíbliaToon Club" className="mx-auto w-full max-w-[19rem] object-contain" />
         </div>
 
-        <div className="feature-bubble bg-card/60 backdrop-blur-md rounded-3xl p-5 space-y-3 shadow-lg">
+        <div className="glass-panel rounded-3xl p-5 space-y-3">
           {platform !== 'android' && (
             <Button type="button" className="w-full h-12 gap-3 bg-black text-white hover:bg-black/90 font-medium text-base rounded-full shadow-md disabled:opacity-50" disabled={isAppleSigningIn} onClick={handleAppleSignIn}>
               {isAppleSigningIn ? <Loader2 className="h-5 w-5 animate-spin" /> : (<svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">

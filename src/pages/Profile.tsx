@@ -1,4 +1,5 @@
 import imgJogos from '@/assets/perfil/progresso/jogos.png';
+import { PageContainer } from "@/components/layout/Page";
 import imgMusicas from '@/assets/perfil/progresso/musicas.png';
 import imgDevocionais from '@/assets/perfil/progresso/devocionais.png';
 import imgSequencia from '@/assets/perfil/progresso/sequencia.png';
@@ -212,9 +213,9 @@ const Profile = () => {
     (user.email?.includes('privaterelay.appleid.com') ? 'Usuário Apple' : 'Usuário');
 
   return (
-    <div className="min-h-screen bg-background pb-28 md:pb-8">
+    <div className="min-h-screen bg-background">
       <FuturisticNavbar />
-      <div className="container mx-auto px-4 pt-20 max-w-[58rem]">
+      <PageContainer>
         <BubbleSection
           as="h1"
           title={displayName}
@@ -262,9 +263,9 @@ const Profile = () => {
               <div className="space-y-1.5">
                 <div className="flex justify-between text-xs">
                   <span className="text-muted-foreground">Próximo nível</span>
-                  <span className="font-semibold text-primary">{nextLevelPoints} pts</span>
+                  <span className="font-semibold text-progress-strong">{nextLevelPoints} pts</span>
                 </div>
-                <Progress value={levelProgress} className="h-3 rounded-full bg-primary/15" />
+                <Progress value={levelProgress} className="h-3 rounded-full" />
               </div>
             </div>
           </div>
@@ -486,7 +487,7 @@ const Profile = () => {
         <p className="text-center text-xs text-muted-foreground/60 mt-6">
           versão {APP_BUNDLE_VERSION}
         </p>
-      </div>
+      </PageContainer>
     </div>
   );
 };

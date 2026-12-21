@@ -1,4 +1,5 @@
 import amigoTopo from "@/assets/amigo-divino/amigo-divino-topo.mp4.asset.json";
+import { PageContainer } from "@/components/layout/Page";
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
 import { useState } from "react";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
@@ -10,10 +11,10 @@ const AmigoDivino = () => {
   const [isChatOpen, setIsChatOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-background relative pb-24">
+    <div className="min-h-screen bg-background relative">
       <FuturisticNavbar />
       
-      <div className="pt-16 px-4">
+      <PageContainer>
         <div className="flex flex-col items-center w-full">
           {/* Animação */}
           <div className="flex justify-center w-full mb-8">
@@ -50,7 +51,7 @@ const AmigoDivino = () => {
             </NeonButton>
           </GlassCard>
         </div>
-      </div>
+      </PageContainer>
 
       <ChatInterface open={isChatOpen} onClose={() => setIsChatOpen(false)} />
     </div>

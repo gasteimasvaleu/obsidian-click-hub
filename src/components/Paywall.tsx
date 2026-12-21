@@ -85,7 +85,6 @@ export function Paywall({ onUnlocked, onClose }: PaywallProps) {
   return (
     <div className="fixed inset-0 z-[60] bg-background overflow-y-auto flex flex-col px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <div className="glass relative rounded-2xl p-4 mx-auto my-auto w-full max-w-md flex flex-col neon-glow-user">
-        <span aria-hidden className="border-beam" />
         <Button variant="ghost" size="icon" aria-label="Fechar"
           className="absolute right-1 top-1 z-10"
           onClick={() => (onClose ? onClose() : navigate(-1))}>

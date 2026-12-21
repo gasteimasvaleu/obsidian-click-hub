@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PageContainer } from "@/components/layout/Page";
 import { ArrowNavButton } from "@/components/plataforma/BackArrowButton";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 import { BubbleSection } from "@/components/ui/bubble-section";
@@ -50,7 +51,7 @@ const TermosDeUso = () => {
   return (
     <div className="min-h-screen bg-background pb-36">
       <FuturisticNavbar />
-      <div className="container mx-auto px-4 pt-20 max-w-[58rem]">
+      <PageContainer>
         <ArrowNavButton direction="left" label="Voltar" onClick={() => navigate(-1)} className="mb-6" />
 
         <BubbleSection title="Termos de Uso (EULA)" as="h1" cardClassName="space-y-3">
@@ -70,7 +71,7 @@ const TermosDeUso = () => {
           <p>Última atualização: Março de 2026</p>
           <p className="mt-1">Em caso de dúvidas, entre em contato: <Mail /></p>
         </div>
-      </div>
+      </PageContainer>
     </div>
   );
 };

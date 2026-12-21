@@ -1,4 +1,5 @@
 import { ArrowNavButton } from "@/components/plataforma/BackArrowButton";
+import { PageContainer } from "@/components/layout/Page";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -18,7 +19,7 @@ const DIFF_STYLES: Record<string, string> = {
   "Médio": "bg-warning/10 text-warning",
   "Difícil": "bg-destructive/10 text-destructive",
 };
-const BUBBLE = "neon-glow-user feature-bubble bubble-user relative z-[2] rounded-2xl px-4 py-3 text-feature-foreground";
+const BUBBLE = "glow-card glow-user relative z-[2] rounded-3xl px-4 py-3 text-feature-foreground";
 import { fireBasicConfetti, fireRainbowConfetti } from "@/lib/confetti";
 import { useUserProgress } from "@/hooks/useUserProgress";
 import { useAuth } from "@/contexts/AuthContext";
@@ -150,9 +151,9 @@ const QuizPlayer = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background pb-24">
+      <div className="min-h-screen bg-background">
         <FuturisticNavbar />
-        <main className="container mx-auto px-4 pt-24">
+        <PageContainer>
           <div className="max-w-3xl mx-auto space-y-4">
             <Skeleton className="h-8 w-48 bg-muted" />
             <GlassCard>
@@ -164,7 +165,7 @@ const QuizPlayer = () => {
               </div>
             </GlassCard>
           </div>
-        </main>
+        </PageContainer>
       </div>
     );
   }
@@ -182,10 +183,10 @@ const QuizPlayer = () => {
     const percentage = Math.round((score / questions.length) * 100);
 
     return (
-      <div className="min-h-screen bg-background pb-24">
+      <div className="min-h-screen bg-background">
         <FuturisticNavbar />
         
-        <main className="container mx-auto px-4 pt-24">
+        <PageContainer>
           <div className="max-w-2xl mx-auto">
             <GlassCard className="text-center">
               <div className="mb-6">
@@ -222,23 +223,22 @@ const QuizPlayer = () => {
               </div>
             </GlassCard>
           </div>
-        </main>
+        </PageContainer>
       </div>
     );
   }
 
   return (
-      <div className="min-h-screen bg-background pb-32">
+      <div className="min-h-screen bg-background">
       <FuturisticNavbar />
       
-      <main className="container mx-auto px-4 pt-20 max-w-[58rem]">
+      <PageContainer>
         <div className="space-y-6">
           <ArrowNavButton direction="left" label="Voltar" onClick={() => navigate("/games")} />
 
           {/* Header */}
           <div>
             <div className={BUBBLE}>
-              <span className="border-beam" aria-hidden />
               <h1 className="bubble-title relative"><BubbleTitleText text={game.title.replace(/\bQuizz\b/g, "Quiz")} /></h1>
             </div>
             <GlassCard className="-mt-4 rounded-t-none pt-7 space-y-3">
@@ -258,7 +258,6 @@ const QuizPlayer = () => {
           {/* Question Card */}
           <div>
             <div className={BUBBLE}>
-              <span className="border-beam" aria-hidden />
               <h2 className="bubble-title relative text-lg"><BubbleTitleText text={currentQ.question} /></h2>
             </div>
             <GlassCard className="-mt-4 rounded-t-none pt-7">
@@ -302,7 +301,7 @@ const QuizPlayer = () => {
             </GlassCard>
           </div>
         </div>
-      </main>
+      </PageContainer>
     </div>
   );
 };

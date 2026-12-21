@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { PageContainer } from "@/components/layout/Page";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import { Loader2, Send, Lightbulb, BookOpen, Heart } from "lucide-react";
@@ -144,7 +145,7 @@ export default function EstudoChatPage() {
   return (
     <div className="min-h-screen bg-background pb-40">
       <FuturisticNavbar />
-      <main className="container mx-auto max-w-[58rem] px-4 pt-20">
+      <PageContainer>
         <BackArrowButton to="/estudo" label="Voltar para Estudo Bíblico" className="mb-4" />
         <BubbleSection title={study?.title ?? "Estudo"} as="h1">
           <div className={SPLIT_BAR}>
@@ -165,7 +166,7 @@ export default function EstudoChatPage() {
           ) : (
             <div key={i} className="flex gap-3">
               <img src={topo} alt="" width={256} height={256} className="h-9 w-9 shrink-0 rounded-full border border-border bg-card object-contain" />
-              <div className="prose prose-sm min-w-0 max-w-none text-foreground prose-a:font-semibold prose-a:text-primary prose-strong:text-foreground">
+              <div className="ai-text min-w-0 max-w-none text-foreground">
                 <ReactMarkdown components={{ a: ({ href, children }) => href?.startsWith("/") ? <Link to={href}>{children}</Link> : <a href={href} target="_blank" rel="noreferrer">{children}</a> }}>
                   {m.content}
                 </ReactMarkdown>
@@ -234,7 +235,7 @@ export default function EstudoChatPage() {
           </div>
         )}
         <div ref={bottomRef} />
-      </main>
+      </PageContainer>
 
       {!quiz && (
         <form onSubmit={(e) => { e.preventDefault(); send(input); }}

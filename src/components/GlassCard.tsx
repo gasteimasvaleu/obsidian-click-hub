@@ -18,22 +18,18 @@ export const GlassCard = ({
   onClick,
   style 
 }: GlassCardProps) => {
-  const glowClass = 'neon-glow-user';
-  const hoverShadow = 'hover:shadow-[0_0_40px_var(--user-glow-hover)]';
 
   return (
     <div 
       onClick={onClick}
       style={style}
       className={cn(
-        "glass feature-bubble relative rounded-2xl p-6",
-        glowClass,
-        hoverable && `transition-all duration-300 hover:scale-105 ${hoverShadow} cursor-pointer`,
+        "glass-panel relative rounded-3xl p-6",
+        hoverable && "cursor-pointer transition-transform duration-300 hover:scale-[1.02]",
         pressable && "active:scale-[0.98]",
         className
       )}
     >
-      <span aria-hidden className="border-beam" />
       {children}
     </div>
   );

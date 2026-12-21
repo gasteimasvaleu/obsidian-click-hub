@@ -1,4 +1,5 @@
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
+import { PageContainer } from "@/components/layout/Page";
 import { useState } from "react";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 import { GlassCard } from "@/components/GlassCard";
@@ -57,12 +58,12 @@ const Comunidade = () => {
   const hasMore = posts.length < totalPosts;
 
   return (
-    <div className="min-h-screen bg-background relative flex flex-col pb-24">
+    <div className="min-h-screen bg-background relative flex flex-col">
       <FuturisticNavbar />
 
       {/* Video Banner */}
-      <div className="flex justify-center w-full pt-16 pb-4 px-4">
-        <GlassCard className="w-full max-w-4xl p-0 overflow-hidden">
+      <PageContainer>
+        <GlassCard className="mb-4 w-full p-0 overflow-hidden">
           <video 
             src={comunidadeTopo.url}
             className="aspect-video w-full h-auto object-cover"
@@ -75,10 +76,8 @@ const Comunidade = () => {
             }}
           />
         </GlassCard>
-      </div>
 
-      <div className="flex-1 px-4 pb-8">
-        <div className="w-full max-w-4xl mx-auto space-y-4">
+        <div className="space-y-4">
           {/* Header */}
           <SectionHeader title="Comunidade" className="mb-2" />
 
@@ -123,7 +122,8 @@ const Comunidade = () => {
             </>
           )}
         </div>
-      </div>
+      
+      </PageContainer>
     </div>
   );
 };

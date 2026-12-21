@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { PageContainer } from "@/components/layout/Page";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Volume2, VolumeX, RotateCcw, Loader2 } from "lucide-react";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
@@ -100,7 +101,7 @@ const Terco = () => {
   return (
     <div className="min-h-screen bg-background relative">
       <FuturisticNavbar />
-      <div className="container mx-auto px-4 pt-16 pb-32 max-w-[58rem]">
+      <PageContainer>
         <div className="mb-4"><BackArrowButton to="/oracoes" label="Voltar" /></div>
         <GlassCard className="mb-6 w-full overflow-hidden p-0">
           <video src={tercoTopoVideo.url} className="aspect-video h-auto w-full object-cover" autoPlay muted playsInline
@@ -116,8 +117,8 @@ const Terco = () => {
           </div>
           <div className="border-t border-border px-4 py-3">
             <div className="mb-1 flex justify-between text-sm font-semibold text-foreground"><span>{label}</span><span>{Math.round(((finished ? SEQUENCE.length : step) / SEQUENCE.length) * 100)}%</span></div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
-              <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${((finished ? SEQUENCE.length : step) / SEQUENCE.length) * 100}%` }} />
+            <div className="h-2 w-full overflow-hidden rounded-full bg-progress-soft">
+              <div className="h-full rounded-full bg-progress transition-all" style={{ width: `${((finished ? SEQUENCE.length : step) / SEQUENCE.length) * 100}%` }} />
             </div>
             {!finished && <p className="mt-2 text-center text-xs text-muted-foreground">Toque na conta que está brilhando para avançar. Arraste para girar o terço.</p>}
           </div>
@@ -179,7 +180,7 @@ const Terco = () => {
             </ul>
           )}
         </BubbleSection>
-      </div>
+      </PageContainer>
     </div>
   );
 };

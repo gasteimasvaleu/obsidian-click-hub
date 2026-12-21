@@ -1,4 +1,5 @@
 import { ArrowNavButton } from "@/components/plataforma/BackArrowButton";
+import { PageContainer } from "@/components/layout/Page";
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -51,12 +52,12 @@ export default function GamePlayer() {
     return (
       <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
         <FuturisticNavbar />
-        <div className="container mx-auto px-4 pt-24 pb-12">
+        <PageContainer>
           <GlassCard className="max-w-md mx-auto text-center">
             <p className="text-destructive mb-4">Erro ao carregar o jogo</p>
             <ArrowNavButton direction="left" label="Voltar aos Jogos" onClick={() => navigate("/games")} />
           </GlassCard>
-        </div>
+        </PageContainer>
       </div>
     );
   }
@@ -75,12 +76,12 @@ export default function GamePlayer() {
       return (
         <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
           <FuturisticNavbar />
-          <div className="container mx-auto px-4 pt-24 pb-12">
+          <PageContainer>
             <GlassCard className="max-w-md mx-auto text-center">
               <p className="text-destructive mb-4">Tipo de jogo desconhecido</p>
               <ArrowNavButton direction="left" label="Voltar aos Jogos" onClick={() => navigate("/games")} />
             </GlassCard>
-          </div>
+          </PageContainer>
         </div>
       );
   }

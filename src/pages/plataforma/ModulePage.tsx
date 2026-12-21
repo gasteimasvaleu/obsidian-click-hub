@@ -106,11 +106,11 @@ export default function ModulePage() {
       <SectionHeader
         title={module.title}
         description={module.description || undefined}
-        className="mb-0 px-4"
+        className="mb-0"
       />
 
       {/* Back button and lessons */}
-      <div className="p-4 space-y-6">
+      <div className="space-y-6 pt-6">
         <BackArrowButton to={`/plataforma/curso/${module.course_id}`} label="Voltar para o Curso" />
 
         <div className="space-y-4">

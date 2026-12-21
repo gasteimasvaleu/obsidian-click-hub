@@ -8,15 +8,35 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* App-wide light theme (violet) */
-    --background: 210 20% 97%;
-    --foreground: 220 15% 18%;
+    /* App-wide light theme: one cool-white page background, glass surfaces on top.
+       Two accent roles: ACTION (--primary, follows the color the user picks in Profile)
+       for buttons/links/tappable items; PROGRESS (--progress, fixed brand green) for the
+       active nav item, goals, achievements and progress bars. */
+    --background: 228 45% 98%;            /* #F7F8FC */
+    --foreground: 224 32% 14%;            /* 15.6:1 on the background */
 
     --card: 0 0% 100%;
-    --card-foreground: 220 15% 18%;
+    --card-foreground: 224 32% 14%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 15% 18%;
+    --popover-foreground: 224 32% 14%;
+
+    --progress: 142 60% 40%;              /* fills, bars, active icons */
+    --progress-strong: 145 65% 26%;       /* progress-colored text, 6:1 */
+    --progress-soft: 142 55% 93%;         /* progress track / chip background */
+    --progress-foreground: 0 0% 100%;
+
+    /* Glow card middle tones (white text on top): darker where the hue is light. */
+    --glow-bible: 217 91% 50%;
+    --glow-devotional: 270 80% 50%;
+    --glow-prayer: 40 95% 36%;
+    --glow-music: 0 80% 46%;
+    --glow-coloring: 80 92% 28%;
+    --glow-friend: 158 84% 28%;
+    --glow-parents: 330 80% 45%;
+    --glow-games: 95 75% 30%;
+    --glow-community: 245 80% 55%;
+    --user-glow-deep: 270 80% 50%;        /* set from the user's color by ThemePreferencesContext */
 
     --user-accent: 268 70% 56%;
     --user-accent-foreground: 0 0% 100%;
@@ -29,19 +49,19 @@ All colors MUST be HSL.
     --secondary: var(--user-accent-soft);
     --secondary-foreground: var(--user-accent-strong);
 
-    --muted: 210 16% 94%;
-    --muted-foreground: 220 9% 46%;
+    --muted: 228 30% 94%;
+    --muted-foreground: 222 12% 40%;      /* 5.9:1 on the background */
 
     --accent: var(--user-accent-soft);
     --accent-foreground: var(--user-accent-strong);
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 46%;             /* 5.6:1 as text on white */
     --destructive-foreground: 0 0% 100%;
-    --success: 142 70% 36%;
+    --success: var(--progress-strong);
     --warning: 32 95% 44%;
 
-    --border: 210 15% 90%;
-    --input: 210 15% 90%;
+    --border: 228 22% 89%;
+    --input: 228 22% 89%;
     --ring: var(--user-accent);
 
     /* Home feature cards */
@@ -68,7 +88,7 @@ All colors MUST be HSL.
     --user-glow-color: hsl(146 100% 50%);
 
     
-    --radius: 1rem;
+    --radius: 1rem;                       /* small controls; cards use rounded-3xl, pills rounded-full */
 
     --sidebar-background: 0 0% 98%;
 
@@ -126,26 +146,9 @@ All colors MUST be HSL.
   }
 }
 
-/* Scoped first-stage light treatment; internal screens keep their current theme. */
+/* Old scoped light classes: colors now come from :root, only the shadows remain. */
 .home-light,
 .navigation-light {
-  --background: 210 20% 97%;
-  --foreground: 220 15% 18%;
-  --card: 0 0% 100%;
-  --card-foreground: 220 15% 18%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 220 15% 18%;
-  --primary: var(--user-accent);
-  --primary-foreground: var(--user-accent-foreground);
-  --secondary: var(--user-accent-soft);
-  --secondary-foreground: var(--user-accent-strong);
-  --muted: 210 16% 94%;
-  --muted-foreground: 220 9% 46%;
-  --accent: var(--user-accent-soft);
-  --accent-foreground: var(--user-accent-strong);
-  --border: 210 15% 90%;
-  --input: 210 15% 90%;
-  --ring: var(--user-accent);
   --home-shadow: 0 3px 14px hsl(220 20% 20% / 0.045);
   --navigation-shadow: 0 -2px 18px hsl(220 20% 20% / 0.04);
 }
@@ -222,11 +225,10 @@ All colors MUST be HSL.
 
 @layer utilities {
   /* Glass morphism effect */
+  /* Old name kept for screens not migrated yet: same look as .glass-panel, no blur. */
   .glass {
-    background: var(--glass-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--glass-border);
+    background: linear-gradient(180deg, hsl(0 0% 100% / 0.92), hsl(0 0% 100% / 0.78));
+    border: 1px solid hsl(var(--foreground) / 0.08);
   }
   
   /* Navbar glass effect */
@@ -389,8 +391,7 @@ All colors MUST be HSL.
 
 /* Shortcut cards: translucent "water bubble" glass keeping each feature color. */
 .feature-bubble {
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  /* No backdrop-filter: dozens of blurred cards make scrolling stutter on Android. */
   border: 1px solid hsl(0 0% 100% / 0.35);
   box-shadow:
     inset 0 2px 6px hsl(0 0% 100% / 0.45),
@@ -425,9 +426,9 @@ All colors MUST be HSL.
 }
 .feature-bubble > .border-beam { z-index: 1; }
 
-/* Light glass cards get the same bubble highlight + soft colored shadow. */
+/* Light glass cards: same soft neutral shadow as .glass-panel. */
 :root:not(.dark) .glass {
-  box-shadow: inset 0 2px 6px hsl(0 0% 100% / 0.6), inset 0 -8px 16px hsl(220 20% 20% / 0.04), 0 6px 18px var(--user-glow);
+  box-shadow: 0 12px 30px -18px hsl(var(--foreground) / 0.25);
 }
 .dark .neon-glow-user.neon-glow-user { box-shadow: 0 0 30px var(--user-glow); }
 .dark .navbar-glass.navbar-glass { background: rgba(0,0,0,0.85); border-bottom: 0; }
@@ -443,11 +444,9 @@ All colors MUST be HSL.
 @media (min-width: 768px) {
   .bubble-title { font-size: 1.5rem; }
 }
+/* Was a white-to-tint gradient; solid keeps titles legible on colored cards. */
 .text-gradient-title {
-  background: linear-gradient(90deg, hsl(0 0% 100%), hsl(var(--user-title-end)));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: inherit;
 }
 
 /* Back arrow button flow */
@@ -476,4 +475,129 @@ All colors MUST be HSL.
 .logo-pop {
   --logo-ol: hsl(0 0% 0% / 0.45);
   filter: drop-shadow(0.5px 0 0 var(--logo-ol)) drop-shadow(-0.5px 0 0 var(--logo-ol)) drop-shadow(0 0.5px 0 var(--logo-ol)) drop-shadow(0 -0.5px 0 var(--logo-ol));
+}
+
+/* ============================================================
+   Glass design system (white background). Three surfaces:
+   .glass-panel  neutral card, no blur
+   .glow-card    colored card (+ .glow-<color>), white text
+   .liquid-glass only for what floats over content (bars, sheets, menus)
+   ============================================================ */
+@layer components {
+  .glass-panel {
+    background: linear-gradient(180deg, hsl(0 0% 100% / 0.92), hsl(0 0% 100% / 0.78));
+    border: 1px solid hsl(var(--foreground) / 0.08);
+    box-shadow: 0 12px 30px -18px hsl(var(--foreground) / 0.25);
+  }
+
+  .glow-card {
+    --glow: var(--user-glow-deep);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: hsl(0 0% 100%);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, hsl(var(--glow)) 80%, white) 0%,
+      hsl(var(--glow)) 45%,
+      hsl(var(--glow)) 60%,
+      color-mix(in srgb, hsl(var(--glow)) 86%, white) 100%
+    );
+    border: 1px solid hsl(0 0% 100% / 0.18);
+    box-shadow:
+      inset 0 1px 0 hsl(0 0% 100% / 0.28),
+      0 12px 28px -16px hsl(var(--glow) / 0.75);
+  }
+  /* Blurred glowing core in the middle of the card. */
+  .glow-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 18%;
+    right: 18%;
+    top: 22%;
+    bottom: 22%;
+    border-radius: 9999px;
+    background: color-mix(in srgb, hsl(var(--glow)) 70%, white);
+    opacity: 0.55;
+    filter: blur(26px);
+    pointer-events: none;
+  }
+
+  .glow-user { --glow: var(--user-glow-deep); }
+  .glow-action { --glow: var(--user-accent); }
+  .glow-progress { --glow: var(--progress); }
+  .glow-bible { --glow: var(--glow-bible); }
+  .glow-devotional { --glow: var(--glow-devotional); }
+  .glow-prayer { --glow: var(--glow-prayer); }
+  .glow-music { --glow: var(--glow-music); }
+  .glow-coloring { --glow: var(--glow-coloring); }
+  .glow-friend { --glow: var(--glow-friend); }
+  .glow-parents { --glow: var(--glow-parents); }
+  .glow-games { --glow: var(--glow-games); }
+  .glow-community { --glow: var(--glow-community); }
+
+  .liquid-glass {
+    background: hsl(0 0% 100% / 0.72);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    backdrop-filter: blur(24px) saturate(1.6);
+    border: 1px solid hsl(0 0% 100% / 0.9);
+    box-shadow:
+      inset 0 1px 0 hsl(0 0% 100% / 0.9),
+      0 10px 30px -12px hsl(var(--foreground) / 0.25);
+  }
+}
+
+/* Text written by the AI or in markdown: bullets, numbers and paragraph spacing
+   (the typography plugin is not enabled, so prose-* classes do nothing). */
+@layer components {
+  .ai-text { @apply text-sm leading-relaxed; }
+  .ai-text > * + * { @apply mt-2; }
+  .ai-text ul { @apply list-disc space-y-1 pl-5 marker:text-primary; }
+  .ai-text ol { @apply list-decimal space-y-1 pl-5 marker:text-primary marker:font-semibold; }
+  .ai-text li > p { @apply m-0; }
+  .ai-text h1, .ai-text h2, .ai-text h3 { @apply text-base font-semibold text-foreground; }
+  .ai-text strong { @apply font-semibold text-foreground; }
+  .ai-text a { @apply font-semibold text-primary underline-offset-2 hover:underline; }
+  .ai-text blockquote { @apply border-l-2 border-primary/40 pl-3 italic; }
+}
+
+/* ============================================================
+   Water-drop glass: only the floating bars (bottom menu, top bar)
+   and the "Mais" sheet. Curved shine on top, bright rounded edges,
+   tinted depth below. `.water-lens` also bends what scrolls behind
+   it where the browser can (see WaterGlassDefs.tsx).
+   ============================================================ */
+@layer components {
+  .water-glass {
+    background:
+      radial-gradient(140% 95% at 50% -35%, hsl(0 0% 100% / 0.8), hsl(0 0% 100% / 0) 58%),
+      linear-gradient(180deg, hsl(0 0% 100% / 0.66), hsl(0 0% 100% / 0.54));
+    -webkit-backdrop-filter: blur(14px) saturate(1.9) brightness(1.04);
+    backdrop-filter: blur(14px) saturate(1.9) brightness(1.04);
+    border: 1px solid hsl(0 0% 100% / 0.75);
+    box-shadow:
+      inset 0 1.5px 0 hsl(0 0% 100% / 0.95),
+      inset 0 -1px 0 hsl(0 0% 100% / 0.6),
+      inset 16px 0 18px -16px hsl(0 0% 100% / 0.95),
+      inset -16px 0 18px -16px hsl(0 0% 100% / 0.95),
+      inset 0 -12px 22px -16px hsl(var(--primary) / 0.22),
+      0 14px 34px -14px hsl(var(--foreground) / 0.32),
+      0 2px 6px -2px hsl(var(--foreground) / 0.08);
+  }
+  .lens-ok .water-glass.water-lens {
+    -webkit-backdrop-filter: url(#water-lens) blur(4px) saturate(1.9) brightness(1.04);
+    backdrop-filter: url(#water-lens) blur(4px) saturate(1.9) brightness(1.04);
+  }
+  /* The little drop that slides to the active item of the bottom menu. */
+  .water-drop {
+    background:
+      radial-gradient(120% 80% at 50% 0%, hsl(0 0% 100% / 0.95), hsl(0 0% 100% / 0) 62%),
+      hsl(var(--progress-soft) / 0.92);
+    border: 1px solid hsl(0 0% 100% / 0.95);
+    box-shadow:
+      inset 0 1px 1px hsl(0 0% 100%),
+      inset 0 -4px 8px -3px hsl(var(--progress) / 0.3),
+      0 6px 12px -6px hsl(var(--progress-strong) / 0.45);
+  }
 }

@@ -1,4 +1,5 @@
 import { stripEmoji } from "@/lib/stripEmoji";
+import { PageContainer } from "@/components/layout/Page";
 import { checkStickers } from "@/lib/figurinhas/imagens";
 import { BubbleTitleText } from "@/components/ui/bubble-title-text";
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
@@ -383,10 +384,10 @@ ${stripEmoji(devotional.prayer)}
   const isCompleted = progress?.marked_as_read || false;
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background">
       <FuturisticNavbar />
       
-      <div className="container mx-auto px-4 pt-16 max-w-[58rem]">
+      <PageContainer>
         {/* Video animation */}
         <div className="flex justify-center w-full mb-8">
           <GlassCard className="w-full max-w-4xl p-0 overflow-hidden">
@@ -412,8 +413,7 @@ ${stripEmoji(devotional.prayer)}
         </div>
 
         <div className="mb-6">
-          <div className="neon-glow-user feature-bubble bubble-user relative z-[2] rounded-2xl px-4 py-3 text-feature-foreground">
-            <span aria-hidden className="border-beam" />
+          <div className="glow-card glow-user relative z-[2] rounded-3xl px-4 py-3 text-feature-foreground">
             <h2 className="bubble-title relative"><BubbleTitleText text="Introdução" /></h2>
           </div>
           <GlassCard className="-mt-4 pt-7 rounded-t-none">
@@ -422,8 +422,7 @@ ${stripEmoji(devotional.prayer)}
         </div>
 
         <div className="mb-6">
-          <div className="neon-glow-user feature-bubble bubble-user relative z-[2] rounded-2xl px-4 py-3 text-feature-foreground">
-            <span aria-hidden className="border-beam" />
+          <div className="glow-card glow-user relative z-[2] rounded-3xl px-4 py-3 text-feature-foreground">
             <h2 className="bubble-title relative"><BubbleTitleText text="Versículo do Dia" /></h2>
           </div>
           <GlassCard className="-mt-4 pt-7 rounded-t-none">
@@ -437,8 +436,7 @@ ${stripEmoji(devotional.prayer)}
         </div>
 
         <div className="mb-6">
-          <div className="neon-glow-user feature-bubble bubble-user relative z-[2] rounded-2xl px-4 py-3 text-feature-foreground">
-            <span aria-hidden className="border-beam" />
+          <div className="glow-card glow-user relative z-[2] rounded-3xl px-4 py-3 text-feature-foreground">
             <h2 className="bubble-title relative"><BubbleTitleText text="Reflexão" /></h2>
           </div>
           <GlassCard className="-mt-4 pt-7 rounded-t-none">
@@ -447,8 +445,7 @@ ${stripEmoji(devotional.prayer)}
         </div>
 
         <div className="mb-6">
-          <div className="neon-glow-user feature-bubble bubble-user relative z-[2] rounded-2xl px-4 py-3 text-feature-foreground">
-            <span aria-hidden className="border-beam" />
+          <div className="glow-card glow-user relative z-[2] rounded-3xl px-4 py-3 text-feature-foreground">
             <h2 className="bubble-title relative"><BubbleTitleText text="Para Refletir" /></h2>
           </div>
           <GlassCard className="-mt-4 pt-7 rounded-t-none">
@@ -457,8 +454,7 @@ ${stripEmoji(devotional.prayer)}
         </div>
 
         <div className="mb-6">
-          <div className="neon-glow-user feature-bubble bubble-user relative z-[2] rounded-2xl px-4 py-3 text-feature-foreground">
-            <span aria-hidden className="border-beam" />
+          <div className="glow-card glow-user relative z-[2] rounded-3xl px-4 py-3 text-feature-foreground">
             <h2 className="bubble-title relative"><BubbleTitleText text="Aplicações Práticas" /></h2>
           </div>
           <GlassCard className="-mt-4 pt-7 rounded-t-none">
@@ -469,8 +465,7 @@ ${stripEmoji(devotional.prayer)}
         </div>
 
         <div className="mb-6">
-          <div className="neon-glow-user feature-bubble bubble-user relative z-[2] rounded-2xl px-4 py-3 text-feature-foreground">
-            <span aria-hidden className="border-beam" />
+          <div className="glow-card glow-user relative z-[2] rounded-3xl px-4 py-3 text-feature-foreground">
             <h2 className="bubble-title relative"><BubbleTitleText text="Oração" /></h2>
           </div>
           <GlassCard className="-mt-4 pt-7 rounded-t-none">
@@ -479,10 +474,9 @@ ${stripEmoji(devotional.prayer)}
         </div>
 
         <div
-          className="neon-glow-user feature-bubble bubble-user relative rounded-2xl mb-6 grid divide-x divide-primary-foreground/25 overflow-hidden"
+          className="glow-card glow-user relative rounded-3xl mb-6 grid divide-x divide-primary-foreground/25 overflow-hidden"
           style={{ gridTemplateColumns: `repeat(${user || isCompleted ? 3 : 2}, minmax(0, 1fr))` }}
         >
-          <span aria-hidden className="border-beam" />
           {(user || isCompleted) && (
             <button
               type="button"
@@ -517,10 +511,9 @@ ${stripEmoji(devotional.prayer)}
 
         {user && (
           <div className="mb-6">
-            <div className="neon-glow-user feature-bubble bubble-user relative z-[2] rounded-2xl px-4 py-3 text-feature-foreground">
-              <span aria-hidden className="border-beam" />
-              <h2 className="bubble-title relative"><BubbleTitleText text="Minhas Anotações" /></h2>
-            </div>
+            <div className="glow-card glow-user relative z-[2] rounded-3xl px-4 py-3 text-feature-foreground">
+            <h2 className="bubble-title relative"><BubbleTitleText text="Minhas Anotações" /></h2>
+          </div>
             <GlassCard className="-mt-4 pt-7 rounded-t-none">
             <Textarea
               placeholder="Escreva suas reflexões pessoais sobre este devocional..."
@@ -539,7 +532,7 @@ ${stripEmoji(devotional.prayer)}
           </GlassCard>
           </div>
         )}
-      </div>
+      </PageContainer>
     </div>
   );
 }

@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 export function StepProgress({ current, total }: { current: number; total: number }) {
   const pct = Math.round((current / total) * 100);
   return (
-    <div className="feature-bubble relative rounded-2xl bg-card/40 backdrop-blur-md px-4 py-4 mb-8">
+    <div className="glass-panel relative rounded-3xl px-4 py-4 mb-8">
       <div className="relative z-[2] flex items-center justify-between mb-3">
         <span className="font-system font-black tracking-tight text-foreground">
           Passo {current} de {total}

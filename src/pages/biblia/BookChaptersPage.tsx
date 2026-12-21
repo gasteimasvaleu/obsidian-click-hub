@@ -1,4 +1,5 @@
 import { BackArrowButton } from "@/components/plataforma/BackArrowButton";
+import { PageContainer } from "@/components/layout/Page";
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
 import { useParams, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -45,10 +46,10 @@ export default function BookChaptersPage() {
   const current = Math.min(Math.max(1, selected), Math.max(1, total));
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background">
       <FuturisticNavbar />
       
-      <div className="container mx-auto px-4 pt-20 max-w-[58rem]">
+      <PageContainer>
         <BackArrowButton to={"/biblia"} label="Voltar" className="mb-4" />
         <SectionHeader title={book?.name} description={book?.chapters_count ? `${book.chapters_count} capítulos` : undefined} className="mb-6" />
 
@@ -88,7 +89,7 @@ export default function BookChaptersPage() {
               onClick={() => navigate(`/biblia/${bookId}/${current}`)} />
           </BubbleSection>
         )}
-      </div>
+      </PageContainer>
     </div>
   );
 }

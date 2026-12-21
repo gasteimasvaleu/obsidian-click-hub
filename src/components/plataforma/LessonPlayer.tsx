@@ -274,10 +274,9 @@ export function LessonPlayer({
           <div className="pt-2">
             <Button
               variant="ghost"
-              className="neon-glow-user feature-bubble bubble-user relative h-auto w-full justify-between rounded-2xl px-4 py-3 text-feature-foreground hover:bg-transparent hover:text-feature-foreground"
+              className="glow-card glow-user relative h-auto w-full justify-between rounded-3xl px-4 py-3 text-feature-foreground hover:bg-transparent hover:text-feature-foreground"
               onClick={() => setShowRelated(!showRelated)}
             >
-              <span aria-hidden className="border-beam" />
               <span className="bubble-title relative">Próximas <span className="text-gradient-title">aulas ({relatedLessons.length})</span></span>
               {showRelated ? (
                 <ChevronUp className="h-5 w-5" />

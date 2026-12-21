@@ -58,9 +58,8 @@ export function ResponsiveHeroBanner({
   }
 
   return (
-    <div className={card ? "px-4 pt-4 pb-4" : "relative w-full"}>
-      <div className={card ? "neon-glow-user relative overflow-hidden rounded-2xl" : "relative"}>
-      {card && <span aria-hidden className="border-beam z-[1]" />}
+    <div className={card ? "mb-8" : "relative w-full"}>
+      <div className={card ? "glass-panel relative overflow-hidden rounded-3xl" : "relative"}>
       <AspectRatio ratio={aspectRatio}>
         {showVideo ? (
           <video

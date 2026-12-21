@@ -1,4 +1,5 @@
 import { ArrowNavButton } from "@/components/plataforma/BackArrowButton";
+import { PageContainer } from "@/components/layout/Page";
 import { BackArrowButton } from "@/components/plataforma/BackArrowButton";
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
 import { useState } from "react";
@@ -81,10 +82,10 @@ export default function ChapterReaderPage() {
   const totalPages = Math.ceil((verses?.length || 0) / VERSES_PER_PAGE);
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background">
       <FuturisticNavbar />
       
-      <div className="container mx-auto px-4 pt-20 max-w-[58rem]">
+      <PageContainer>
         <BackArrowButton to={`/biblia/${bookId}`} label="Voltar" className="mb-4" />
         <SectionHeader title={book?.name} description={`Capítulo ${chapterNumber}${verses?.length ? ` · ${verses.length} versículos` : ""}`} className="mb-6" />
 
@@ -111,7 +112,7 @@ export default function ChapterReaderPage() {
             <ArrowNavButton direction="right" label="Próxima página" onClick={() => setCurrentPage(p => Math.min(totalPages - 1, p + 1))} disabled={currentPage === totalPages - 1} className="flex-1" />
           </div>
         )}
-      </div>
+      </PageContainer>
     </div>
   );
 }

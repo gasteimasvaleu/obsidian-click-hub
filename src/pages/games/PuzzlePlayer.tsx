@@ -1,4 +1,5 @@
 import { ArrowNavButton } from "@/components/plataforma/BackArrowButton";
+import { PageContainer } from "@/components/layout/Page";
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -172,7 +173,7 @@ export default function PuzzlePlayer() {
     return (
       <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
         <FuturisticNavbar />
-        <div className="container mx-auto px-4 pt-24 pb-12">
+        <PageContainer>
           <div className="max-w-4xl mx-auto space-y-6">
             <GlassCard className="space-y-4">
               <Skeleton className="h-8 w-64 bg-muted" />
@@ -183,7 +184,7 @@ export default function PuzzlePlayer() {
               <GridSkeleton rows={4} cols={4} className="max-w-md mx-auto" />
             </GlassCard>
           </div>
-        </div>
+        </PageContainer>
       </div>
     );
   }
@@ -192,12 +193,12 @@ export default function PuzzlePlayer() {
     return (
       <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
         <FuturisticNavbar />
-        <div className="container mx-auto px-4 pt-24 pb-12">
+        <PageContainer>
           <GlassCard className="max-w-md mx-auto text-center">
             <p className="text-destructive mb-4">Jogo não encontrado</p>
             <ArrowNavButton direction="left" label="Voltar aos Jogos" onClick={() => navigate("/games")} />
           </GlassCard>
-        </div>
+        </PageContainer>
       </div>
     );
   }
@@ -210,7 +211,7 @@ export default function PuzzlePlayer() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
       <FuturisticNavbar />
-      <div className="container mx-auto px-4 pt-24 pb-32">
+      <PageContainer>
         <div className="max-w-4xl mx-auto space-y-6">
           {/* Header */}
           <GlassCard>
@@ -301,7 +302,7 @@ export default function PuzzlePlayer() {
             <ArrowNavButton direction="left" label="Voltar aos Jogos" onClick={() => navigate("/games")} />
           </div>
         </div>
-      </div>
+      </PageContainer>
     </div>
   );
 }

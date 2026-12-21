@@ -1,4 +1,5 @@
 import { ArrowNavButton } from "@/components/plataforma/BackArrowButton";
+import { PageContainer } from "@/components/layout/Page";
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -191,12 +192,12 @@ export default function MemoryPlayer() {
     return (
       <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
         <FuturisticNavbar />
-        <div className="container mx-auto px-4 pt-24 pb-12">
+        <PageContainer>
           <GlassCard className="max-w-4xl mx-auto space-y-4">
             <Skeleton className="h-8 w-64 bg-muted" />
             <GridSkeleton rows={4} cols={6} className="max-w-2xl mx-auto" />
           </GlassCard>
-        </div>
+        </PageContainer>
       </div>
     );
   }
@@ -205,12 +206,12 @@ export default function MemoryPlayer() {
     return (
       <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
         <FuturisticNavbar />
-        <div className="container mx-auto px-4 pt-24 pb-12">
+        <PageContainer>
           <GlassCard>
             <p className="text-destructive text-center">Jogo não encontrado</p>
             <ArrowNavButton direction="left" label="Voltar aos Jogos" onClick={() => navigate("/games")} />
           </GlassCard>
-        </div>
+        </PageContainer>
       </div>
     );
   }
@@ -222,7 +223,7 @@ export default function MemoryPlayer() {
     return (
       <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
         <FuturisticNavbar />
-        <div className="container mx-auto px-4 pt-24 pb-12">
+        <PageContainer>
           <GlassCard className="max-w-2xl mx-auto text-center">
             <h2 className="text-3xl font-bold text-primary mb-4">Parabéns!</h2>
             <p className="text-xl mb-6">Você completou o jogo da memória!</p>
@@ -253,7 +254,7 @@ export default function MemoryPlayer() {
               <ArrowNavButton direction="left" label="Voltar aos Jogos" onClick={() => navigate("/games")} />
             </div>
           </GlassCard>
-        </div>
+        </PageContainer>
       </div>
     );
   }
@@ -261,7 +262,7 @@ export default function MemoryPlayer() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
       <FuturisticNavbar />
-      <div className="container mx-auto px-4 pt-24 pb-32">
+      <PageContainer>
         <GlassCard className="max-w-4xl mx-auto">
           <div className="mb-6">
             <h1 className="text-2xl md:text-3xl font-bold text-primary mb-2">{game.title}</h1>
@@ -306,7 +307,7 @@ export default function MemoryPlayer() {
             <ArrowNavButton direction="left" label="Voltar aos Jogos" onClick={() => navigate("/games")} />
           </div>
         </GlassCard>
-      </div>
+      </PageContainer>
     </div>
   );
 }

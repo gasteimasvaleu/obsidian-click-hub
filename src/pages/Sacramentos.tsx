@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PageContainer } from "@/components/layout/Page";
 import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Award, Check, Lock } from "lucide-react";
@@ -78,7 +79,7 @@ const Sacramentos = () => {
   return (
     <div className="min-h-screen bg-background relative">
       <FuturisticNavbar />
-      <div className="container mx-auto px-4 pt-16 pb-32 max-w-[58rem]">
+      <PageContainer>
         <GlassCard className="mb-6 flex w-full items-center gap-4 overflow-hidden p-4">
           <img src={capa} alt="" className="h-20 w-20 shrink-0 object-contain" />
           <p className="text-sm leading-relaxed text-foreground/90">Uma preparação em etapas para viver os sacramentos com alegria. Leia junto com a criança, rezem e respondam o quiz para abrir a próxima etapa.</p>
@@ -181,7 +182,7 @@ const Sacramentos = () => {
             )}
           </>
         )}
-      </div>
+      </PageContainer>
     </div>
   );
 };

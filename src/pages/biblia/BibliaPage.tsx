@@ -1,4 +1,5 @@
 import { SPLIT_BAR } from "@/components/ui/bubble-section";
+import { PageContainer } from "@/components/layout/Page";
 import { getBookIllustration } from "@/data/bookIllustrations";
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
 import { useState } from "react";
@@ -105,10 +106,10 @@ export default function BibliaPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background">
       <FuturisticNavbar />
       
-      <div className="container mx-auto px-4 pt-20 max-w-[58rem]">
+      <PageContainer>
         {/* Video animation */}
         <div className="flex justify-center w-full mb-8">
           <GlassCard className="w-full max-w-4xl p-0 overflow-hidden">
@@ -129,7 +130,7 @@ export default function BibliaPage() {
         </div>
 
         <div className="w-full max-w-4xl mx-auto">
-          <SectionHeader title="Bíblia Interativa" description="Explore as Sagradas Escrituras de forma interativa e organize seus estudos" className="mb-6" />
+          <SectionHeader title="Bíblia Interativa" description="Explore as Sagradas Escrituras de forma interativa e organize seus estudos" />
         </div>
 
         <div className="relative mb-6">
@@ -181,7 +182,7 @@ export default function BibliaPage() {
             })}
           </TabsContent>
         </Tabs>
-      </div>
+      </PageContainer>
     </div>
   );
 }

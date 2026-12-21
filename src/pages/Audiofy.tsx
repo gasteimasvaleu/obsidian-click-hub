@@ -1,4 +1,5 @@
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
+import { PageContainer } from "@/components/layout/Page";
 import { useEffect, useState, useRef } from "react";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 import { GlassCard } from "@/components/GlassCard";
@@ -107,7 +108,7 @@ const Audiofy = () => {
     <div className={`min-h-screen bg-background relative ${showPlayer ? 'pb-56' : 'pb-24'}`}>
       <FuturisticNavbar />
       
-      <div className="flex items-center justify-center min-h-screen pt-16 px-4">
+      <PageContainer className="flex min-h-screen items-center justify-center">
         <div className="flex flex-col items-center w-full">
           {/* Top illustration */}
           <div className="flex justify-center w-full mb-8">
@@ -156,7 +157,7 @@ const Audiofy = () => {
             )}
           </GlassCard>
         </div>
-      </div>
+      </PageContainer>
 
       {/* Persistent Audio Player */}
       {showPlayer && playlist.length > 0 && (

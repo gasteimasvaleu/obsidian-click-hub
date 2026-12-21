@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
+import { PageContainer } from "@/components/layout/Page";
 import { useNavigate } from "react-router-dom";
 import { Trash2, Loader2, Send } from "lucide-react";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 import { BubbleSection, SPLIT_BAR } from "@/components/ui/bubble-section";
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
 import { ArrowNavButton } from "@/components/plataforma/BackArrowButton";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectPillTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -69,9 +70,9 @@ export default function EstudoListPage() {
   const book = books.find((b) => b.id === bookId);
 
   return (
-    <div className="min-h-screen bg-background pb-28">
+    <div className="min-h-screen bg-background">
       <FuturisticNavbar />
-      <main className="container mx-auto max-w-[58rem] px-4 pt-20">
+      <PageContainer>
         <GlassCard className="w-full p-0 overflow-hidden mb-6">
           <video
             src={estudoTopo.url}
@@ -111,13 +112,13 @@ export default function EstudoListPage() {
         </div>
 
         <BubbleSection title="Estudar um trecho">
-          <div className="grid grid-cols-[1fr_7rem] gap-2">
+          <div className="grid grid-cols-[1fr_8rem] gap-2">
             <Select value={bookId} onValueChange={(v) => { setBookId(v); setChapter(""); }}>
-              <SelectTrigger className="h-11"><SelectValue placeholder="Livro" /></SelectTrigger>
+              <SelectPillTrigger label="Livro"><SelectValue placeholder="Escolha" /></SelectPillTrigger>
               <SelectContent className="max-h-72">{books.map((b) => <SelectItem key={b.id} value={b.id}>{b.name}</SelectItem>)}</SelectContent>
             </Select>
             <Select value={chapter} onValueChange={setChapter} disabled={!book}>
-              <SelectTrigger className="h-11"><SelectValue placeholder="Cap." /></SelectTrigger>
+              <SelectPillTrigger label="Capítulo"><SelectValue placeholder="—" /></SelectPillTrigger>
               <SelectContent className="max-h-72">
                 {book && Array.from({ length: book.chapters_count }, (_, i) => <SelectItem key={i} value={String(i + 1)}>{i + 1}</SelectItem>)}
               </SelectContent>
@@ -160,7 +161,7 @@ export default function EstudoListPage() {
             </ul>
           )}
         </BubbleSection>
-      </main>
+      </PageContainer>
       <AIConsentDialog open={showConsent} onAccept={() => { acceptConsent(); pending?.(); }} onCancel={() => setShowConsent(false)} />
     </div>
   );

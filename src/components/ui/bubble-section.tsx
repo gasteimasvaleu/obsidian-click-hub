@@ -16,8 +16,7 @@ export function BubbleSection({
 }) {
   return (
     <section className={cn("mb-6", className)}>
-      <div className="neon-glow-user feature-bubble bubble-user relative z-[2] flex items-center gap-2 rounded-2xl px-4 py-3 text-feature-foreground">
-        <span className="border-beam" aria-hidden />
+      <div className="glow-card glow-user relative z-[2] flex items-center gap-2 rounded-3xl px-4 py-3 text-feature-foreground">
         <Tag className="bubble-title relative min-w-0 flex-1"><BubbleTitleText text={title} /></Tag>
         {titleExtra && <div className="relative shrink-0">{titleExtra}</div>}
       </div>

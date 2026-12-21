@@ -1,29 +1,21 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
+import { motion } from "framer-motion"
 import { Link, useLocation, useNavigate } from "react-router-dom"
-import { LucideIcon, X, Plus } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { LucideIcon, LogIn, LogOut, Settings } from "lucide-react"
 import { cn } from "@/lib/utils"
-import amigoImg from "@/assets/more-menu/amigo-divino.png"
-import estudoImg from "@/assets/more-menu/estudo-biblico.png"
-import devocionalImg from "@/assets/more-menu/devocional.png"
-import oracoesImg from "@/assets/more-menu/oracoes.png"
-import bibliafyImg from "@/assets/more-menu/bibliafy.png"
-import colorirImg from "@/assets/more-menu/colorir.png"
-import gamesImg from "@/assets/more-menu/games.png"
-import tercoImg from "@/assets/more-menu/terco.png"
-import liturgiaImg from "@/assets/more-menu/liturgia.png"
-import sacramentosImg from "@/assets/more-menu/sacramentos.webp"
-import comunidadeImg from "@/assets/more-menu/comunidade.png"
-import perfilImg from "@/assets/more-menu/perfil.png"
-import sobreImg from "@/assets/more-menu/sobre.png"
-import politicaImg from "@/assets/more-menu/politica-familia.png"
-import termosImg from "@/assets/more-menu/termos.png"
+import { useAuth } from "@/contexts/AuthContext"
+import { BrandLogo } from "@/components/BrandLogo"
+import { Icon3D, type Icon3DName } from "@/components/Icon3D"
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet"
 
-interface NavItem {
+export interface NavItem {
   name: string
   url: string
   icon: LucideIcon
   shortName?: string
+  /** The app's main action: big round button in the middle of the bar. */
+  isCenter?: boolean
+  /** Opens the "Mais" sheet instead of navigating. */
   isMenu?: boolean
 }
 
@@ -32,139 +24,220 @@ interface NavBarProps {
   className?: string
 }
 
+/**
+ * Every area that is not in the bottom bar lives here.
+ * Rule: every new user-facing route of the app gets an entry in this list.
+ */
 const moreMenuItems = [
-  { name: 'Estudo Bíblico', url: '/estudo', image: estudoImg },
-  { name: 'Amigo Divino', url: '/amigodivino', image: amigoImg },
-  { name: 'Devocional', url: '/devocional', image: devocionalImg },
-  { name: 'Orações', url: '/oracoes', image: oracoesImg },
-  { name: 'Terço', url: '/terco', image: tercoImg },
-  { name: 'Liturgia', url: '/liturgia', image: liturgiaImg },
-  { name: 'Comunhão e Crisma', url: '/sacramentos', image: sacramentosImg },
-  { name: 'Bíbliafy', url: '/audiofy', image: bibliafyImg },
-  { name: 'Colorir', url: '/colorir', image: colorirImg },
-  { name: 'Games', url: '/games', image: gamesImg },
-  { name: 'Comunidade', url: '/comunidade', image: comunidadeImg },
-  { name: 'Meu Perfil', url: '/profile', image: perfilImg },
-  { name: 'Sobre', url: '/sobre', image: sobreImg },
-  { name: 'Política Família', url: '/politica-familia', image: politicaImg },
-  { name: 'Termos de Uso', url: '/termos-de-uso', image: termosImg },
+  { name: 'Estudo Bíblico', url: '/estudo', icon: 'estudo-biblico' as Icon3DName },
+  { name: 'Amigo Divino', url: '/amigodivino', icon: 'amigo-divino' as Icon3DName },
+  { name: 'Devocional', url: '/devocional', icon: 'devocional' as Icon3DName },
+  { name: 'Orações', url: '/oracoes', icon: 'oracoes' as Icon3DName },
+  { name: 'Terço', url: '/terco', icon: 'terco' as Icon3DName },
+  { name: 'Liturgia', url: '/liturgia', icon: 'liturgia' as Icon3DName },
+  { name: 'Comunhão e Crisma', url: '/sacramentos', icon: 'sacramentos' as Icon3DName },
+  { name: 'Bíbliafy', url: '/audiofy', icon: 'bibliafy' as Icon3DName },
+  { name: 'Colorir', url: '/colorir', icon: 'colorir' as Icon3DName },
+  { name: 'Games', url: '/games', icon: 'games' as Icon3DName },
+  { name: 'Comunidade', url: '/comunidade', icon: 'comunidade' as Icon3DName },
+  { name: 'Meu Perfil', url: '/profile', icon: 'perfil' as Icon3DName },
+  { name: 'Sobre', url: '/sobre', icon: 'sobre' as Icon3DName },
+  { name: 'Política Família', url: '/politica-familia', icon: 'politica-familia' as Icon3DName },
+  { name: 'Termos de Uso', url: '/termos-de-uso', icon: 'termos' as Icon3DName },
 ]
 
-export function NavBar({ items, className }: NavBarProps) {
-  const location = useLocation()
-  const navigate = useNavigate()
-  const [activeTab, setActiveTab] = useState(items[0].name)
-  const light = true
-  const [moreOpen, setMoreOpen] = useState(false)
+const isOnRoute = (pathname: string, url: string) =>
+  url === '/' ? pathname === '/' : pathname === url || pathname.startsWith(`${url}/`)
 
-  useEffect(() => {
-    const currentItem = items.find(item => item.url === location.pathname)
-    if (currentItem) {
-      setActiveTab(currentItem.name)
-    }
-  }, [location.pathname, items])
+const vibrate = () => {
+  if ('vibrate' in navigator && window.innerWidth < 768) navigator.vibrate(10)
+}
+
+/** Water drop behind the active item; it slides to the next item on navigation. */
+function ActiveDrop() {
+  return (
+    <motion.span
+      layoutId="nav-water-drop"
+      aria-hidden="true"
+      className="water-drop absolute inset-x-1 inset-y-1.5 -z-10 rounded-full"
+      transition={{ type: "spring", stiffness: 420, damping: 30, mass: 0.8 }}
+    />
+  )
+}
+
+export function NavBar({ items, className }: NavBarProps) {
+  const { pathname } = useLocation()
+  const [moreOpen, setMoreOpen] = useState(false)
+  const inMoreArea = moreMenuItems.some((m) => isOnRoute(pathname, m.url)) || isOnRoute(pathname, '/admin')
 
   return (
     <>
-      {/* Backdrop to close menu */}
-      {moreOpen && (
-        <div
-          className="fixed inset-0 z-40"
-          onClick={() => setMoreOpen(false)}
-        />
-      )}
+      <nav
+        aria-label="Navegação principal"
+        className={cn(
+          "water-glass water-lens fixed inset-x-3 z-50 mx-auto max-w-md rounded-full",
+          className,
+        )}
+        style={{ bottom: 'calc(env(safe-area-inset-bottom) + 0.5rem)' }}
+      >
+        <div className="grid h-16 grid-cols-5 items-center px-1">
+          {items.map((item) => {
+            const Icon = item.icon
+            const label = item.shortName || item.name
 
-      {/* More menu panel — floats above navbar */}
-      {moreOpen && (
-        <div
-          className={cn("fixed left-3 right-3 z-[45] rounded-2xl border border-border bg-popover/95 backdrop-blur-xl shadow-lg overflow-hidden", light && "navigation-light")}
-          style={{ bottom: 'calc(env(safe-area-inset-bottom) + 4.5rem)' }}
-        >
-          <div className="grid grid-cols-3 gap-2 p-3">
-            {moreMenuItems.map((menuItem) => {
-              const isCurrentPage = location.pathname === menuItem.url
+            if (item.isMenu) {
+              const active = moreOpen || inMoreArea
               return (
-                 <Button variant="ghost"
-                    type="button"
-                  key={menuItem.url}
-                  onClick={() => {
-                    navigate(menuItem.url)
-                    setMoreOpen(false)
-                    if ('vibrate' in navigator && window.innerWidth < 768) {
-                      navigator.vibrate(10)
-                    }
-                  }}
+                <button
+                  type="button"
+                  key={item.name}
+                  aria-haspopup="dialog"
+                  aria-expanded={moreOpen}
+                  onClick={() => { setMoreOpen(true); vibrate() }}
                   className={cn(
-                    "group h-auto whitespace-normal flex flex-col items-center gap-1.5 p-3 rounded-xl transition-all duration-200 active:scale-95",
-                    isCurrentPage
-                      ? "bg-primary/10 text-primary"
-                      : light ? "text-muted-foreground hover:text-primary" : "text-primary/80 hover:text-primary"
+                    "relative isolate flex h-full min-w-0 flex-col items-center justify-center gap-1 transition-colors",
+                    active ? "text-progress-strong" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  <img src={menuItem.image} alt="" loading="lazy" width={44} height={44} className="h-11 w-11 object-contain transition-transform duration-200 group-active:scale-110 motion-reduce:transition-none" />
-                  <span className="text-[11px] font-medium text-center leading-tight">{menuItem.name}</span>
-                </Button>
+                  {active && <ActiveDrop />}
+                  <Icon className="size-5" strokeWidth={active ? 2.4 : 2} />
+                  <span className="text-[11px] font-semibold leading-none">{label}</span>
+                </button>
               )
-            })}
-          </div>
-        </div>
-      )}
+            }
 
-      <div
-        className={cn(
-          "fixed bottom-0 left-0 right-0 z-50",
-          className,
-          light && "navigation-light",
-        )}
-      >
-        <nav aria-label="Navegação principal" className="navigation-surface border-t border-border bg-background/90 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]">
-          <div className="mx-auto grid h-16 max-w-xl grid-cols-5 items-center px-2">
-            {items.map((item) => {
-              const Icon = item.icon
-              const vibrate = () => {
-                if ('vibrate' in navigator && window.innerWidth < 768) navigator.vibrate(10)
-              }
+            const active = isOnRoute(pathname, item.url)
 
-              if (item.isMenu) {
-                return (
-                  <button
-                    type="button"
-                    key={item.name}
-                    aria-expanded={moreOpen}
-                    aria-label="Mais"
-                    onClick={() => { setMoreOpen(prev => !prev); vibrate() }}
-                    className="flex h-full flex-col items-center justify-center gap-1 text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    <span className="-mt-6 grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/40 ring-4 ring-background transition-transform active:scale-95">
-                      {moreOpen ? <X className="h-6 w-6" /> : <Plus className="h-6 w-6" />}
-                    </span>
-                    <span className={cn("mt-0.5 text-[11px] font-medium leading-none", moreOpen && "text-primary")}>Mais</span>
-                  </button>
-                )
-              }
-
-              const isActive = activeTab === item.name
+            if (item.isCenter) {
               return (
                 <Link
                   key={item.name}
                   to={item.url}
-                  aria-current={isActive ? "page" : undefined}
-                  onClick={() => { setActiveTab(item.name); setMoreOpen(false); vibrate() }}
-                  className={cn(
-                    "flex h-full min-w-0 flex-col items-center justify-center gap-1 transition-colors",
-                    isActive ? "text-primary" : "text-muted-foreground hover:text-foreground",
-                  )}
+                  aria-current={active ? "page" : undefined}
+                  onClick={vibrate}
+                  className="relative isolate flex h-full flex-col items-center justify-center gap-1"
                 >
-                  <Icon className="h-5 w-5" />
-                  <span className="max-w-[72px] truncate text-[11px] font-medium leading-none">
-                    {item.shortName || item.name}
+                  {active && <ActiveDrop />}
+                  <span
+                    className={cn(
+                      "-mt-7 grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_10px_24px_-10px_hsl(var(--primary)/0.8)] ring-4 ring-white/90 transition-transform active:scale-95",
+                      active && "ring-progress/70",
+                    )}
+                  >
+                    <Icon className="size-6" />
+                  </span>
+                  <span
+                    className={cn(
+                      "text-[11px] font-semibold leading-none",
+                      active ? "text-progress-strong" : "text-muted-foreground",
+                    )}
+                  >
+                    {label}
                   </span>
                 </Link>
               )
-            })}
-          </div>
-        </nav>
-      </div>
+            }
+
+            return (
+              <Link
+                key={item.name}
+                to={item.url}
+                aria-current={active ? "page" : undefined}
+                onClick={vibrate}
+                className={cn(
+                  "relative isolate flex h-full min-w-0 flex-col items-center justify-center gap-1 transition-colors",
+                  active ? "text-progress-strong" : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {active && <ActiveDrop />}
+                <Icon className="size-5" strokeWidth={active ? 2.4 : 2} />
+                <span className="max-w-[72px] truncate text-[11px] font-semibold leading-none">{label}</span>
+              </Link>
+            )
+          })}
+        </div>
+      </nav>
+
+      <MoreSheet open={moreOpen} onOpenChange={setMoreOpen} />
     </>
+  )
+}
+
+/** "Mais" sheet: every other area as icon + name, plus admin and sign in/out. */
+function MoreSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const { user, isAdmin, signOut } = useAuth()
+
+  const go = (url: string) => {
+    onOpenChange(false)
+    vibrate()
+    navigate(url)
+  }
+
+  return (
+    <Sheet open={open} onOpenChange={onOpenChange}>
+      <SheetContent
+        side="bottom"
+        className="water-glass bg-white/70 max-h-[85vh] overflow-y-auto rounded-t-3xl border-x-0 border-b-0 px-4 pt-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]"
+      >
+        <SheetTitle className="sr-only">Mais áreas do app</SheetTitle>
+        <SheetDescription className="sr-only">Escolha uma área para abrir.</SheetDescription>
+        <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-foreground/15" aria-hidden />
+        <div className="mb-4 flex justify-center">
+          <BrandLogo className="h-8" />
+        </div>
+
+        <div className="mx-auto grid max-w-2xl grid-cols-4 gap-1 sm:grid-cols-6">
+          {moreMenuItems.map((item) => {
+            const current = isOnRoute(pathname, item.url)
+            return (
+              <button
+                type="button"
+                key={item.url}
+                onClick={() => go(item.url)}
+                aria-current={current ? "page" : undefined}
+                className={cn(
+                  "flex flex-col items-center gap-1.5 rounded-2xl px-1 py-2.5 text-center transition-colors active:scale-95",
+                  current ? "bg-progress-soft text-progress-strong" : "text-foreground hover:bg-foreground/5",
+                )}
+              >
+                <Icon3D name={item.icon} />
+                <span className="text-[11px] font-medium leading-tight">{item.name}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="mx-auto mt-4 flex max-w-2xl flex-col gap-2 border-t border-foreground/10 pt-4">
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={() => go('/admin')}
+              className="flex h-10 items-center justify-center gap-2 rounded-full border border-foreground/10 bg-white/70 text-sm font-medium text-foreground"
+            >
+              <Settings className="size-4" /> Painel Admin
+            </button>
+          )}
+          {user ? (
+            <button
+              type="button"
+              onClick={async () => { onOpenChange(false); await signOut() }}
+              className="flex h-10 items-center justify-center gap-2 rounded-full border border-destructive/30 bg-white/70 text-sm font-medium text-destructive"
+            >
+              <LogOut className="size-4" /> Sair da conta
+            </button>
+          ) : (
+            <Link
+              to="/login"
+              onClick={() => onOpenChange(false)}
+              className="flex h-10 items-center justify-center gap-2 rounded-full bg-primary text-sm font-medium text-primary-foreground"
+            >
+              <LogIn className="size-4" /> Entrar
+            </Link>
+          )}
+        </div>
+      </SheetContent>
+    </Sheet>
   )
 }

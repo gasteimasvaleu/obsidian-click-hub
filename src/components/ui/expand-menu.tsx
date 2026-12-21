@@ -50,7 +50,7 @@ export function ExpandMenu({ items, showLabels = false, className }: ExpandMenuP
           display: "inline-flex",
           alignItems: "center",
         }}
-        className="overflow-hidden border border-border bg-popover text-popover-foreground shadow-md"
+        className="liquid-glass overflow-hidden text-foreground"
         transition={{ type: "spring", stiffness: 380, damping: 30 }}
       >
         <motion.button

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { PageContainer } from "@/components/layout/Page";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 import { GlassCard } from "@/components/GlassCard";
 import { ParentsGuideForm } from "@/components/guia-pais/ParentsGuideForm";
@@ -149,10 +150,10 @@ const GuiaPais = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background relative pb-32 overflow-x-hidden">
+    <div className="min-h-screen bg-background relative overflow-x-hidden">
       <FuturisticNavbar />
       
-      <div className="pt-16 px-4">
+      <PageContainer>
         <div className="flex flex-col items-center w-full max-w-4xl mx-auto">
         {/* Video animation */}
         <div className="flex justify-center w-full mb-8">
@@ -187,7 +188,7 @@ const GuiaPais = () => {
             </div>
           )}
         </div>
-      </div>
+      </PageContainer>
 
       <AIConsentDialog
         open={showConsent}

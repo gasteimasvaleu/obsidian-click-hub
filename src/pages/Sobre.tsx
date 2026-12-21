@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { PageContainer } from "@/components/layout/Page";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 import { useNavigate } from "react-router-dom";
 import { BubbleSection } from "@/components/ui/bubble-section";
@@ -85,9 +86,9 @@ const Sobre = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-background pb-28 md:pb-16">
+    <div className="min-h-screen bg-background md:pb-16">
       <FuturisticNavbar />
-      <div className="container mx-auto px-4 pt-20 max-w-[58rem] space-y-10">
+      <PageContainer className="space-y-10">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           <BubbleSection title="Sobre o BíbliaToon Club" as="h1" className="mb-0">
             <p className="text-base font-medium text-foreground/80">Transformando fé em aventura</p>
@@ -146,7 +147,7 @@ const Sobre = () => {
             <ArrowNavButton direction="right" label="Começar Agora" onClick={() => navigate('/login')} className="w-full" />
           </BubbleSection>
         </motion.div>
-      </div>
+      </PageContainer>
     </div>
   );
 };

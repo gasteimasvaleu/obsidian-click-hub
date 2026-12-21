@@ -1,20 +1,12 @@
 import { LiturgicalBanner } from "@/components/liturgia/LiturgicalBanner";
+import { PageContainer } from "@/components/layout/Page";
+import { Icon3D, type Icon3DName } from "@/components/Icon3D";
 import { BubbleTitleText } from "@/components/ui/bubble-title-text";
 import homeVideo from "@/assets/home_intro_video.mp4.asset.json";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 import { ArrowRight } from "lucide-react";
-import imgBiblia from "@/assets/more-menu/biblia.png";
-import imgDevocional from "@/assets/more-menu/devocional.png";
-import imgOracoes from "@/assets/more-menu/oracoes.png";
-import imgBibliafy from "@/assets/more-menu/bibliafy.png";
-import imgColorir from "@/assets/more-menu/colorir.png";
-import imgAmigoDivino from "@/assets/more-menu/amigo-divino.png";
-import imgEstudo from "@/assets/more-menu/estudo-biblico.png";
-import imgGuiaPais from "@/assets/more-menu/guia-pais.png";
-import imgGames from "@/assets/more-menu/games.png";
-import imgTerco from "@/assets/more-menu/terco.png";
 
 import { useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -66,25 +58,24 @@ const Index = () => {
   };
 
   const featureActions = [
-    { title: "Bíblia Interativa", image: imgBiblia, action: () => navigate('/biblia'), color: "bg-feature-bible/75" },
-    { title: "Estudo Bíblico", image: imgEstudo, action: () => navigate('/estudo'), color: "bg-feature-bible/75" },
-    { title: "Devocional Diário", image: imgDevocional, action: () => navigate('/devocional'), color: "bg-feature-devotional/75" },
-    { title: "Orações", image: imgOracoes, action: () => navigate('/oracoes'), color: "bg-feature-prayer/75" },
-    { title: "Bíbliafy", image: imgBibliafy, action: () => navigate('/audiofy'), color: "bg-feature-music/75" },
-    { title: "Colorir", image: imgColorir, action: () => navigate('/colorir'), color: "bg-feature-coloring/75" },
-    { title: "Amigo Divino", image: imgAmigoDivino, action: () => navigate('/amigodivino'), color: "bg-feature-friend/75" },
-    { title: "Guia para Pais", image: imgGuiaPais, action: () => navigate('/guia-pais'), color: "bg-feature-parents/75" },
-    { title: "Games", image: imgGames, action: () => navigate('/games'), color: "bg-feature-games/75" },
-    { title: "Terço", image: imgTerco, action: () => navigate('/terco'), color: "bg-feature-community/75" },
+    { title: "Bíblia Interativa", icon: "biblia" as Icon3DName, action: () => navigate('/biblia'), color: "glow-bible" },
+    { title: "Estudo Bíblico", icon: "estudo-biblico" as Icon3DName, action: () => navigate('/estudo'), color: "glow-bible" },
+    { title: "Devocional Diário", icon: "devocional" as Icon3DName, action: () => navigate('/devocional'), color: "glow-devotional" },
+    { title: "Orações", icon: "oracoes" as Icon3DName, action: () => navigate('/oracoes'), color: "glow-prayer" },
+    { title: "Bíbliafy", icon: "bibliafy" as Icon3DName, action: () => navigate('/audiofy'), color: "glow-music" },
+    { title: "Colorir", icon: "colorir" as Icon3DName, action: () => navigate('/colorir'), color: "glow-coloring" },
+    { title: "Amigo Divino", icon: "amigo-divino" as Icon3DName, action: () => navigate('/amigodivino'), color: "glow-friend" },
+    { title: "Guia para Pais", icon: "guia-pais" as Icon3DName, action: () => navigate('/guia-pais'), color: "glow-parents" },
+    { title: "Games", icon: "games" as Icon3DName, action: () => navigate('/games'), color: "glow-games" },
+    { title: "Terço", icon: "terco" as Icon3DName, action: () => navigate('/terco'), color: "glow-community" },
   ];
 
   return (
-    <div className="home-light min-h-screen bg-background text-foreground relative flex flex-col pb-24">
+    <div className="home-light min-h-screen bg-background text-foreground relative flex flex-col">
       <FuturisticNavbar light />
-      <main className="mx-auto w-full max-w-4xl px-4 pt-20 sm:px-6">
-        <div className="flex justify-center pb-6">
-          <div className="neon-glow-user relative w-full max-w-[500px] md:max-w-none overflow-hidden rounded-2xl border border-border bg-card">
-          <span aria-hidden className="border-beam" />
+      <PageContainer>
+        <div className="flex justify-center pb-4">
+          <div className="glass-panel relative w-full max-w-[500px] md:max-w-none overflow-hidden rounded-3xl">
           <video
             ref={heroVideoRef}
             src={homeVideo.url}
@@ -99,29 +90,27 @@ const Index = () => {
           </div>
         </div>
 
-        <LiturgicalBanner className="mb-6" />
+        <LiturgicalBanner className="mb-4" />
 
         <Button
           variant="ghost"
           onClick={mainAction.action}
-          className="neon-glow-user feature-bubble bubble-user relative mb-6 flex h-[100px] w-full justify-between overflow-visible rounded-2xl pl-28 pr-5 text-feature-foreground hover:bg-transparent hover:text-feature-foreground"
+          className="glow-card glow-user relative mb-6 flex h-[100px] w-full justify-between overflow-visible rounded-3xl pl-28 pr-5 text-feature-foreground hover:bg-transparent hover:text-feature-foreground"
         >
-          <span aria-hidden className="border-beam" />
           <img
             src="https://fnksvazibtekphseknob.supabase.co/storage/v1/object/public/criativos/botaocursos4.png"
             alt=""
             className="pointer-events-none absolute bottom-0 left-2 h-[125px] w-[95px] object-contain object-bottom"
           />
           <span className="bubble-title flex-1 text-center"><BubbleTitleText text={mainAction.title} /></span>
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-feature-foreground/40 bg-feature-foreground/20 text-feature-foreground backdrop-blur">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-feature-foreground/40 bg-feature-foreground/20 text-feature-foreground">
             <ArrowRight className="!h-5 !w-5" aria-hidden="true" />
           </span>
         </Button>
 
         {highlights.length > 0 && (
           <section className="mb-6">
-            <div className="neon-glow-user feature-bubble bubble-user relative mb-3 flex h-[50px] items-center justify-center rounded-2xl text-feature-foreground">
-              <span aria-hidden className="border-beam" />
+            <div className="glow-card glow-user relative mb-3 flex h-[50px] items-center justify-center rounded-3xl text-feature-foreground">
               <h2 className="bubble-title"><BubbleTitleText text="Confira nossos Lançamentos" /></h2>
             </div>
             <div className="overflow-hidden pb-2" ref={emblaRef}>
@@ -142,7 +131,7 @@ const Index = () => {
           </section>
         )}
 
-        <div className="-mx-4 overflow-hidden rounded-t-2xl sm:mx-0">
+        <div className="-mx-[13px] overflow-hidden rounded-t-3xl sm:mx-0">
           {featureActions.map((action, index) => {
             const isLast = index === featureActions.length - 1;
             return (
@@ -150,7 +139,7 @@ const Index = () => {
                 key={action.title}
                 type="button"
                 onClick={action.action}
-                className={`${action.color} feature-bubble relative overflow-hidden ${isLast ? "min-h-[120px] items-start" : "h-[88px] items-center"} flex w-full text-feature-foreground transition-transform duration-200 active:scale-[0.98] ${index > 0 ? "-mt-4" : ""} rounded-t-2xl px-6 py-5 text-left`}
+                className={`glow-card ${action.color} relative ${isLast ? "min-h-[120px] items-start" : "h-[88px] items-center"} flex w-full text-feature-foreground transition-transform duration-200 active:scale-[0.98] ${index > 0 ? "-mt-4" : ""} rounded-t-3xl px-6 py-5 text-left`}
                 style={{ zIndex: index + 1 }}
                 aria-label={`Abrir ${action.title}`}
               >
@@ -163,17 +152,17 @@ const Index = () => {
                   }}
                 />
                 <div className="flex min-w-0 flex-1 items-center gap-3">
-                  <img src={action.image} alt="" aria-hidden="true" width={40} height={40} className="h-10 w-10 shrink-0 object-contain drop-shadow-md" />
+                  <Icon3D name={action.icon} className="drop-shadow-md" />
                   <span className="truncate text-lg font-bold">{action.title}</span>
                 </div>
-                <span className="ml-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-feature-foreground/40 bg-feature-foreground/20 text-feature-foreground backdrop-blur">
+                <span className="ml-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-feature-foreground/40 bg-feature-foreground/20 text-feature-foreground">
                   <ArrowRight size={24} aria-hidden="true" />
                 </span>
               </button>
             );
           })}
         </div>
-      </main>
+      </PageContainer>
     </div>
   );
 };
