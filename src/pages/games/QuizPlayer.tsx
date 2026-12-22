@@ -1,3 +1,4 @@
+import { fixQuiz } from "@/lib/fixQuiz";
 import { ArrowNavButton } from "@/components/plataforma/BackArrowButton";
 import { PageContainer } from "@/components/layout/Page";
 import { useEffect, useState } from "react";
@@ -239,7 +240,7 @@ const QuizPlayer = () => {
           {/* Header */}
           <div>
             <div className={BUBBLE}>
-              <h1 className="bubble-title relative"><BubbleTitleText text={game.title.replace(/\bQuizz\b/g, "Quiz")} /></h1>
+              <h1 className="bubble-title relative"><BubbleTitleText text={fixQuiz(game.title)} /></h1>
             </div>
             <GlassCard className="-mt-4 rounded-t-none pt-7 space-y-3">
               <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${DIFF_STYLES[game.difficulty] ?? "bg-muted text-muted-foreground"}`}>{game.difficulty}</span>

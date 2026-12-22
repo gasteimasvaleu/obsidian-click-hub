@@ -1,5 +1,6 @@
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
 import { cardTone } from "@/lib/cardTones";
+import { fixQuiz } from "@/lib/fixQuiz";
 import { PageContainer } from "@/components/layout/Page";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -28,7 +29,6 @@ const DIFF_STYLES: Record<string, string> = {
   "Médio": "bg-warning/10 text-warning",
   "Difícil": "bg-destructive/10 text-destructive",
 };
-const displayTitle = (t: string) => t.replace(/\bQuizz\b/g, "Quiz");
 
 interface Game {
   id: string;
@@ -154,12 +154,12 @@ const Games = () => {
                     type="button"
                     onClick={() => setSelectedType(type.value)}
                     aria-pressed={isActive}
-                    className={`flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-[10px] leading-tight transition-colors ${
+                    className={`flex h-16 min-w-0 flex-1 flex-col items-center justify-center gap-1 px-1 text-[10px] leading-tight transition-colors ${
                       isActive ? "bg-primary/10 text-primary font-semibold" : "text-muted-foreground hover:bg-primary/5"
                     }`}
                   >
                     <IconComponent size={18} />
-                    <span className="max-w-full truncate">{type.label}</span>
+                    <span className="flex min-h-[2.5em] items-center text-center">{type.label}</span>
                   </button>
                 );
               })}
@@ -231,7 +231,7 @@ const Games = () => {
                   onKeyDown={(e) => { if (e.key === "Enter") play(); }}
                   className="flex cursor-pointer flex-col animate-fade-in">
                   <div className="glow-card glow-user relative z-[2] rounded-3xl px-4 py-3 text-feature-foreground">
-                    <h3 className="bubble-title relative"><BubbleTitleText text={displayTitle(game.title)} /></h3>
+                    <h3 className="bubble-title relative"><BubbleTitleText text={fixQuiz(game.title)} /></h3>
                   </div>
                   <GlassCard className="-mt-4 flex flex-1 flex-col rounded-t-none pt-7">
                     <div className="flex gap-3">
@@ -247,7 +247,7 @@ const Games = () => {
                           <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary">{TYPE_LABELS[game.type] ?? game.type}</span>
                           <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${DIFF_STYLES[game.difficulty] ?? "bg-muted text-muted-foreground"}`}>{game.difficulty}</span>
                         </div>
-                        <p className={`text-sm text-muted-foreground ${isOpen ? "" : "line-clamp-3"}`}>{game.description}</p>
+                        <p className={`text-sm text-muted-foreground ${isOpen ? "" : "line-clamp-3"}`}>{fixQuiz(game.description)}</p>
                         {game.description?.length > 120 && (
                           <button type="button" className="mt-1 text-xs font-semibold text-primary"
                             onClick={(e) => { e.stopPropagation(); setExpanded((p) => ({ ...p, [game.id]: !isOpen })); }}>
