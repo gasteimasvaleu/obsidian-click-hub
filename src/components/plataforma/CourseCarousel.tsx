@@ -11,22 +11,22 @@ import {
 } from "@/components/ui/carousel";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { cn } from "@/lib/utils";
-import contosCapa from "@/assets/contos_biblicos_capa.png.asset.json";
-import parabolasCapa from "@/assets/parabolas_de_jesus_capa.png.asset.json";
-import aprendendoCapa from "@/assets/aprendendo_a_rezar_capa.png.asset.json";
-import clubePequenosCapa from "@/assets/clube_dos_pequenos_capa.png.asset.json";
-import bibliaFaladaCapa from "@/assets/biblia_falada_capa.png.asset.json";
-import freiGilsinhoCapa from "@/assets/frei_gilsinho_capa.png.asset.json";
-import animesCapa from "@/assets/animes_capa.png.asset.json";
+import contosCapa from "@/assets/capas/contos_biblicos_capa.webp";
+import parabolasCapa from "@/assets/capas/parabolas_de_jesus_capa.webp";
+import aprendendoCapa from "@/assets/capas/aprendendo_a_rezar_capa.webp";
+import clubePequenosCapa from "@/assets/capas/clube_dos_pequenos_capa.webp";
+import bibliaFaladaCapa from "@/assets/capas/biblia_falada_capa.webp";
+import freiGilsinhoCapa from "@/assets/capas/frei_gilsinho_capa.webp";
+import animesCapa from "@/assets/capas/animes_capa.webp";
 
 const CAPA_POR_TITULO: Array<[string, string]> = [
-  ["Contos Bíblicos", contosCapa.url],
-  ["Bíblia Falada", bibliaFaladaCapa.url],
-  ["As Parábolas de Jesus", parabolasCapa.url],
-  ["Aprendendo a Rezar", aprendendoCapa.url],
-  ["Clube dos Pequenos", clubePequenosCapa.url],
-  ["Animes", animesCapa.url],
-  ["Frei Gilsinho", freiGilsinhoCapa.url],
+  ["Contos Bíblicos", contosCapa],
+  ["Bíblia Falada", bibliaFaladaCapa],
+  ["As Parábolas de Jesus", parabolasCapa],
+  ["Aprendendo a Rezar", aprendendoCapa],
+  ["Clube dos Pequenos", clubePequenosCapa],
+  ["Animes", animesCapa],
+  ["Frei Gilsinho", freiGilsinhoCapa],
 ];
 
 const thumbFor = (item: { title: string; thumbnail?: string | null }) =>
@@ -111,10 +111,13 @@ export function CourseCarousel({
               className="pl-2 md:pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5"
             >
               <Link to={item.linkTo} className="block group">
-                <div className="relative overflow-hidden rounded-lg">
+                <div className="relative overflow-hidden rounded-lg bg-muted">
                   <AspectRatio ratio={ratio}>
                     {thumbFor(item) ? (
                       <img
+                        // Covers weigh up to ~3 MB: fetch each one only near the screen. Keep `loading` before `src`.
+                        loading="lazy"
+                        decoding="async"
                         src={thumbFor(item)!}
                         alt={stripEmoji(item.title)}
                         className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
