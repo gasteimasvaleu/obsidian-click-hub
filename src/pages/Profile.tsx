@@ -20,6 +20,7 @@ import { DevotionalHistoryTab } from '@/components/profile/DevotionalHistoryTab'
 import { VerseNotesTab } from '@/components/profile/VerseNotesTab';
 import { AppearanceSection } from '@/components/profile/AppearanceSection';
 import { WhatsAppOptinSection } from '@/components/profile/WhatsAppOptinSection';
+import { LembretesSection } from '@/components/lembretes/LembretesSection';
 import { SubscriptionDeletionNotice } from '@/components/profile/SubscriptionDeletionNotice';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/components/ui/sonner';
@@ -322,6 +323,8 @@ const Profile = () => {
         )}
 
         <AppearanceSection />
+
+        <LembretesSection />
 
         <WhatsAppOptinSection userId={user.id} />
 

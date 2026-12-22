@@ -1,6 +1,7 @@
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
 import { PageContainer } from "@/components/layout/Page";
 import { useState, useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 import { GlassCard } from "@/components/GlassCard";
@@ -47,6 +48,17 @@ const Oracoes = () => {
       return data as Prayer[];
     }
   });
+
+  // Opened from a reminder: /oracoes?categoria=noite
+  const [params] = useSearchParams();
+  const pedida = params.get("categoria");
+  const listaPronta = !loadingPrayers;
+  useEffect(() => {
+    if (!listaPronta || !categories.some((c) => c.id === pedida)) return;
+    setShowFavorites(false);
+    setSelectedCategory(pedida);
+    requestAnimationFrame(() => listRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }, [pedida, listaPronta]);
 
   // Fetch user favorites
   const {

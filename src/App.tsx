@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Home, BookOpen, Users, GraduationCap, LayoutGrid } from "lucide-react";
 import { NavBar } from "@/components/ui/tubelight-navbar";
 import { WaterGlassDefs } from "@/components/WaterGlassDefs";
+import { LembretesSync } from "@/components/lembretes/LembretesSync";
 import { SplashScreen } from "./components/SplashScreen";
 import { AuthProvider } from "./contexts/AuthContext";
 import { ThemePreferencesProvider } from "./contexts/ThemePreferencesContext";
@@ -200,6 +201,7 @@ const App = () => {
                 <Route path="*" element={<NotFound />} />
               </Routes>
             
+              <LembretesSync />
               <WaterGlassDefs />
               <NavBarWrapper items={navItems} />
             </BrowserRouter>
