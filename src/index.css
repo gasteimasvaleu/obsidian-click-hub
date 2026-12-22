@@ -8,11 +8,11 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* App-wide light theme: one cool-white page background, glass surfaces on top.
+    /* App-wide light theme: one light-grey page background (iOS style), solid white cards on top.
        Two accent roles: ACTION (--primary, follows the color the user picks in Profile)
        for buttons/links/tappable items; PROGRESS (--progress, fixed brand green) for the
        active nav item, goals, achievements and progress bars. */
-    --background: 228 45% 98%;            /* #F7F8FC */
+    --background: 240 17% 93%;            /* #EAEAF0; controls and sheets use --card, not this */
     --foreground: 224 32% 14%;            /* 15.6:1 on the background */
 
     --card: 0 0% 100%;
@@ -60,7 +60,7 @@ All colors MUST be HSL.
     --secondary: var(--user-accent-soft);
     --secondary-foreground: var(--user-accent-strong);
 
-    --muted: 228 30% 94%;
+    --muted: 240 10% 88%;
     --muted-foreground: 222 12% 40%;      /* 5.9:1 on the background */
 
     --accent: var(--user-accent-soft);
@@ -238,8 +238,8 @@ All colors MUST be HSL.
   /* Glass morphism effect */
   /* Old name kept for screens not migrated yet: same look as .glass-panel, no blur. */
   .glass {
-    background: linear-gradient(180deg, hsl(0 0% 100% / 0.92), hsl(0 0% 100% / 0.78));
-    border: 1px solid hsl(var(--foreground) / 0.08);
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--foreground) / 0.04);
   }
   
   /* Navbar glass effect */
@@ -439,7 +439,7 @@ All colors MUST be HSL.
 
 /* Light glass cards: same soft neutral shadow as .glass-panel. */
 :root:not(.dark) .glass {
-  box-shadow: 0 12px 30px -18px hsl(var(--foreground) / 0.25);
+  box-shadow: 0 1px 2px hsl(var(--foreground) / 0.04), 0 8px 24px -18px hsl(var(--foreground) / 0.22);
 }
 .dark .neon-glow-user.neon-glow-user { box-shadow: 0 0 30px var(--user-glow); }
 .dark .navbar-glass.navbar-glass { background: rgba(0,0,0,0.85); border-bottom: 0; }
@@ -447,13 +447,14 @@ All colors MUST be HSL.
 /* Títulos dos cards bolha: fonte nativa do aparelho */
 .bubble-title {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-weight: 900;
-  letter-spacing: -0.025em;
-  font-size: 1.25rem;
-  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 @media (min-width: 768px) {
-  .bubble-title { font-size: 1.5rem; }
+  .bubble-title { font-size: 1.25rem; }
 }
 /* Was a white-to-tint gradient; solid keeps titles legible on colored cards. */
 .text-gradient-title {
@@ -489,16 +490,16 @@ All colors MUST be HSL.
 }
 
 /* ============================================================
-   Glass design system (white background). Three surfaces:
+   Glass design system (light-grey background). Three surfaces:
    .glass-panel  neutral card, no blur
    .glow-card    colored card (+ .glow-<color>), white text
    .liquid-glass only for what floats over content (bars, sheets, menus)
    ============================================================ */
 @layer components {
   .glass-panel {
-    background: linear-gradient(180deg, hsl(0 0% 100% / 0.92), hsl(0 0% 100% / 0.78));
-    border: 1px solid hsl(var(--foreground) / 0.08);
-    box-shadow: 0 12px 30px -18px hsl(var(--foreground) / 0.25);
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--foreground) / 0.04);
+    box-shadow: 0 1px 2px hsl(var(--foreground) / 0.04), 0 8px 24px -18px hsl(var(--foreground) / 0.22);
   }
 
   .glow-card {

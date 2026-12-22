@@ -184,7 +184,7 @@ export const VerseNotesTab = ({ userId }: VerseNotesTabProps) => {
           placeholder="Buscar por referência ou texto..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="pl-10 bg-background/50 border-primary/20"
+          className="pl-10 bg-card border-primary/20"
         />
       </div>
 
@@ -271,7 +271,7 @@ export const VerseNotesTab = ({ userId }: VerseNotesTabProps) => {
                 value={editText}
                 onChange={(e) => setEditText(e.target.value)}
                 placeholder="Sua anotação..."
-                className="min-h-[120px] bg-background/50 border-primary/20"
+                className="min-h-[120px] bg-card border-primary/20"
               />
             </div>
           )}

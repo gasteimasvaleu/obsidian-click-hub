@@ -53,7 +53,7 @@ export function StickerReveal() {
                 animate={reduce ? { opacity: 1 } : { scale: [0, 1.2, 1], rotateY: 0, rotate: 0 }}
                 transition={{ duration: 1.1, ease: "easeOut" }} />
             </div>
-            <h2 className="text-2xl font-black text-foreground">{current.nome}</h2>
+            <h2 className="text-xl font-bold text-foreground">{current.nome}</h2>
             <p className="mt-1 text-sm text-muted-foreground">Você completou: {current.dica.toLowerCase()}</p>
             <div className="mt-6 flex flex-col gap-2">
               <Button onClick={() => close(false)}>{rest > 1 ? `Próxima (${rest - 1})` : "Continuar"}</Button>

@@ -9,7 +9,7 @@ export function ViaSacra() {
   return (
     <BubbleSection title="Via-Sacra das Crianças">
       <p className="text-center text-sm font-bold text-primary">{i + 1}ª estação</p>
-      <h3 className="mt-1 text-center text-xl font-black text-foreground">{titulo}</h3>
+      <h3 className="mt-1 text-center text-lg font-bold text-foreground">{titulo}</h3>
       <p className="mt-3 rounded-2xl bg-primary/10 p-3 text-center text-sm font-semibold text-foreground">{ORACAO_VIA_SACRA}</p>
       <p className="mt-3 text-center leading-relaxed text-foreground/90">{texto}</p>
       <div className="mt-5 flex items-center justify-between">

@@ -90,7 +90,7 @@ export default function BibliaPage() {
           </div>
         )}
         <div>
-          <h3 className="text-xl font-bold text-foreground">{book.name}</h3>
+          <h3 className="text-[1.0625rem] font-bold leading-snug text-foreground">{book.name}</h3>
           <p className="text-muted-foreground text-base">{book.chapters_count} capítulos</p>
         </div>
       </div>
@@ -100,7 +100,7 @@ export default function BibliaPage() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <p className="text-foreground text-xl">Carregando livros...</p>
+        <p className="text-foreground text-base">Carregando livros...</p>
       </div>
     );
   }

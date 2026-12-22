@@ -105,7 +105,7 @@ ${stripEmoji(dev.prayer)}
         <DialogHeader className="p-6 pb-4">
           <div className="flex items-start justify-between gap-4">
             <div className="flex-1">
-              <DialogTitle className="text-xl mb-2">{stripEmoji(dev.theme)}</DialogTitle>
+              <DialogTitle className="text-lg mb-2">{stripEmoji(dev.theme)}</DialogTitle>
               <p className="text-sm text-muted-foreground">{dev.book_name} {dev.chapter}:{dev.verse_start}
                 {dev.verse_end && dev.verse_end !== dev.verse_start ? `-${dev.verse_end}` : ''}
               </p>

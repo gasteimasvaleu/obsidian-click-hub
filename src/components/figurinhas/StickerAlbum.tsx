@@ -39,7 +39,7 @@ export function StickerAlbum() {
             <>
               <img src={imagemFigurinha(open.id)} alt="" className="mx-auto h-56 w-56 object-contain" />
               <DialogHeader>
-                <DialogTitle className="text-center text-2xl font-black">{open.nome}</DialogTitle>
+                <DialogTitle className="text-center text-xl font-bold">{open.nome}</DialogTitle>
                 <DialogDescription className="text-center font-semibold text-primary">Festa: {open.festa}</DialogDescription>
               </DialogHeader>
               <p className="text-center leading-relaxed text-foreground/90">{open.historia}</p>

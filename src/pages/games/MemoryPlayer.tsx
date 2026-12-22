@@ -225,8 +225,8 @@ export default function MemoryPlayer() {
         <FuturisticNavbar />
         <PageContainer>
           <GlassCard className="max-w-2xl mx-auto text-center">
-            <h2 className="text-3xl font-bold text-primary mb-4">Parabéns!</h2>
-            <p className="text-xl mb-6">Você completou o jogo da memória!</p>
+            <h2 className="text-2xl font-bold text-primary mb-4">Parabéns!</h2>
+            <p className="text-base mb-6">Você completou o jogo da memória!</p>
             
             <div className="space-y-4 mb-8">
               <div className="glass rounded-lg p-4">
@@ -265,7 +265,7 @@ export default function MemoryPlayer() {
       <PageContainer>
         <GlassCard className="max-w-4xl mx-auto">
           <div className="mb-6">
-            <h1 className="text-2xl md:text-3xl font-bold text-primary mb-2">{game.title}</h1>
+            <h1 className="text-xl md:text-2xl font-bold text-primary mb-2">{game.title}</h1>
             <div className="flex justify-between items-center text-sm text-muted-foreground">
               <span>Tentativas: {moves}</span>
               <span>Pares: {matchedPairs}/{game.content_json.pairs.length}</span>

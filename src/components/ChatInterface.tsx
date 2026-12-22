@@ -276,7 +276,7 @@ export const ChatInterface = ({ open, onClose }: ChatInterfaceProps) => {
                     className={`max-w-[80%] px-4 py-3 text-sm ${
                       message.role === "user"
                         ? "bg-gradient-to-br from-primary/25 to-primary/10 border border-primary/30 rounded-2xl rounded-br-md text-foreground"
-                        : "bg-muted/40 backdrop-blur-sm border border-border/50 rounded-2xl rounded-bl-md text-foreground"
+                        : "bg-card border border-border/50 rounded-2xl rounded-bl-md text-foreground"
                     }`}
                   >
                     {message.role === "assistant" ? (
@@ -297,7 +297,7 @@ export const ChatInterface = ({ open, onClose }: ChatInterfaceProps) => {
                       <img src={amigoDivinoImg} alt="" className="h-7 w-7 object-contain" />
                     </AvatarFallback>
                   </Avatar>
-                  <div className="bg-muted/40 backdrop-blur-sm border border-border/50 px-5 py-4 rounded-2xl rounded-bl-md">
+                  <div className="bg-card border border-border/50 px-5 py-4 rounded-2xl rounded-bl-md">
                     <div className="flex gap-1.5 items-center">
                       <span className="w-2 h-2 rounded-full bg-primary/60 bouncing-dot" style={{ animationDelay: "0ms" }} />
                       <span className="w-2 h-2 rounded-full bg-primary/60 bouncing-dot" style={{ animationDelay: "150ms" }} />

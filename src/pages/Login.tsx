@@ -282,11 +282,11 @@ const Login = () => {
             <form onSubmit={handleSignIn} className="space-y-3 animate-fade-in">
               <div className="relative">
                 <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input id="email" name="email" type="email" aria-label="Email" placeholder="seu@email.com" required disabled={isLoading} className="h-12 pl-11 rounded-full text-base bg-background/70" />
+                <Input id="email" name="email" type="email" aria-label="Email" placeholder="seu@email.com" required disabled={isLoading} className="h-12 pl-11 rounded-full text-base bg-card/70" />
               </div>
               <div className="relative">
                 <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input id="password" name="password" type={showPassword ? 'text' : 'password'} aria-label="Senha" placeholder="Senha" required disabled={isLoading} className="h-12 pl-11 pr-11 rounded-full text-base bg-background/70" />
+                <Input id="password" name="password" type={showPassword ? 'text' : 'password'} aria-label="Senha" placeholder="Senha" required disabled={isLoading} className="h-12 pl-11 pr-11 rounded-full text-base bg-card/70" />
                 <button type="button" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'} className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground">
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>

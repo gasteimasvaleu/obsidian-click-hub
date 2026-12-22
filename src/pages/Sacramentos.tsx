@@ -132,7 +132,7 @@ const Sacramentos = () => {
                   className="mt-6 w-full rounded-full bg-primary py-3 font-bold text-primary-foreground disabled:opacity-50">Conferir respostas</button>
               ) : aprovado(acertos) ? (
                 <div className="mt-6 text-center">
-                  <p className="text-lg font-black text-primary">Muito bem! {acertos} de 5 certas.</p>
+                  <p className="text-base font-bold text-primary">Muito bem! {acertos} de 5 certas.</p>
                   <button type="button" onClick={() => (aberta + 1 < t.etapas.length ? abrir(aberta + 1) : setAberta(null))}
                     className="mt-3 rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground">{aberta + 1 < t.etapas.length ? "Próxima etapa" : "Ver certificado"}</button>
                 </div>

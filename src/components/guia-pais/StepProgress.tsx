@@ -5,7 +5,7 @@ export function StepProgress({ current, total }: { current: number; total: numbe
   return (
     <div className="glass-panel relative rounded-3xl px-4 py-4 mb-8">
       <div className="relative z-[2] flex items-center justify-between mb-3">
-        <span className="font-system font-black tracking-tight text-foreground">
+        <span className="font-system font-bold tracking-tight text-foreground">
           Passo {current} de {total}
         </span>
         <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-foreground">

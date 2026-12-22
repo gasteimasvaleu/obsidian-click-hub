@@ -52,7 +52,7 @@ export const AppearanceSection = () => {
                     style={{
                       backgroundColor: `hsl(${color.hsl})`,
                       boxShadow: selected
-                        ? `0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(${color.hsl}), 0 0 14px hsl(${color.hsl} / 0.6)`
+                        ? `0 0 0 2px hsl(var(--card)), 0 0 0 4px hsl(${color.hsl}), 0 0 14px hsl(${color.hsl} / 0.6)`
                         : undefined,
                     }}
                     className={`h-10 w-10 shrink-0 rounded-full p-0 transition-all duration-200 ${

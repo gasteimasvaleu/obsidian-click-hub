@@ -137,7 +137,7 @@ export default function PlataformaPage() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center pb-24 px-[13px]">
         <GraduationCap className="h-16 w-16 text-muted-foreground mb-4" />
-        <h1 className="text-2xl font-bold text-foreground mb-2">
+        <h1 className="text-lg font-bold text-foreground mb-2">
           Plataforma de Cursos
         </h1>
         <p className="text-muted-foreground text-center">

@@ -327,7 +327,7 @@ export default function WordSearchPlayer() {
       <FuturisticNavbar />
       <div className="mx-auto w-full max-w-4xl px-[13px] pt-16 pb-32">
         <GlassCard className="max-w-4xl mx-auto p-3 md:p-6">
-          <h1 className="text-2xl md:text-3xl font-bold text-primary mb-4 md:mb-6 text-center">{title}</h1>
+          <h1 className="text-xl md:text-2xl font-bold text-primary mb-4 md:mb-6 text-center">{title}</h1>
           
           <div className="flex flex-col gap-4 md:gap-6 md:grid md:grid-cols-3">
             {/* Lista de palavras - Primeiro em mobile */}

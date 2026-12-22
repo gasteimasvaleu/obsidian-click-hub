@@ -110,7 +110,7 @@ export const CommentSection = ({ postId }: CommentSectionProps) => {
               addCommentMutation.mutate();
             }
           }}
-          className="bg-muted border-border text-foreground placeholder:text-muted-foreground text-sm h-8"
+          className="bg-card border-border text-foreground placeholder:text-muted-foreground text-sm h-8"
           maxLength={MAX_COMMENT_LENGTH}
         />
         <Button

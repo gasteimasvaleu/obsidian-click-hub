@@ -217,7 +217,7 @@ export default function PuzzlePlayer() {
           <GlassCard>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <h1 className="text-2xl md:text-3xl font-bold text-primary">{game.title}</h1>
+                <h1 className="text-xl md:text-2xl font-bold text-primary">{game.title}</h1>
                 <Button
                   variant="outline"
                   size="sm"
@@ -230,7 +230,7 @@ export default function PuzzlePlayer() {
               </div>
               
               <div className="space-y-2">
-                <h2 className="text-xl font-semibold">{currentScene.title}</h2>
+                <h2 className="text-lg font-semibold">{currentScene.title}</h2>
                 <p className="text-muted-foreground">{currentScene.description}</p>
                 <p className="text-sm italic text-primary/80">"{currentScene.verse}"</p>
               </div>
@@ -281,7 +281,7 @@ export default function PuzzlePlayer() {
 
             {completed && (
               <div className="mt-6 text-center">
-                <p className="text-xl font-bold text-primary mb-4">Quebra-cabeça concluído!
+                <p className="text-lg font-bold text-primary mb-4">Quebra-cabeça concluído!
                 </p>
               </div>
             )}

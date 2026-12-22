@@ -376,7 +376,7 @@ ${stripEmoji(devotional.prayer)}
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <FuturisticNavbar />
-        <p className="text-foreground text-xl">Nenhum devocional disponível hoje</p>
+        <p className="text-foreground text-base">Nenhum devocional disponível hoje</p>
       </div>
     );
   }

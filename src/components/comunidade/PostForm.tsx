@@ -96,7 +96,7 @@ export const PostForm = () => {
             setContent(e.target.value);
           }
         }}
-        className="bg-muted border-border text-foreground placeholder:text-muted-foreground resize-none min-h-[80px]"
+        className="bg-card border-border text-foreground placeholder:text-muted-foreground resize-none min-h-[80px]"
         maxLength={MAX_CONTENT_LENGTH}
       />
 

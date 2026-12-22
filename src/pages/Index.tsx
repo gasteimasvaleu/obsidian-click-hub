@@ -129,7 +129,7 @@ const Index = () => {
                 <span className="flex min-h-0 w-full flex-1 items-center justify-center">
                   <Icon3D name={icon} loading="eager" className="h-full w-full drop-shadow-xl" />
                 </span>
-                <span className="mt-3 w-full text-balance text-center text-2xl font-extrabold leading-tight">{title}</span>
+                <span className="mt-3 w-full text-balance text-center text-xl font-bold leading-tight">{title}</span>
               </span>
             ),
           }))}

@@ -317,7 +317,7 @@ const Cadastro = () => {
         return (
           <div className="text-center py-8">
             <XCircle className="w-16 h-16 text-destructive mx-auto mb-4" />
-            <h2 className="text-xl font-bold text-foreground mb-2">Link Inválido</h2>
+            <h2 className="text-lg font-bold text-foreground mb-2">Link Inválido</h2>
             <p className="text-muted-foreground mb-6">
               Este link de cadastro não é válido ou já foi utilizado.
             </p>
@@ -331,7 +331,7 @@ const Cadastro = () => {
         return (
           <div className="text-center py-8">
             <AlertTriangle className="w-16 h-16 text-yellow-500 mx-auto mb-4" />
-            <h2 className="text-xl font-bold text-foreground mb-2">Link Expirado</h2>
+            <h2 className="text-lg font-bold text-foreground mb-2">Link Expirado</h2>
             <p className="text-muted-foreground mb-6">
               Este link expirou. Entre em contato conosco para receber um novo link.
             </p>
@@ -348,7 +348,7 @@ const Cadastro = () => {
         return (
           <div className="text-center py-8">
             <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
-            <h2 className="text-xl font-bold text-foreground mb-2">Conta Criada!</h2>
+            <h2 className="text-lg font-bold text-foreground mb-2">Conta Criada!</h2>
             <p className="text-muted-foreground mb-4">
               Sua conta foi criada com sucesso. Você será redirecionado para o login...
             </p>
@@ -547,7 +547,7 @@ const Cadastro = () => {
     <div className="min-h-screen bg-background flex items-center justify-center p-4 pb-24">
       <Card className="w-full max-w-md glass border-primary/20">
         <CardHeader className="text-center">
-          <CardTitle className="text-3xl font-bold bg-gradient-to-r from-primary via-primary-glow to-primary bg-clip-text text-transparent">
+          <CardTitle className="text-2xl font-bold bg-gradient-to-r from-primary via-primary-glow to-primary bg-clip-text text-transparent">
             {tokenStatus === 'valid' || tokenStatus === 'revenuecat' ? 'Complete seu Cadastro' : tokenStatus === 'admin-mode' ? 'Cadastrar Usuário' : 'Cadastro'}
           </CardTitle>
           {(tokenStatus === 'valid' || tokenStatus === 'revenuecat') && (

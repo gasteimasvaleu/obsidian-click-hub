@@ -10,7 +10,7 @@ export function Quaresma() {
     <BubbleSection title="Caminho de 40 dias">
       <div className="rounded-2xl bg-primary/10 p-4 text-center">
         <p className="text-sm font-bold text-primary">Dia {dia + 1} de 40</p>
-        <p className="mt-1 text-lg font-black text-foreground">{BOAS_ACOES_QUARESMA[dia]}</p>
+        <p className="mt-1 text-base font-bold text-foreground">{BOAS_ACOES_QUARESMA[dia]}</p>
       </div>
       <div className="mt-4 grid grid-cols-8 gap-1.5">
         {BOAS_ACOES_QUARESMA.map((a, i) => (

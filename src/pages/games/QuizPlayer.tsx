@@ -196,11 +196,11 @@ const QuizPlayer = () => {
                   <XCircle className="w-20 h-20 mx-auto text-red-400 mb-4" />
                 )}
                 
-                <h1 className="text-4xl font-bold mb-2 text-foreground">
+                <h1 className="text-2xl font-bold mb-2 text-foreground">
                   {percentage >= 70 ? "Parabéns!" : "Continue praticando!"}
                 </h1>
                 
-                <p className="text-xl text-muted-foreground mb-6">
+                <p className="text-base text-muted-foreground mb-6">
                   Você acertou {score} de {questions.length} perguntas
                 </p>
                 

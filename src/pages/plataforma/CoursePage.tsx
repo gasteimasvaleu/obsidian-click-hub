@@ -100,7 +100,7 @@ export default function CoursePage() {
     return (
       <PlataformaLayout>
         <div className="flex-1 flex flex-col items-center justify-center">
-          <h1 className="text-2xl font-bold text-foreground mb-2">
+          <h1 className="text-lg font-bold text-foreground mb-2">
             Curso não encontrado
           </h1>
           <ArrowNavButton direction="left" to="/plataforma" label="Voltar para Plataforma" className="max-w-xs" />
