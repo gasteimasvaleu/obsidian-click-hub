@@ -571,7 +571,7 @@ All colors MUST be HSL.
     background:
       linear-gradient(180deg, var(--aura-pale) 0%, color-mix(in srgb, var(--aura-pale) 45%, transparent) 14%, transparent 36%),
       linear-gradient(0deg, color-mix(in srgb, var(--aura-pale) 45%, transparent) 0%, transparent 12%),
-      radial-gradient(ellipse 66% 52% at 50% 62%,
+      radial-gradient(ellipse var(--aura-core, 66% 52% at 50% 62%),
         var(--aura-deep) 0%,
         color-mix(in srgb, var(--aura-deep) 94%, transparent) 38%,
         color-mix(in srgb, var(--aura-deep) 62%, transparent) 66%,
@@ -586,6 +586,15 @@ All colors MUST be HSL.
   .aura-card.glow-yellow { --aura-deep: hsl(30 95% 25%); }
   .aura-card.glow-orange { --aura-deep: hsl(14 90% 25%); }
   .aura-card.glow-lime { --aura-deep: hsl(104 85% 11%); }
+  /* Small cards (icon + short name): the deep centre reaches lower, so the name stays on it. */
+  .aura-compact { --aura-core: 78% 62% at 50% 74%; border: 0; }
+  .aura-card.aura-compact { --aura-deep: color-mix(in srgb, var(--aura) 58%, black); }
+  /* Light tones need a wider, darker centre: the ends of a long name must stay readable. */
+  .aura-compact.glow-yellow, .aura-compact.glow-cyan, .aura-compact.glow-orange, .aura-compact.glow-lime { --aura-core: 104% 62% at 50% 80%; }
+  .aura-card.aura-compact.glow-yellow { --aura-deep: hsl(31 100% 25%); }
+  .aura-card.aura-compact.glow-orange { --aura-deep: hsl(16 95% 33%); }
+  .aura-card.aura-compact.glow-lime { --aura-deep: hsl(104 85% 19%); }
+  .aura-card.aura-compact.glow-cyan { --aura-deep: hsl(192 95% 23%); }
 
   .liquid-glass {
     background: hsl(0 0% 100% / 0.72);

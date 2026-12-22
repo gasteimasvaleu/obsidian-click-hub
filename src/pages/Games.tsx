@@ -1,4 +1,5 @@
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
+import { cardTone } from "@/lib/cardTones";
 import { PageContainer } from "@/components/layout/Page";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -235,7 +236,9 @@ const Games = () => {
                   <GlassCard className="-mt-4 flex flex-1 flex-col rounded-t-none pt-7">
                     <div className="flex gap-3">
                       {img ? (
-                        <img src={img} alt="" loading="lazy" width={64} height={64} className="h-16 w-16 shrink-0 object-contain" />
+                        <div className={`aura-card aura-compact ${cardTone(games.indexOf(game))} flex h-24 w-24 shrink-0 items-center justify-center rounded-3xl`}>
+                          <img src={img} alt="" loading="lazy" width={72} height={72} className="size-[72px] object-contain drop-shadow-lg" />
+                        </div>
                       ) : (
                         <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary"><IconComponent size={28} /></div>
                       )}

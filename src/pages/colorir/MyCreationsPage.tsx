@@ -77,7 +77,9 @@ const MyCreationsPage = () => {
 
         <SectionHeader title="Minhas Criações" className="mb-0" />
         <GlassCard className="-mt-4 pt-7 rounded-t-none text-center mb-6">
-          <img src={criacoesImg.url} alt="Pasta de desenhos coloridos" className="mx-auto mb-3 h-24 w-24 object-contain" />
+          <div className="aura-card aura-compact glow-cyan mx-auto mb-3 flex size-28 items-center justify-center rounded-3xl">
+            <img src={criacoesImg.url} alt="Pasta de desenhos coloridos" className="size-[88px] object-contain drop-shadow-lg" />
+          </div>
           <p className="text-muted-foreground text-sm">
             {loading ? 'Carregando...' : `${creations.length} ${creations.length === 1 ? 'criação' : 'criações'}`}
           </p>

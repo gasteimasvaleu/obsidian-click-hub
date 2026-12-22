@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import topo from "@/assets/estudo/topo.png";
 import estudoTopo from "@/assets/estudo/estudo-topo.mp4.asset.json";
 import { GlassCard } from "@/components/GlassCard";
+import { cardTone } from "@/lib/cardTones";
 import { ESTUDO_TEMAS, AUDIENCE_LABEL, firstPrompt, type Audience } from "@/lib/estudoTemas";
 
 type Study = { id: string; title: string; audience: string; updated_at: string };
@@ -102,11 +103,11 @@ export default function EstudoListPage() {
 
         <SectionHeader title="Temas prontos" description="Toque em um tema para começar" />
         <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {ESTUDO_TEMAS.map((t) => (
+          {ESTUDO_TEMAS.map((t, i) => (
             <button key={t.id} type="button" disabled={creating} onClick={() => start("theme", t.title, t.title)}
-              className="flex flex-col items-center gap-2 rounded-2xl border border-border bg-card p-3 text-center transition-transform active:scale-95 disabled:opacity-60">
-              <img src={t.image} alt="" loading="lazy" width={256} height={256} className="h-20 w-20 object-contain" />
-              <span className="text-sm font-semibold text-foreground">{t.title}</span>
+              className={`aura-card aura-compact ${cardTone(i)} flex flex-col items-center gap-2 rounded-3xl p-3 text-center text-white transition-transform active:scale-95 disabled:opacity-60`}>
+              <img src={t.image} alt="" loading="lazy" width={256} height={256} className="h-20 w-20 object-contain drop-shadow-lg" />
+              <span className="text-sm font-semibold">{t.title}</span>
             </button>
           ))}
         </div>

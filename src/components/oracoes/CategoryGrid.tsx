@@ -1,5 +1,6 @@
 import { BookOpen, Star, Shield, Heart, UtensilsCrossed, Sparkles, Church, HeartHandshake, Users, GraduationCap, Moon, Sun, Crown, Droplets, Compass, LucideIcon } from "lucide-react";
 import { GlassCard } from "@/components/GlassCard";
+import { cardTone } from "@/lib/cardTones";
 
 const imageModules = import.meta.glob<string>("/src/assets/icons-3d/oracao-*.webp", { eager: true, import: "default" });
 /** 3D glass icon of a category: src/assets/icons-3d/oracao-<id>.webp ("mariana" uses oracao-maria). */
@@ -54,6 +55,11 @@ const iconMap: Record<string, LucideIcon> = {
   "compass": Compass,
 };
 
+const cardClass = (index: number, selected: boolean) =>
+  `aura-card aura-compact ${cardTone(index)} flex flex-col items-center justify-center p-2.5 min-h-[100px] text-white ${
+    selected ? "ring-[3px] ring-primary ring-offset-2 ring-offset-background" : ""
+  }`;
+
 interface CategoryGridProps {
   selectedCategory: string | null;
   onSelectCategory: (category: string | null) => void;
@@ -76,17 +82,13 @@ export const CategoryGrid = ({
         hoverable
         pressable
         onClick={onToggleFavorites}
-        className={`flex flex-col items-center justify-center p-2.5 min-h-[100px] transition-all ${
-          showFavorites
-            ? "ring-2 ring-primary bg-primary/20"
-            : ""
-        }`}
+        className={cardClass(0, showFavorites)}
       >
         <div className="relative">
           {categoryImage("favoritos") ? (
-            <img src={categoryImage("favoritos")} alt="" className="mb-1 size-[72px] object-contain" loading="lazy" />
+            <img src={categoryImage("favoritos")} alt="" className="mb-1 size-[72px] object-contain drop-shadow-lg" loading="lazy" />
           ) : (
-            <Star size={28} className="mb-2 text-primary" />
+            <Star size={28} className="mb-2" />
           )}
           {favoritesCount > 0 && (
             <span className="absolute -top-1 -right-2 bg-primary text-primary-foreground text-xs rounded-full w-5 h-5 flex items-center justify-center">
@@ -94,11 +96,11 @@ export const CategoryGrid = ({
             </span>
           )}
         </div>
-        <span className="text-xs text-center text-foreground/80 font-medium">Favoritos</span>
+        <span className="text-xs text-center font-semibold">Favoritos</span>
       </GlassCard>
 
       {/* Category buttons */}
-      {categories.map((category) => {
+      {categories.map((category, index) => {
         const IconComponent = iconMap[category.icon] || Heart;
         const isSelected = selectedCategory === category.id && !showFavorites;
 
@@ -108,18 +110,14 @@ export const CategoryGrid = ({
             hoverable
             pressable
             onClick={() => onSelectCategory(category.id)}
-            className={`flex flex-col items-center justify-center p-2.5 min-h-[100px] transition-all ${
-              isSelected
-                ? "ring-2 ring-primary bg-primary/20"
-                : ""
-            }`}
+            className={cardClass(index + 1, isSelected)}
           >
             {categoryImage(category.id) ? (
-              <img src={categoryImage(category.id)} alt="" className="mb-1 size-[72px] object-contain" loading="lazy" />
+              <img src={categoryImage(category.id)} alt="" className="mb-1 size-[72px] object-contain drop-shadow-lg" loading="lazy" />
             ) : (
-              <IconComponent size={28} className={`mb-2 ${isSelected ? "text-primary" : "text-primary/70"}`} />
+              <IconComponent size={28} className="mb-2" />
             )}
-            <span className="text-xs text-center text-foreground/80 font-medium">
+            <span className="text-xs text-center font-semibold">
               {category.name}
             </span>
           </GlassCard>

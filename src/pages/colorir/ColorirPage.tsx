@@ -85,19 +85,19 @@ const ColorirPage = () => {
             hoverable
             pressable
             onClick={() => navigate('/colorir/transformar')}
-            className="flex flex-col items-center justify-center p-6 cursor-pointer min-h-[120px]"
+            className="aura-card aura-compact glow-hot-pink flex flex-col items-center justify-center p-4 min-h-[120px] text-white"
           >
-            <img src={fotoImg.url} alt="" loading="lazy" className="mb-3 h-16 w-16 object-contain" />
-            <span className="text-foreground text-center font-semibold text-sm">Transformar Foto</span>
+            <img src={fotoImg.url} alt="" loading="lazy" className="mb-2 h-20 w-20 object-contain drop-shadow-lg" />
+            <span className="text-center font-semibold text-sm">Transformar Foto</span>
           </GlassCard>
           <GlassCard
             hoverable
             pressable
             onClick={() => navigate('/colorir/minhas-criacoes')}
-            className="flex flex-col items-center justify-center p-6 cursor-pointer min-h-[120px]"
+            className="aura-card aura-compact glow-cyan flex flex-col items-center justify-center p-4 min-h-[120px] text-white"
           >
-            <img src={criacoesImg.url} alt="" loading="lazy" className="mb-3 h-16 w-16 object-contain" />
-            <span className="text-foreground text-center font-semibold text-sm">Minhas Criações</span>
+            <img src={criacoesImg.url} alt="" loading="lazy" className="mb-2 h-20 w-20 object-contain drop-shadow-lg" />
+            <span className="text-center font-semibold text-sm">Minhas Criações</span>
           </GlassCard>
         </div>
 

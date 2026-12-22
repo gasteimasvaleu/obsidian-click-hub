@@ -39,7 +39,9 @@ const PhotoTransformPage = () => {
         <div className="mb-6">
           <SectionHeader title="Transformar Foto" className="mb-0" />
           <GlassCard className="-mt-4 rounded-t-none pt-7 text-center">
-            <img src={fotoImg.url} alt="Câmera com uma foto se transformando em desenho" className="mx-auto mb-3 h-24 w-24 object-contain" />
+            <div className="aura-card aura-compact glow-hot-pink mx-auto mb-3 flex size-28 items-center justify-center rounded-3xl">
+              <img src={fotoImg.url} alt="Câmera com uma foto se transformando em desenho" className="size-[88px] object-contain drop-shadow-lg" />
+            </div>
             <p className="text-muted-foreground text-sm">
               A inteligência artificial vai transformar sua foto em um desenho para colorir!
             </p>
