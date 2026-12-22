@@ -1,9 +1,10 @@
 import { BookOpen, Star, Shield, Heart, UtensilsCrossed, Sparkles, Church, HeartHandshake, Users, GraduationCap, Moon, Sun, Crown, Droplets, Compass, LucideIcon } from "lucide-react";
 import { GlassCard } from "@/components/GlassCard";
 
-const imageModules = import.meta.glob<{ default: { url: string } }>("@/assets/oracoes/categorias/*.png.asset.json", { eager: true });
-const categoryImage = (id: string) =>
-  Object.entries(imageModules).find(([path]) => path.endsWith(`/${id}.png.asset.json`))?.[1].default.url;
+const imageModules = import.meta.glob<string>("/src/assets/icons-3d/oracao-*.webp", { eager: true, import: "default" });
+/** 3D glass icon of a category: src/assets/icons-3d/oracao-<id>.webp ("mariana" uses oracao-maria). */
+const categoryImage = (id: string): string | undefined =>
+  imageModules[`/src/assets/icons-3d/oracao-${id === "mariana" ? "maria" : id.replace(/_/g, "-")}.webp`];
 
 export interface Category {
   id: string;
@@ -75,7 +76,7 @@ export const CategoryGrid = ({
         hoverable
         pressable
         onClick={onToggleFavorites}
-        className={`flex flex-col items-center justify-center p-4 min-h-[100px] transition-all ${
+        className={`flex flex-col items-center justify-center p-2.5 min-h-[100px] transition-all ${
           showFavorites
             ? "ring-2 ring-primary bg-primary/20"
             : ""
@@ -83,7 +84,7 @@ export const CategoryGrid = ({
       >
         <div className="relative">
           {categoryImage("favoritos") ? (
-            <img src={categoryImage("favoritos")} alt="" className="mb-2 h-14 w-14 object-contain" loading="lazy" />
+            <img src={categoryImage("favoritos")} alt="" className="mb-1 size-[72px] object-contain" loading="lazy" />
           ) : (
             <Star size={28} className="mb-2 text-primary" />
           )}
@@ -107,14 +108,14 @@ export const CategoryGrid = ({
             hoverable
             pressable
             onClick={() => onSelectCategory(category.id)}
-            className={`flex flex-col items-center justify-center p-4 min-h-[100px] transition-all ${
+            className={`flex flex-col items-center justify-center p-2.5 min-h-[100px] transition-all ${
               isSelected
                 ? "ring-2 ring-primary bg-primary/20"
                 : ""
             }`}
           >
             {categoryImage(category.id) ? (
-              <img src={categoryImage(category.id)} alt="" className="mb-2 h-14 w-14 object-contain" loading="lazy" />
+              <img src={categoryImage(category.id)} alt="" className="mb-1 size-[72px] object-contain" loading="lazy" />
             ) : (
               <IconComponent size={28} className={`mb-2 ${isSelected ? "text-primary" : "text-primary/70"}`} />
             )}
