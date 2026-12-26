@@ -1,11 +1,11 @@
-import parabolas from "@/assets/estudo/parabolas.png";
-import sacramentos from "@/assets/estudo/sacramentos.png";
-import maria from "@/assets/estudo/maria.png";
-import apostolos from "@/assets/estudo/apostolos.png";
-import criacao from "@/assets/estudo/criacao.png";
-import milagres from "@/assets/estudo/milagres.png";
-import mandamentos from "@/assets/estudo/mandamentos.png";
-import santos from "@/assets/estudo/santos.png";
+import parabolas from "@/assets/icons-3d/estudo-parabolas.webp";
+import sacramentos from "@/assets/icons-3d/oracao-sacramentos.webp";
+import maria from "@/assets/icons-3d/oracao-maria.webp";
+import apostolos from "@/assets/icons-3d/estudo-apostolos.webp";
+import criacao from "@/assets/icons-3d/estudo-criacao.webp";
+import milagres from "@/assets/icons-3d/estudo-milagres.webp";
+import mandamentos from "@/assets/icons-3d/estudo-mandamentos.webp";
+import santos from "@/assets/icons-3d/oracao-santos.webp";
 
 export type Audience = "kids" | "parents";
 

@@ -1,5 +1,5 @@
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
-import { cardTone } from "@/lib/cardTones";
+import { gameTone } from "@/lib/cardTones";
 import { fixQuiz } from "@/lib/fixQuiz";
 import { PageContainer } from "@/components/layout/Page";
 import { useEffect, useState } from "react";
@@ -16,10 +16,10 @@ import { Gamepad2, Brain, Grid3x3, Search, Puzzle, X } from "lucide-react";
 import { EmptyState } from "@/components/EmptyState";
 import { BubbleTitleText } from "@/components/ui/bubble-title-text";
 import { ArrowNavButton } from "@/components/plataforma/BackArrowButton";
-import quizImg from "@/assets/games/quiz.png";
-import memoryImg from "@/assets/games/memory.png";
-import wordsearchImg from "@/assets/games/wordsearch.png";
-import puzzleImg from "@/assets/games/puzzle.png";
+import quizImg from "@/assets/icons-3d/jogo-quiz.webp";
+import memoryImg from "@/assets/icons-3d/jogo-memoria.webp";
+import wordsearchImg from "@/assets/icons-3d/jogo-caca-palavras.webp";
+import puzzleImg from "@/assets/icons-3d/jogo-quebra-cabeca.webp";
 import gamesTopoVideo from "@/assets/games/games-topo.mp4.asset.json";
 
 const TYPE_IMAGES: Record<string, string> = { quiz: quizImg, memory: memoryImg, wordsearch: wordsearchImg, puzzle: puzzleImg };
@@ -236,7 +236,7 @@ const Games = () => {
                   <GlassCard className="-mt-4 flex flex-1 flex-col rounded-t-none pt-7">
                     <div className="flex gap-3">
                       {img ? (
-                        <div className={`aura-card aura-compact ${cardTone(games.indexOf(game))} flex h-24 w-24 shrink-0 items-center justify-center rounded-3xl`}>
+                        <div className={`aura-card aura-compact ${gameTone(games.indexOf(game))} flex h-24 w-24 shrink-0 items-center justify-center rounded-3xl`}>
                           <img src={img} alt="" loading="lazy" width={72} height={72} className="size-[72px] object-contain drop-shadow-lg" />
                         </div>
                       ) : (

@@ -3,7 +3,7 @@ import { useDropzone } from 'react-dropzone';
 import { GlassCard } from '@/components/GlassCard';
 import { Button } from '@/components/ui/button';
 import { SectionHeader } from '@/components/plataforma/CourseCarousel';
-import criacoesImg from '@/assets/colorir/minhas-criacoes.png.asset.json';
+import criacoesImg from '@/assets/icons-3d/colorir-minhas-criacoes.webp';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useLoading } from '@/contexts/LoadingContext';
@@ -82,7 +82,7 @@ export const PhotoUploader = ({ onTransformed }: PhotoUploaderProps) => {
         <input {...getInputProps()} />
         {loading ? (
           <div className="flex flex-col items-center gap-3">
-            <img src={criacoesImg.url} alt="" className="h-24 w-24 object-contain animate-pulse motion-reduce:animate-none" />
+            <img src={criacoesImg} alt="" className="h-24 w-24 object-contain animate-pulse motion-reduce:animate-none" />
             <p className="text-foreground font-medium">Transformando sua foto em desenho...</p>
             <p className="text-xs text-muted-foreground">Isso pode levar alguns segundos</p>
           </div>
@@ -93,7 +93,7 @@ export const PhotoUploader = ({ onTransformed }: PhotoUploaderProps) => {
           </div>
         ) : (
           <div className="flex flex-col items-center gap-3">
-            <img src={criacoesImg.url} alt="Pasta com desenhos e lápis de cor" className="h-24 w-24 object-contain" />
+            <img src={criacoesImg} alt="Pasta com desenhos e lápis de cor" className="h-24 w-24 object-contain" />
             <p className="text-foreground font-medium">Envie uma foto para transformar em desenho</p>
             <p className="text-xs text-muted-foreground">JPG, PNG ou WEBP • Máximo 10MB</p>
             <Button type="button" className="mt-2 h-11 w-full">

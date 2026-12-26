@@ -15,3 +15,8 @@ const CARD_TONES = [
 ] as const;
 
 export const cardTone = (index: number): string => CARD_TONES[index % CARD_TONES.length];
+
+/** Game pictures have purple parts (the quiz "?"), which fade on the purple tone. */
+const GAME_TONES = CARD_TONES.filter((tone) => tone !== "glow-vivid-purple");
+
+export const gameTone = (index: number): string => GAME_TONES[index % GAME_TONES.length];

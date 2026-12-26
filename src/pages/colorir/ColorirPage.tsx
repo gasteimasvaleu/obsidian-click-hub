@@ -11,9 +11,9 @@ import { EmptyState } from '@/components/EmptyState';
 import { Button } from '@/components/ui/button';
 import { Camera, FolderHeart, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
-import fotoImg from '@/assets/colorir/transformar-foto.png.asset.json';
-import criacoesImg from '@/assets/colorir/minhas-criacoes.png.asset.json';
-import emptyImg from '@/assets/colorir/nenhum-desenho.png.asset.json';
+import fotoImg from '@/assets/icons-3d/colorir-transformar-foto.webp';
+import criacoesImg from '@/assets/icons-3d/colorir-minhas-criacoes.webp';
+import emptyImg from '@/assets/icons-3d/colorir-nenhum-desenho.webp';
 import colorirTopo from '@/assets/colorir/colorir-topo.mp4.asset.json';
 
 interface Drawing {
@@ -87,7 +87,7 @@ const ColorirPage = () => {
             onClick={() => navigate('/colorir/transformar')}
             className="aura-card aura-compact glow-hot-pink flex flex-col items-center justify-center p-4 min-h-[120px] text-white"
           >
-            <img src={fotoImg.url} alt="" loading="lazy" className="mb-2 h-20 w-20 object-contain drop-shadow-lg" />
+            <img src={fotoImg} alt="" loading="lazy" className="mb-2 h-20 w-20 object-contain drop-shadow-lg" />
             <span className="text-center font-semibold text-sm">Transformar Foto</span>
           </GlassCard>
           <GlassCard
@@ -96,7 +96,7 @@ const ColorirPage = () => {
             onClick={() => navigate('/colorir/minhas-criacoes')}
             className="aura-card aura-compact glow-cyan flex flex-col items-center justify-center p-4 min-h-[120px] text-white"
           >
-            <img src={criacoesImg.url} alt="" loading="lazy" className="mb-2 h-20 w-20 object-contain drop-shadow-lg" />
+            <img src={criacoesImg} alt="" loading="lazy" className="mb-2 h-20 w-20 object-contain drop-shadow-lg" />
             <span className="text-center font-semibold text-sm">Minhas Criações</span>
           </GlassCard>
         </div>
@@ -123,8 +123,8 @@ const ColorirPage = () => {
           ) : filteredDrawings.length === 0 ? (
             <div className="col-span-full">
               <EmptyState
-                image={emptyImg.url}
-                imageAlt="Livro de colorir aberto com giz de cera e paleta de tintas"
+                image={emptyImg}
+                imageAlt="Folha em branco com um giz de cera"
                 title="Nenhum desenho disponível"
                 description="Novos desenhos bíblicos estão chegando em breve!"
               />

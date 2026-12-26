@@ -5,7 +5,7 @@ import { FuturisticNavbar } from '@/components/FuturisticNavbar';
 import { GlassCard } from '@/components/GlassCard';
 import { PhotoUploader } from '@/components/colorir/PhotoUploader';
 import { SectionHeader } from '@/components/plataforma/CourseCarousel';
-import fotoImg from '@/assets/colorir/transformar-foto.png.asset.json';
+import fotoImg from '@/assets/icons-3d/colorir-transformar-foto.webp';
 import { useAIConsent } from '@/hooks/useAIConsent';
 import { AIConsentDialog } from '@/components/AIConsentDialog';
 import { useState } from 'react';
@@ -40,7 +40,7 @@ const PhotoTransformPage = () => {
           <SectionHeader title="Transformar Foto" className="mb-0" />
           <GlassCard className="-mt-4 rounded-t-none pt-7 text-center">
             <div className="aura-card aura-compact glow-hot-pink mx-auto mb-3 flex size-28 items-center justify-center rounded-3xl">
-              <img src={fotoImg.url} alt="Câmera com uma foto se transformando em desenho" className="size-[88px] object-contain drop-shadow-lg" />
+              <img src={fotoImg} alt="Câmera imprimindo um desenho" className="size-[88px] object-contain drop-shadow-lg" />
             </div>
             <p className="text-muted-foreground text-sm">
               A inteligência artificial vai transformar sua foto em um desenho para colorir!

@@ -10,7 +10,7 @@ import { SectionHeader } from '@/components/plataforma/CourseCarousel';
 import { CreationCard } from '@/components/colorir/CreationCard';
 import { ShareModal } from '@/components/colorir/ShareModal';
 import { EmptyState } from '@/components/EmptyState';
-import criacoesImg from '@/assets/colorir/minhas-criacoes.png.asset.json';
+import criacoesImg from '@/assets/icons-3d/colorir-minhas-criacoes.webp';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, FolderHeart, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -78,7 +78,7 @@ const MyCreationsPage = () => {
         <SectionHeader title="Minhas Criações" className="mb-0" />
         <GlassCard className="-mt-4 pt-7 rounded-t-none text-center mb-6">
           <div className="aura-card aura-compact glow-cyan mx-auto mb-3 flex size-28 items-center justify-center rounded-3xl">
-            <img src={criacoesImg.url} alt="Pasta de desenhos coloridos" className="size-[88px] object-contain drop-shadow-lg" />
+            <img src={criacoesImg} alt="Pasta de desenhos coloridos" className="size-[88px] object-contain drop-shadow-lg" />
           </div>
           <p className="text-muted-foreground text-sm">
             {loading ? 'Carregando...' : `${creations.length} ${creations.length === 1 ? 'criação' : 'criações'}`}
