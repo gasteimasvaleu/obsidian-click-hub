@@ -13,7 +13,6 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useAIConsent } from "@/hooks/useAIConsent";
 import { AIConsentDialog } from "@/components/AIConsentDialog";
 import { toast } from "sonner";
-import topo from "@/assets/estudo/topo.png";
 import estudoTopo from "@/assets/estudo/estudo-topo.mp4.asset.json";
 import { GlassCard } from "@/components/GlassCard";
 import { cardTone } from "@/lib/cardTones";
@@ -85,7 +84,6 @@ export default function EstudoListPage() {
         </GlassCard>
         <BubbleSection title="Estudo Bíblico" as="h1">
           <div className="flex items-center gap-4">
-            <img src={topo} alt="" width={256} height={256} className="h-24 w-24 shrink-0 object-contain" />
             <p className="text-sm text-muted-foreground">
               Estude a Bíblia e a fé católica com um guia de IA. Escolha um tema, um trecho ou faça sua pergunta.
             </p>
