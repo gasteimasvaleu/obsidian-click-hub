@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PageContainer } from "@/components/layout/Page";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
-import { Loader2, Send, Lightbulb, BookOpen, Heart } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 import { BackArrowButton, ArrowNavButton } from "@/components/plataforma/BackArrowButton";
 import { BubbleSection, SPLIT_BAR } from "@/components/ui/bubble-section";
@@ -22,9 +23,9 @@ type Book = { id: string; name: string };
 
 const db = supabase as any;
 const SUGESTOES = [
-  { label: "Mais simples", prompt: "Explique mais simples", icon: Lightbulb },
-  { label: "Exemplo", prompt: "Me dê um exemplo", icon: BookOpen },
-  { label: "No dia a dia", prompt: "Como aplicar no dia a dia?", icon: Heart },
+  { label: "Mais simples", prompt: "Explique mais simples", icon: "acao-dica" as const },
+  { label: "Exemplo", prompt: "Me dê um exemplo", icon: "biblia" as const },
+  { label: "No dia a dia", prompt: "Como aplicar no dia a dia?", icon: "acao-curtir" as const },
 ];
 
 async function callStudy(body: Record<string, unknown>) {
@@ -184,10 +185,10 @@ export default function EstudoChatPage() {
         {hasAssistant && !sending && !quiz && (
           <div className="mt-6 space-y-3">
             <div className={SPLIT_BAR}>
-              {SUGESTOES.map(({ label, prompt, icon: Icon }) => (
+              {SUGESTOES.map(({ label, prompt, icon }) => (
                 <button key={label} type="button" onClick={() => send(prompt)}
                   className="flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary">
-                  <Icon className="h-[18px] w-[18px]" />
+                  <Icon3D name={icon} className="size-6" />
                   <span className="truncate">{label}</span>
                 </button>
               ))}
@@ -246,7 +247,7 @@ export default function EstudoChatPage() {
               placeholder="Faça sua pergunta..." className="max-h-32 min-h-[44px] resize-none border-0 bg-transparent text-base shadow-none focus-visible:ring-0" />
             <button type="submit" disabled={!input.trim() || sending} aria-label="Enviar"
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground disabled:opacity-50">
-              {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+              {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Icon3D name="acao-enviar" className="size-[22px]" />}
             </button>
           </div>
         </form>

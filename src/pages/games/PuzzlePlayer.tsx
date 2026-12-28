@@ -10,7 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { ChevronLeft, ChevronRight, Shuffle } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { toast } from "sonner";
 import { fireCompleteConfetti } from "@/lib/confetti";
 import { useUserProgress } from "@/hooks/useUserProgress";
@@ -224,7 +224,7 @@ export default function PuzzlePlayer() {
                   onClick={initializePuzzle}
                   disabled={completed}
                 >
-                  <Shuffle className="w-4 h-4 mr-2" />
+                  <Icon3D name="som-aleatorio" className="size-[22px] mr-2" />
                   Embaralhar
                 </Button>
               </div>

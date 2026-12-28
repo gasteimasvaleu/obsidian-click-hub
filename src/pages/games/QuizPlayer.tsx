@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "sonner";
-import { CheckCircle2, XCircle, ArrowLeft, RotateCcw, ListChecks, Trophy } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { BubbleTitleText } from "@/components/ui/bubble-title-text";
 
 const DIFF_STYLES: Record<string, string> = {
@@ -192,9 +192,9 @@ const QuizPlayer = () => {
             <GlassCard className="text-center">
               <div className="mb-6">
                 {percentage >= 70 ? (
-                  <CheckCircle2 className="w-20 h-20 mx-auto text-primary mb-4" />
+                  <Icon3D name="aviso-certo" className="size-[104px] mx-auto mb-4" />
                 ) : (
-                  <XCircle className="w-20 h-20 mx-auto text-red-400 mb-4" />
+                  <Icon3D name="aviso-errado" className="size-[104px] mx-auto mb-4" />
                 )}
                 
                 <h1 className="text-2xl font-bold mb-2 text-foreground">
@@ -216,7 +216,7 @@ const QuizPlayer = () => {
                   className="w-full"
                   size="lg"
                 >
-                  <RotateCcw className="mr-2" />
+                  <Icon3D name="acao-recomecar" className="size-[22px] mr-2" />
                   Jogar Novamente
                 </Button>
                 
@@ -246,10 +246,10 @@ const QuizPlayer = () => {
               <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${DIFF_STYLES[game.difficulty] ?? "bg-muted text-muted-foreground"}`}>{game.difficulty}</span>
               <div className="flex w-full overflow-hidden rounded-full border border-border bg-card divide-x divide-border">
                 <div className="flex h-11 flex-1 items-center justify-center gap-2 text-sm text-foreground">
-                  <ListChecks size={18} className="text-primary" /> Pergunta {currentQuestion + 1}/{questions.length}
+                  <Icon3D name="acao-perguntas" className="size-6" /> Pergunta {currentQuestion + 1}/{questions.length}
                 </div>
                 <div className="flex h-11 flex-1 items-center justify-center gap-2 text-sm text-foreground">
-                  <Trophy size={18} className="text-primary" /> Pontos {score}/{questions.length}
+                  <Icon3D name="perfil-trofeu" className="size-6" /> Pontos {score}/{questions.length}
                 </div>
               </div>
               <Progress value={progress} className="h-3 rounded-full bg-primary/15" />
@@ -277,8 +277,8 @@ const QuizPlayer = () => {
                       className={`flex w-full items-center gap-3 rounded-2xl border px-3 py-3 text-left text-sm font-medium transition-colors ${state}`}>
                       <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${letter}`}>{String.fromCharCode(65 + index)}</span>
                       <span className="flex-grow">{option}</span>
-                      {showFeedback && isCorrectAnswer && <CheckCircle2 size={20} className="shrink-0" />}
-                      {showFeedback && isSelected && !isCorrectAnswer && <XCircle size={20} className="shrink-0" />}
+                      {showFeedback && isCorrectAnswer && <Icon3D name="aviso-certo" className="size-[26px] shrink-0" />}
+                      {showFeedback && isSelected && !isCorrectAnswer && <Icon3D name="aviso-errado" className="size-[26px] shrink-0" />}
                     </button>
                   );
                 })}
@@ -287,7 +287,7 @@ const QuizPlayer = () => {
               {showFeedback && (
                 <div className={`mt-5 rounded-2xl p-4 ${isCorrect ? "bg-success/10" : "bg-destructive/10"}`}>
                   <p className={`mb-1 flex items-center gap-2 font-bold ${isCorrect ? "text-success" : "text-destructive"}`}>
-                    {isCorrect ? <CheckCircle2 size={18} /> : <XCircle size={18} />}
+                    {isCorrect ? <Icon3D name="aviso-certo" className="size-6" /> : <Icon3D name="aviso-errado" className="size-6" />}
                     {isCorrect ? "Correto!" : "Ops!"}
                   </p>
                   <p className="text-sm text-muted-foreground mb-2">{currentQ.explanation}</p>

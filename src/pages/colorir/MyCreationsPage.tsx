@@ -12,7 +12,8 @@ import { ShareModal } from '@/components/colorir/ShareModal';
 import { EmptyState } from '@/components/EmptyState';
 import criacoesImg from '@/assets/icons-3d/colorir-minhas-criacoes.webp';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, FolderHeart, Loader2 } from 'lucide-react';
+import { Loader2 } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { toast } from 'sonner';
 
 interface Creation {
@@ -91,7 +92,7 @@ const MyCreationsPage = () => {
           </div>
         ) : creations.length === 0 ? (
           <EmptyState
-            icon={<FolderHeart size={40} strokeWidth={1.5} />}
+            icon={<Icon3D name="colorir-minhas-criacoes" className="size-16" />}
             title="Nenhuma criação ainda"
             description="Comece a colorir desenhos bíblicos e eles aparecerão aqui!"
             action={{

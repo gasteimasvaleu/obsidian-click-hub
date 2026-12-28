@@ -7,7 +7,8 @@ import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
 import { purchaseMonthly, restorePurchases, isNativePlatform, getPlatform } from '@/lib/revenuecat';
 import { supabase } from '@/integrations/supabase/client';
-import { Loader2, Mail, Lock, Eye, EyeOff, ChevronDown } from 'lucide-react';
+import { Loader2, ChevronDown } from 'lucide-react';
+import { Icon3D } from "@/components/Icon3D";
 import fundoCelular from '@/assets/login/fundo-celular.webp';
 import fundoTablet from '@/assets/login/fundo-tablet.webp';
 import { BrandLogo } from '@/components/BrandLogo';
@@ -281,14 +282,14 @@ const Login = () => {
           {showEmail && (
             <form onSubmit={handleSignIn} className="space-y-3 animate-fade-in">
               <div className="relative">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Icon3D name="login-email" className="size-[22px] absolute left-4 top-1/2 -translate-y-1/2" />
                 <Input id="email" name="email" type="email" aria-label="Email" placeholder="seu@email.com" required disabled={isLoading} className="h-12 pl-11 rounded-full text-base bg-card/70" />
               </div>
               <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Icon3D name="aviso-cadeado" className="size-[22px] absolute left-4 top-1/2 -translate-y-1/2" />
                 <Input id="password" name="password" type={showPassword ? 'text' : 'password'} aria-label="Senha" placeholder="Senha" required disabled={isLoading} className="h-12 pl-11 pr-11 rounded-full text-base bg-card/70" />
                 <button type="button" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'} className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground">
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPassword ? <Icon3D name="login-esconder-senha" className="size-[22px]" /> : <Icon3D name="login-ver-senha" className="size-[22px]" />}
                 </button>
               </div>
               <Button type="submit" className="w-full h-12 rounded-full text-base font-semibold shadow-lg shadow-primary/30" disabled={isLoading}>

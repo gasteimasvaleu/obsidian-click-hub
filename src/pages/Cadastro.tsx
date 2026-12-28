@@ -7,7 +7,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
-import { Loader2, CheckCircle, XCircle, AlertTriangle, ShieldCheck, Crown } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
+import { Icon3D } from "@/components/Icon3D";
 
 type TokenStatus = 'loading' | 'valid' | 'invalid' | 'expired' | 'success' | 'admin-mode' | 'revenuecat';
 
@@ -232,7 +233,7 @@ const Cadastro = () => {
           <form onSubmit={handleAdminSubmit} className="space-y-4">
             <div className="bg-primary/10 border border-primary/30 rounded-lg p-3">
               <p className="text-primary text-sm flex items-start gap-2">
-                <ShieldCheck className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                <Icon3D name="aviso-escudo" className="size-[22px] mt-0.5 flex-shrink-0" />
                 <span>
                   Modo Admin: Você pode cadastrar novos usuários manualmente.
                 </span>
@@ -316,7 +317,7 @@ const Cadastro = () => {
       case 'invalid':
         return (
           <div className="text-center py-8">
-            <XCircle className="w-16 h-16 text-destructive mx-auto mb-4" />
+            <Icon3D name="aviso-errado" className="size-[88px] mx-auto mb-4" />
             <h2 className="text-lg font-bold text-foreground mb-2">Link Inválido</h2>
             <p className="text-muted-foreground mb-6">
               Este link de cadastro não é válido ou já foi utilizado.
@@ -330,7 +331,7 @@ const Cadastro = () => {
       case 'expired':
         return (
           <div className="text-center py-8">
-            <AlertTriangle className="w-16 h-16 text-yellow-500 mx-auto mb-4" />
+            <Icon3D name="aviso-atencao" className="size-[88px] mx-auto mb-4" />
             <h2 className="text-lg font-bold text-foreground mb-2">Link Expirado</h2>
             <p className="text-muted-foreground mb-6">
               Este link expirou. Entre em contato conosco para receber um novo link.
@@ -347,7 +348,7 @@ const Cadastro = () => {
       case 'success':
         return (
           <div className="text-center py-8">
-            <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
+            <Icon3D name="aviso-certo" className="size-[88px] mx-auto mb-4" />
             <h2 className="text-lg font-bold text-foreground mb-2">Conta Criada!</h2>
             <p className="text-muted-foreground mb-4">
               Sua conta foi criada com sucesso. Você será redirecionado para o login...
@@ -361,7 +362,7 @@ const Cadastro = () => {
           <form onSubmit={handleRevenueCatSubmit} className="space-y-4">
             <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-3">
               <p className="text-green-400 text-sm flex items-start gap-2">
-                <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                <Icon3D name="aviso-certo" className="size-[22px] mt-0.5 flex-shrink-0" />
                 <span>
                   Compra realizada com sucesso! Complete seu cadastro para acessar o app.
                 </span>
@@ -446,7 +447,7 @@ const Cadastro = () => {
         return (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4 text-center">
-              <Crown className="w-8 h-8 text-yellow-500 mx-auto mb-2" />
+              <Icon3D name="perfil-premium" className="size-10 mx-auto mb-2" />
               <p className="text-yellow-400 font-semibold text-base">Parabéns! Você recebeu acesso VIP ao BíbliaTooon Club!
               </p>
               <p className="text-yellow-400/70 text-sm mt-1">

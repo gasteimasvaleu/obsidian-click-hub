@@ -1,6 +1,6 @@
 import { stripEmoji } from "@/lib/stripEmoji";
 import { Link } from "react-router-dom";
-import { Play } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { cn } from "@/lib/utils";
 
@@ -51,7 +51,7 @@ export function ModulePlaylist({ items, className }: ModulePlaylistProps) {
               )}
             </AspectRatio>
             <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity rounded-md">
-              <Play className="h-8 w-8 text-white fill-white" />
+              <Icon3D name="som-tocar" className="size-10" />
             </div>
           </div>
 

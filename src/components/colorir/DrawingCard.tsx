@@ -1,7 +1,7 @@
 import { GlassCard } from '@/components/GlassCard';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Paintbrush } from 'lucide-react';
+import { Icon3D } from "@/components/Icon3D";
 
 interface DrawingCardProps {
   id: string;
@@ -52,7 +52,7 @@ export const DrawingCard = ({ id, title, description, imageUrl, difficulty, onSe
           className="w-full mt-auto transition-all duration-300 hover:shadow-lg hover:shadow-primary/50 active:scale-95"
           onClick={() => onSelect(id)}
         >
-          <Paintbrush size={16} />
+          <Icon3D name="ferramenta-pincel" className="size-[22px]" />
           Colorir
         </Button>
       </div>

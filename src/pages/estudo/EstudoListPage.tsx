@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { PageContainer } from "@/components/layout/Page";
 import { useNavigate } from "react-router-dom";
-import { Trash2, Loader2, Send } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 import { BubbleSection, SPLIT_BAR } from "@/components/ui/bubble-section";
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
@@ -133,8 +134,8 @@ export default function EstudoListPage() {
             placeholder="Ex.: Por que Jesus chamou Deus de Pai?" className="min-h-[88px] text-base" />
           <button type="button" disabled={!question.trim() || creating}
             onClick={() => start("free", question.trim(), question.trim())}
-            className={`${SPLIT_BAR} mt-3 h-11 items-center justify-center gap-2 text-sm font-semibold text-primary disabled:opacity-50`}>
-            {creating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} Perguntar
+            className={`${SPLIT_BAR} mt-3 h-11 items-center justify-center gap-2 bg-primary text-sm font-semibold text-primary-foreground disabled:opacity-50`}>
+            {creating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Icon3D name="acao-enviar" className="size-[22px]" />} Perguntar
           </button>
         </BubbleSection>
 
@@ -153,7 +154,7 @@ export default function EstudoListPage() {
                   </button>
                   <button type="button" aria-label="Apagar estudo" onClick={() => remove(s.id)}
                     className="flex h-11 w-11 items-center justify-center rounded-full text-destructive hover:bg-destructive/10">
-                    <Trash2 className="h-4 w-4" />
+                    <Icon3D name="acao-excluir" className="size-[22px]" />
                   </button>
                 </li>
               ))}

@@ -7,7 +7,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { ShieldCheck } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 
 interface ParentalGateProps {
   open: boolean;
@@ -52,7 +52,7 @@ export function ParentalGate({ open, onOpenChange, onSuccess }: ParentalGateProp
       <DialogContent className="max-w-sm">
         <DialogHeader className="items-center text-center">
           <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-            <ShieldCheck className="h-6 w-6 text-primary" />
+            <Icon3D name="aviso-escudo" className="size-8" />
           </div>
           <DialogTitle>Verificação dos Pais</DialogTitle>
           <DialogDescription>

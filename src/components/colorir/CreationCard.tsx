@@ -1,5 +1,5 @@
 import { GlassCard } from '@/components/GlassCard';
-import { Share2, Trash2 } from 'lucide-react';
+import { Icon3D } from "@/components/Icon3D";
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
@@ -47,7 +47,7 @@ export const CreationCard = ({
           className="flex h-11 flex-1 items-center justify-center text-foreground transition-colors hover:bg-primary/10 hover:text-primary"
           onClick={() => onShare(coloredImageUrl, title)}
         >
-          <Share2 size={18} />
+          <Icon3D name="acao-compartilhar" className="size-6" />
         </button>
         <button
           type="button"
@@ -55,7 +55,7 @@ export const CreationCard = ({
           className="flex h-11 flex-1 items-center justify-center text-destructive transition-colors hover:bg-destructive/10"
           onClick={() => onDelete(id)}
         >
-          <Trash2 size={18} />
+          <Icon3D name="acao-excluir" className="size-6" />
         </button>
       </div>
     </GlassCard>

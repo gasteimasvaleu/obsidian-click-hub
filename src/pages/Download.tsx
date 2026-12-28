@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { CheckCircle } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 import { Button } from "@/components/ui/button";
 
@@ -27,7 +27,7 @@ const DownloadPage = () => {
         >
           <motion.div variants={fadeInUp} className="text-center space-y-4">
             <div className="flex justify-center">
-              <CheckCircle className="w-16 h-16 text-primary" />
+              <Icon3D name="aviso-certo" className="size-[88px]" />
             </div>
             <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary via-primary to-primary/60 bg-clip-text text-transparent">
               Obrigado!

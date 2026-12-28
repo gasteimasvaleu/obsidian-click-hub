@@ -4,7 +4,8 @@ import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { Check, Loader2, AlertCircle } from 'lucide-react';
+import { Check, Loader2 } from 'lucide-react';
+import { Icon3D } from "@/components/Icon3D";
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
@@ -161,7 +162,7 @@ export function WhatsAppOptinSection({ userId }: WhatsAppOptinSectionProps) {
       <BubbleSection title="Devocional no WhatsApp">
           <p className="mb-3 text-sm text-muted-foreground">Receba o devocional diário no seu WhatsApp</p>
           <div className="flex items-center gap-2 text-muted-foreground">
-            <AlertCircle className="w-4 h-4" />
+            <Icon3D name="aviso-atencao" className="size-[22px]" />
             <p className="text-sm">
               Esta funcionalidade está disponível apenas para assinantes ativos.
             </p>

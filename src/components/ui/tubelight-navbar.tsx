@@ -1,7 +1,6 @@
 import { useState } from "react"
 import { motion } from "framer-motion"
 import { Link, useLocation, useNavigate } from "react-router-dom"
-import { LucideIcon, LogIn, LogOut, Settings } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useAuth } from "@/contexts/AuthContext"
 import { BrandLogo } from "@/components/BrandLogo"
@@ -11,7 +10,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/
 export interface NavItem {
   name: string
   url: string
-  icon: LucideIcon
+  icon: Icon3DName
   shortName?: string
   /** The app's main action: big round button in the middle of the bar. */
   isCenter?: boolean
@@ -82,7 +81,6 @@ export function NavBar({ items, className }: NavBarProps) {
       >
         <div className="grid h-16 grid-cols-5 items-center px-1">
           {items.map((item) => {
-            const Icon = item.icon
             const label = item.shortName || item.name
 
             if (item.isMenu) {
@@ -100,7 +98,7 @@ export function NavBar({ items, className }: NavBarProps) {
                   )}
                 >
                   {active && <ActiveDrop />}
-                  <Icon className="size-5" strokeWidth={active ? 2.4 : 2} />
+                  <Icon3D name={item.icon} loading="eager" className={cn("-my-0.5 size-8 transition-transform", active && "scale-110")} />
                   <span className="text-[11px] font-semibold leading-none">{label}</span>
                 </button>
               )
@@ -124,7 +122,7 @@ export function NavBar({ items, className }: NavBarProps) {
                       active && "ring-progress/70",
                     )}
                   >
-                    <Icon className="size-6" />
+                    <Icon3D name={item.icon} loading="eager" className="size-10" />
                   </span>
                   <span
                     className={cn(
@@ -150,7 +148,7 @@ export function NavBar({ items, className }: NavBarProps) {
                 )}
               >
                 {active && <ActiveDrop />}
-                <Icon className="size-5" strokeWidth={active ? 2.4 : 2} />
+                <Icon3D name={item.icon} loading="eager" className={cn("-my-0.5 size-8 transition-transform", active && "scale-110")} />
                 <span className="max-w-[72px] truncate text-[11px] font-semibold leading-none">{label}</span>
               </Link>
             )
@@ -216,7 +214,7 @@ function MoreSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (open:
               onClick={() => go('/admin')}
               className="flex h-10 items-center justify-center gap-2 rounded-full border border-foreground/10 bg-white/70 text-sm font-medium text-foreground"
             >
-              <Settings className="size-4" /> Painel Admin
+              <Icon3D name="topo-painel" className="size-[22px]" /> Painel Admin
             </button>
           )}
           {user ? (
@@ -225,7 +223,7 @@ function MoreSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (open:
               onClick={async () => { onOpenChange(false); await signOut() }}
               className="flex h-10 items-center justify-center gap-2 rounded-full border border-destructive/30 bg-white/70 text-sm font-medium text-destructive"
             >
-              <LogOut className="size-4" /> Sair da conta
+              <Icon3D name="topo-sair" className="size-[22px]" /> Sair da conta
             </button>
           ) : (
             <Link
@@ -233,7 +231,7 @@ function MoreSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (open:
               onClick={() => onOpenChange(false)}
               className="flex h-10 items-center justify-center gap-2 rounded-full bg-primary text-sm font-medium text-primary-foreground"
             >
-              <LogIn className="size-4" /> Entrar
+              <Icon3D name="topo-entrar" className="size-[22px]" /> Entrar
             </Link>
           )}
         </div>

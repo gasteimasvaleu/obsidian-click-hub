@@ -1,6 +1,7 @@
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
 import { useState, useRef, useCallback } from "react";
-import { ExternalLink, FileText, ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { Button } from "@/components/ui/button";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { LessonPlaylist } from "./LessonPlaylist";
@@ -215,14 +216,14 @@ export function LessonPlayer({
           <AspectRatio ratio={16 / 9}>
             {isExternalContentOnly ? (
               <div className="w-full h-full bg-muted flex flex-col items-center justify-center gap-4">
-                <ExternalLink className="h-12 w-12 text-muted-foreground" />
+                <Icon3D name="acao-abrir-link" className="size-[72px]" />
                 <Button
                   variant="default"
                   size="lg"
                   onClick={openExternalContent}
                   className="gap-2"
                 >
-                  <ExternalLink className="h-5 w-5" />
+                  <Icon3D name="acao-abrir-link" className="size-[26px]" />
                   Abrir conteúdo externo
                 </Button>
               </div>
@@ -242,7 +243,7 @@ export function LessonPlayer({
             onClick={openExternalContent}
             className="gap-2"
           >
-            <ExternalLink className="h-4 w-4" />
+            <Icon3D name="acao-abrir-link" className="size-[22px]" />
             Abrir conteúdo externo
           </Button>
         )}

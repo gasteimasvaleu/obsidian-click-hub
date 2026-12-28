@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Paintbrush, PaintBucket, Eraser, Undo2, Redo2, ZoomIn, ZoomOut, Maximize } from 'lucide-react';
+import { Icon3D } from "@/components/Icon3D";
 import type { Tool } from '@/hooks/useColoringCanvas';
 
 interface ToolBarProps {
@@ -16,9 +16,9 @@ interface ToolBarProps {
 }
 
 const tools = [
-  { value: 'brush' as Tool, label: 'Pincel', icon: Paintbrush },
-  { value: 'fill' as Tool, label: 'Balde', icon: PaintBucket },
-  { value: 'eraser' as Tool, label: 'Borracha', icon: Eraser },
+  { value: 'brush' as Tool, label: 'Pincel', icon: "ferramenta-pincel" as const },
+  { value: 'fill' as Tool, label: 'Balde', icon: "ferramenta-balde" as const },
+  { value: 'eraser' as Tool, label: 'Borracha', icon: "ferramenta-borracha" as const },
 ];
 
 const BAR = 'flex w-full overflow-hidden rounded-full border border-border bg-card divide-x divide-border';
@@ -43,23 +43,22 @@ export const ToolBar = ({ tool, onToolChange, onUndo, onRedo, canUndo, canRedo, 
   <div className="space-y-2">
     <div className={BAR}>
       {tools.map((t) => {
-        const Icon = t.icon;
         return (
           <BarButton key={t.value} label={t.label} active={tool === t.value} onClick={() => onToolChange(t.value)}>
-            <Icon size={20} />
+            <Icon3D name={t.icon} className="size-[26px]" />
           </BarButton>
         );
       })}
-      <BarButton label="Desfazer" onClick={onUndo} disabled={!canUndo}><Undo2 size={20} /></BarButton>
-      <BarButton label="Refazer" onClick={onRedo} disabled={!canRedo}><Redo2 size={20} /></BarButton>
+      <BarButton label="Desfazer" onClick={onUndo} disabled={!canUndo}><Icon3D name="ferramenta-desfazer" className="size-[26px]" /></BarButton>
+      <BarButton label="Refazer" onClick={onRedo} disabled={!canRedo}><Icon3D name="ferramenta-refazer" className="size-[26px]" /></BarButton>
     </div>
     <div className={BAR}>
-      <BarButton label="Diminuir zoom" onClick={onZoomOut} disabled={zoom <= 1}><ZoomOut size={20} /></BarButton>
+      <BarButton label="Diminuir zoom" onClick={onZoomOut} disabled={zoom <= 1}><Icon3D name="ferramenta-afastar" className="size-[26px]" /></BarButton>
       <div className="flex h-11 flex-1 items-center justify-center text-sm font-semibold text-muted-foreground">
         {Math.round(zoom * 100)}%
       </div>
-      <BarButton label="Aumentar zoom" onClick={onZoomIn} disabled={zoom >= 4}><ZoomIn size={20} /></BarButton>
-      <BarButton label="Ajustar à tela" onClick={onZoomReset} disabled={zoom === 1}><Maximize size={20} /></BarButton>
+      <BarButton label="Aumentar zoom" onClick={onZoomIn} disabled={zoom >= 4}><Icon3D name="ferramenta-aproximar" className="size-[26px]" /></BarButton>
+      <BarButton label="Ajustar à tela" onClick={onZoomReset} disabled={zoom === 1}><Icon3D name="ferramenta-ajustar" className="size-[26px]" /></BarButton>
     </div>
   </div>
 );

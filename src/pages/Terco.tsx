@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { PageContainer } from "@/components/layout/Page";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Volume2, VolumeX, RotateCcw, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 import { GlassCard } from "@/components/GlassCard";
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
@@ -126,10 +127,10 @@ const Terco = () => {
 
         <div className={`${SPLIT_BAR} mb-6`}>
           <button type="button" onClick={() => setAudioOn(!audioOn)} className="flex flex-1 items-center justify-center gap-2 py-3 text-sm font-semibold text-foreground">
-            {audioOn ? <Volume2 size={18} /> : <VolumeX size={18} />} {audioOn ? "Narração ligada" : "Narração desligada"}
+            {audioOn ? <Icon3D name="som-ligado" className="size-6" /> : <Icon3D name="som-desligado" className="size-6" />} {audioOn ? "Narração ligada" : "Narração desligada"}
           </button>
           <button type="button" onClick={restart} className="flex flex-1 items-center justify-center gap-2 py-3 text-sm font-semibold text-foreground">
-            <RotateCcw size={18} /> Recomeçar
+            <Icon3D name="acao-recomecar" className="size-6" /> Recomeçar
           </button>
         </div>
 

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Heart, MessageCircle, Trash2, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { GlassCard } from "@/components/GlassCard";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { CommentSection } from "./CommentSection";
@@ -128,7 +129,7 @@ export const PostCard = ({ post, isLiked }: PostCardProps) => {
             {deleteMutation.isPending ? (
               <Loader2 size={16} className="animate-spin" />
             ) : (
-              <Trash2 size={16} />
+              <Icon3D name="acao-excluir" className="size-[22px]" />
             )}
           </button>
         )}
@@ -166,14 +167,7 @@ export const PostCard = ({ post, isLiked }: PostCardProps) => {
               exit={{ scale: 0.5 }}
               transition={{ duration: 0.15 }}
             >
-              <Heart
-                size={18}
-                className={
-                  liked
-                    ? "text-red-500 fill-red-500"
-                    : "text-muted-foreground group-hover:text-red-400"
-                }
-              />
+              <Icon3D name="acao-curtir" off={!liked} className="size-6" />
             </motion.div>
           </AnimatePresence>
           <span
@@ -187,7 +181,7 @@ export const PostCard = ({ post, isLiked }: PostCardProps) => {
           onClick={() => setShowComments(!showComments)}
           className="flex items-center gap-1.5 text-muted-foreground hover:text-emerald-400 transition-colors"
         >
-          <MessageCircle size={18} />
+          <Icon3D name="acao-comentar" className="size-6" />
           <span className="text-xs">Comentar</span>
         </button>
       </div>

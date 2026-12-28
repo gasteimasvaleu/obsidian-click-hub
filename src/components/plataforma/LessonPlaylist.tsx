@@ -1,6 +1,6 @@
 import { stripEmoji } from "@/lib/stripEmoji";
 import { Link, useParams } from "react-router-dom";
-import { Play, Clock, CheckCircle } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { cn } from "@/lib/utils";
 
@@ -72,7 +72,7 @@ export function LessonPlaylist({
               </AspectRatio>
               <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity">
                 <div className="h-12 w-12 rounded-full bg-primary/90 flex items-center justify-center">
-                  <Play className="h-6 w-6 text-primary-foreground fill-primary-foreground ml-1" />
+                  <Icon3D name="som-tocar" className="size-8 ml-1" />
                 </div>
               </div>
               {item.duration && (
@@ -124,7 +124,7 @@ export function LessonPlaylist({
             </AspectRatio>
             {currentLessonId !== item.id && (
               <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity rounded">
-                <Play className="h-6 w-6 text-white fill-white" />
+                <Icon3D name="som-tocar" className="size-8" />
               </div>
             )}
             {item.duration && (
@@ -137,7 +137,7 @@ export function LessonPlaylist({
           <div className="flex-1 min-w-0 py-0.5">
             <div className="flex items-start gap-2">
               {item.completed && (
-                <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0 mt-0.5" />
+                <Icon3D name="aviso-certo" className="size-[22px] flex-shrink-0 mt-0.5" />
               )}
               <div className="flex-1 min-w-0">
                 <h4 className="font-medium text-sm text-foreground group-hover:text-primary transition-colors line-clamp-2">

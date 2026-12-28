@@ -1,4 +1,4 @@
-import { Play, Pause, Clock } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { cn } from "@/lib/utils";
 import type { Track } from "./AudioPlayer";
 
@@ -37,7 +37,7 @@ export const SongItem = ({
           "w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 transition-all",
           isCurrent 
             ? "bg-primary text-primary-foreground" 
-            : "bg-primary/20 text-primary group-hover:bg-primary group-hover:text-primary-foreground"
+            : "bg-primary/80 text-primary-foreground group-hover:bg-primary"
         )}>
           {isCurrent && isPlaying ? (
             <div className="flex items-center gap-0.5">
@@ -46,9 +46,9 @@ export const SongItem = ({
               <span className="w-1 h-3 bg-current rounded-full animate-[soundwave_0.5s_ease-in-out_infinite]" style={{ animationDelay: '300ms' }} />
             </div>
           ) : isCurrent ? (
-            <Pause className="w-5 h-5" />
+            <Icon3D name="som-pausar" className="size-[26px]" />
           ) : (
-            <Play className="w-5 h-5 ml-0.5" />
+            <Icon3D name="som-tocar" className="size-[26px] ml-0.5" />
           )}
         </div>
 
@@ -68,7 +68,7 @@ export const SongItem = ({
         {/* Duration */}
         {track.duration && (
           <div className="flex items-center gap-1 text-xs text-muted-foreground/60 flex-shrink-0">
-            <Clock className="w-3 h-3" />
+            <Icon3D name="aviso-relogio" className="size-[18px]" />
             <span>{formatDuration(track.duration)}</span>
           </div>
         )}

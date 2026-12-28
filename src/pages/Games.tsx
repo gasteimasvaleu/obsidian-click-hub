@@ -8,11 +8,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 import { GlassCard } from "@/components/GlassCard";
 import { GameCardSkeleton } from "@/components/skeletons/GameCardSkeleton";
-import * as Icons from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { Gamepad2, Brain, Grid3x3, Search, Puzzle, X } from "lucide-react";
+import { X } from "lucide-react";
+import { Icon3D, type Icon3DName } from "@/components/Icon3D";
 import { EmptyState } from "@/components/EmptyState";
 import { BubbleTitleText } from "@/components/ui/bubble-title-text";
 import { ArrowNavButton } from "@/components/plataforma/BackArrowButton";
@@ -75,12 +75,12 @@ const Games = () => {
     Difícil: "bg-red-500/20 text-red-400 border-red-400/40",
   };
 
-  const gameTypes = [
-    { value: "all", label: "Todos", icon: Gamepad2 },
-    { value: "quiz", label: "Quiz", icon: Brain },
-    { value: "memory", label: "Memória", icon: Grid3x3 },
-    { value: "wordsearch", label: "Caça-palavras", icon: Search },
-    { value: "puzzle", label: "Quebra-cabeça", icon: Puzzle },
+  const gameTypes: { value: string; label: string; icon: Icon3DName }[] = [
+    { value: "all", label: "Todos", icon: "games" },
+    { value: "quiz", label: "Quiz", icon: "jogo-quiz" },
+    { value: "memory", label: "Memória", icon: "jogo-memoria" },
+    { value: "wordsearch", label: "Caça-palavras", icon: "jogo-caca-palavras" },
+    { value: "puzzle", label: "Quebra-cabeça", icon: "jogo-quebra-cabeca" },
   ];
 
   const difficulties = [
@@ -146,7 +146,6 @@ const Games = () => {
             <h3 className="text-xs font-medium text-muted-foreground mb-2 px-1">Tipo de Jogo</h3>
             <div className="flex w-full overflow-hidden rounded-full border border-border bg-card divide-x divide-border">
               {gameTypes.map((type) => {
-                const IconComponent = type.icon;
                 const isActive = selectedType === type.value;
                 return (
                   <button
@@ -154,11 +153,11 @@ const Games = () => {
                     type="button"
                     onClick={() => setSelectedType(type.value)}
                     aria-pressed={isActive}
-                    className={`flex h-16 min-w-0 flex-1 flex-col items-center justify-center gap-1 px-1 text-[10px] leading-tight transition-colors ${
+                    className={`flex h-[76px] min-w-0 flex-1 flex-col items-center justify-center gap-1 px-1 text-[10px] leading-tight transition-colors ${
                       isActive ? "bg-primary/10 text-primary font-semibold" : "text-muted-foreground hover:bg-primary/5"
                     }`}
                   >
-                    <IconComponent size={18} />
+                    <Icon3D name={type.icon} className="size-7" />
                     <span className="flex min-h-[2.5em] items-center text-center">{type.label}</span>
                   </button>
                 );
@@ -204,13 +203,13 @@ const Games = () => {
           ) : filteredGames.length === 0 ? (
             games.length === 0 ? (
               <EmptyState
-                icon={<Gamepad2 size={40} strokeWidth={1.5} />}
+                icon={<Icon3D name="games" className="size-16" />}
                 title="Nenhum jogo disponível"
                 description="Estamos preparando jogos incríveis para você! Volte em breve para descobrir desafios bíblicos divertidos e educativos."
               />
             ) : (
               <EmptyState
-                icon={<Search size={40} strokeWidth={1.5} />}
+                icon={<Icon3D name="aviso-busca" className="size-16" />}
                 title="Nenhum jogo encontrado"
                 description="Não encontramos jogos que correspondam aos filtros selecionados. Tente ajustar o tipo de jogo ou nível de dificuldade."
                 action={{
@@ -222,7 +221,6 @@ const Games = () => {
             )
           ) : (
             filteredGames.map((game) => {
-              const IconComponent = (Icons as any)[game.icon_name] || Icons.Gamepad2;
               const img = TYPE_IMAGES[game.type];
               const isOpen = !!expanded[game.id];
               const play = () => navigate(`/games/${game.id}/play`);
@@ -240,7 +238,7 @@ const Games = () => {
                           <img src={img} alt="" loading="lazy" width={72} height={72} className="size-[72px] object-contain drop-shadow-lg" />
                         </div>
                       ) : (
-                        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary"><IconComponent size={28} /></div>
+                        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Icon3D name="games" className="size-11" /></div>
                       )}
                       <div className="min-w-0 flex-1">
                         <div className="mb-2 flex flex-wrap gap-1.5">

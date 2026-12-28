@@ -3,7 +3,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import { Upload, X, Loader2 } from 'lucide-react';
+import { X, Loader2 } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { toast } from '@/hooks/use-toast';
 
 interface AvatarUploadProps {
@@ -194,7 +195,7 @@ export const AvatarUpload = ({
                 disabled={uploading}
               >
                 <span>
-                  <Upload className="w-4 h-4 mr-2" />
+                  <Icon3D name="acao-foto" className="size-[22px] mr-2" />
                   Selecionar Imagem
                 </span>
               </Button>

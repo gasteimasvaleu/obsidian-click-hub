@@ -8,7 +8,7 @@ import { PostCard } from "@/components/comunidade/PostCard";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useQuery } from "@tanstack/react-query";
-import { MessagesSquare } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { PostCardSkeleton } from "@/components/skeletons/PostCardSkeleton";
 import { Button } from "@/components/ui/button";
 import comunidadeTopo from "@/assets/comunidade/comunidade-topo.mp4.asset.json";
@@ -91,7 +91,7 @@ const Comunidade = () => {
             </div>
           ) : posts.length === 0 ? (
             <div className="text-center py-12">
-              <MessagesSquare size={48} className="mx-auto text-muted-foreground mb-3" />
+              <Icon3D name="comunidade" className="size-[72px] mx-auto mb-3" />
               <p className="text-muted-foreground text-sm">
                 Nenhuma publicação ainda. Seja o primeiro a compartilhar!
               </p>

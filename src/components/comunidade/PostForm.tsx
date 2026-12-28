@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
-import { ImagePlus, Send, X, Loader2 } from "lucide-react";
+import { X, Loader2 } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { GlassCard } from "@/components/GlassCard";
 import { Textarea } from "@/components/ui/textarea";
 import { uploadMedia, IMAGE_TYPES } from "@/lib/uploadMedia";
@@ -133,16 +134,16 @@ export const PostForm = () => {
           onClick={() => fileInputRef.current?.click()}
           className="flex h-11 flex-1 items-center justify-center gap-2 text-sm text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
         >
-          <ImagePlus size={18} />
+          <Icon3D name="acao-foto" className="size-6" />
           Foto
         </button>
         <button
           type="button"
           onClick={() => createPostMutation.mutate()}
           disabled={!canSubmit}
-          className="flex h-11 flex-1 items-center justify-center gap-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/10 disabled:pointer-events-none disabled:opacity-50"
+          className="flex h-11 flex-1 items-center justify-center gap-2 bg-primary text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-50"
         >
-          {createPostMutation.isPending ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
+          {createPostMutation.isPending ? <Loader2 size={18} className="animate-spin" /> : <Icon3D name="acao-enviar" className="size-6" />}
           Publicar
         </button>
       </div>

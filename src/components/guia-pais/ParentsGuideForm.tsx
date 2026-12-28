@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Slider } from "@/components/ui/slider";
 import { TraitCarousel } from "@/components/guia-pais/TraitCarousel";
-import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { cn } from "@/lib/utils";
 import { GlassCard } from "@/components/GlassCard";
 
@@ -289,13 +289,13 @@ export const ParentsGuideForm = ({
             >
               {isGenerating ? (
                 <>
-                  <Sparkles className="w-4 h-4 mr-2 animate-spin" />
+                  <Icon3D name="acao-gerar" className="size-[22px] mr-2 animate-pulse" />
                   <span className="hidden sm:inline">Gerando Guia...</span>
                   <span className="sm:hidden">Gerando...</span>
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-4 h-4 mr-2" />
+                  <Icon3D name="acao-gerar" className="size-[22px] mr-2" />
                   <span className="hidden sm:inline">Gerar Guia Personalizado</span>
                   <span className="sm:hidden">Gerar Guia</span>
                 </>

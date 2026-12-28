@@ -10,7 +10,7 @@ import { PrayerCard } from "@/components/oracoes/PrayerCard";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
-import { BookHeart, Loader2 } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { Skeleton } from "@/components/ui/skeleton";
 import oracoesTopoVideo from "@/assets/oracoes/oracoes-topo.mp4.asset.json";
 interface Prayer {
@@ -169,7 +169,7 @@ const Oracoes = () => {
                   <Skeleton className="h-4 w-3/4" />
                 </GlassCard>)}
             </div> : filteredPrayers.length === 0 ? <GlassCard className="text-center py-12">
-              <BookHeart className="mx-auto mb-4 text-primary/40" size={48} />
+              <Icon3D name="oracoes" className="size-[72px] mx-auto mb-4" />
               <p className="text-foreground/60">
                 {showFavorites ? "Você ainda não favoritou nenhuma oração" : "Nenhuma oração encontrada nesta categoria"}
               </p>

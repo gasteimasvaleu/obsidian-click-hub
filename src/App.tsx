@@ -4,8 +4,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { Home, BookOpen, Users, GraduationCap, LayoutGrid } from "lucide-react";
-import { NavBar } from "@/components/ui/tubelight-navbar";
+import { NavBar, type NavItem } from "@/components/ui/tubelight-navbar";
 import { WaterGlassDefs } from "@/components/WaterGlassDefs";
 import { LembretesSync } from "@/components/lembretes/LembretesSync";
 import { SplashScreen } from "./components/SplashScreen";
@@ -88,12 +87,12 @@ const NavBarWrapper = ({ items }: { items: typeof navItems }) => {
 };
 
 // Bottom bar: 5 positions, the main action (Cursos) in the middle; everything else goes to "Mais".
-const navItems = [
-  { name: 'Início', url: '/', icon: Home },
-  { name: 'Bíblia', url: '/biblia', icon: BookOpen },
-  { name: 'Cursos', url: '/plataforma', icon: GraduationCap, isCenter: true },
-  { name: 'Guia para Pais', url: '/guia-pais', icon: Users, shortName: 'Guia Pais' },
-  { name: 'Mais', url: '#more', icon: LayoutGrid, isMenu: true },
+const navItems: NavItem[] = [
+  { name: 'Início', url: '/', icon: 'menu-inicio' },
+  { name: 'Bíblia', url: '/biblia', icon: 'biblia' },
+  { name: 'Cursos', url: '/plataforma', icon: 'menu-cursos', isCenter: true },
+  { name: 'Guia para Pais', url: '/guia-pais', icon: 'guia-pais', shortName: 'Guia Pais' },
+  { name: 'Mais', url: '#more', icon: 'menu-mais', isMenu: true },
 ];
 
 const App = () => {

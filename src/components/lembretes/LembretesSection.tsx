@@ -1,20 +1,19 @@
 import { useEffect, useRef, useState } from "react";
-import { BellOff, Clock, HeartHandshake, Moon, Sun, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 import { BubbleSection } from "@/components/ui/bubble-section";
 import { Switch } from "@/components/ui/switch";
-import { Icon3D } from "@/components/Icon3D";
+import { Icon3D, type Icon3DName } from "@/components/Icon3D";
 import { cn } from "@/lib/utils";
 import type { LembreteId, LembretesPrefs } from "@/lib/lembretes/plano";
 import {
   carregarPrefs, lembretesDisponiveis, pedirPermissao, salvarPrefs, sincronizarLembretes, verPermissao, type Permissao,
 } from "@/lib/lembretes/nativo";
 
-const ITENS: { id: LembreteId; titulo: string; texto: string; icone: LucideIcon | "terco" }[] = [
-  { id: "devocional", titulo: "Devocional do dia", texto: "Para começar o dia com Deus", icone: Sun },
-  { id: "noite", titulo: "Oração da noite", texto: "Para rezar com as crianças antes de dormir", icone: Moon },
+const ITENS: { id: LembreteId; titulo: string; texto: string; icone: Icon3DName }[] = [
+  { id: "devocional", titulo: "Devocional do dia", texto: "Para começar o dia com Deus", icone: "oracao-manha" },
+  { id: "noite", titulo: "Oração da noite", texto: "Para rezar com as crianças antes de dormir", icone: "oracao-noite" },
   { id: "terco", titulo: "Terço em família", texto: "Com os mistérios de cada dia", icone: "terco" },
-  { id: "saudade", titulo: "Sentimos sua falta", texto: "Só se você ficar 3 dias sem abrir o app", icone: HeartHandshake },
+  { id: "saudade", titulo: "Sentimos sua falta", texto: "Só se você ficar 3 dias sem abrir o app", icone: "oracao-amigos" },
 ];
 const DIAS = [
   { curto: "D", nome: "Domingo" }, { curto: "S", nome: "Segunda-feira" }, { curto: "T", nome: "Terça-feira" },
@@ -72,19 +71,19 @@ function Lembretes() {
       <p className="text-sm text-muted-foreground">Escolha os avisos que quer receber no celular.</p>
       {permissao === "denied" && (
         <p role="status" className="mt-3 flex items-start gap-2 rounded-2xl bg-warning/10 p-3 text-sm text-foreground">
-          <BellOff className="mt-0.5 h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
+          <Icon3D name="aviso-sino" className="size-[22px] mt-0.5 shrink-0" />
           As notificações do BíbliaToon estão desligadas. Ligue nos ajustes do celular e volte aqui.
         </p>
       )}
       <ul className="mt-2 divide-y divide-border">
-        {ITENS.map(({ id, titulo, texto, icone: Icone }) => {
+        {ITENS.map(({ id, titulo, texto, icone }) => {
           const on = permissao === "granted" && prefs[id].on;
           const pref = prefs[id];
           return (
             <li key={id} className="py-3 last:pb-0">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                  {Icone === "terco" ? <Icon3D name="terco" className="size-7" /> : <Icone className="h-5 w-5" aria-hidden="true" />}
+                  <Icon3D name={icone} className="size-8" />
                 </span>
                 <label htmlFor={`lembrete-${id}`} className="min-w-0 flex-1">
                   <span className="block text-sm font-semibold text-foreground">{titulo}</span>
@@ -95,7 +94,7 @@ function Lembretes() {
               {on && "hora" in pref && id !== "saudade" && (
                 <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 pl-[52px]">
                   <label className="flex h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm">
-                    <Clock className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <Icon3D name="aviso-relogio" className="size-[22px]" />
                     <span className="sr-only">Horário de {titulo}</span>
                     <input
                       type="time" value={pref.hora} required

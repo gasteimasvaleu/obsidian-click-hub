@@ -2,7 +2,8 @@ import { FREE_LESSON_LIMIT } from "@/hooks/useLessonAccess";
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Loader2, Check, X, Crown } from 'lucide-react';
+import { Loader2, Check, X } from 'lucide-react';
+import { Icon3D } from "@/components/Icon3D";
 import { toast } from 'sonner';
 import { ParentalGate } from '@/components/ParentalGate';
 import { useAuth } from '@/contexts/AuthContext';
@@ -93,7 +94,7 @@ export function Paywall({ onUnlocked, onClose }: PaywallProps) {
 
         <div className="flex flex-col items-center text-center">
           <div className="h-10 w-10 rounded-full bg-primary/15 flex items-center justify-center mb-2">
-            <Crown className="h-6 w-6 text-primary" />
+            <Icon3D name="perfil-premium" className="size-8" />
           </div>
           <h1 className="text-xl font-bold text-foreground leading-tight">Você assistiu suas {FREE_LESSON_LIMIT} aulas grátis</h1>
           <p className="text-sm text-muted-foreground mt-1">Assine o BíbliaToon Club Premium para continuar.</p>

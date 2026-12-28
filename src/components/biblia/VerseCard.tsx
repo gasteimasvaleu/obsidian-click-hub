@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { GlassCard } from "@/components/GlassCard";
 import { Button } from "@/components/ui/button";
-import { Copy, Share2, Star, StickyNote, MessageSquareText, Loader2, ChevronDown, ChevronUp } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -170,21 +171,21 @@ export default function VerseCard({ verse, bookName, chapterNumber, isFavorite }
 
         <div className="mt-3 flex w-full divide-x divide-border overflow-hidden rounded-full border border-border bg-card/60 text-foreground">
           <button type="button" onClick={handleCopy} aria-label="Copiar" title="Copiar" className="flex-1 h-11 flex items-center justify-center transition-colors hover:bg-primary/10 hover:text-primary disabled:opacity-60">
-            <Copy size={18} />
+            <Icon3D name="acao-copiar" className="size-6" />
           </button>
           <button type="button" onClick={handleShare} aria-label="Compartilhar" title="Compartilhar" className="flex-1 h-11 flex items-center justify-center transition-colors hover:bg-primary/10 hover:text-primary disabled:opacity-60">
-            <Share2 size={18} />
+            <Icon3D name="acao-compartilhar" className="size-6" />
           </button>
           <button type="button" onClick={handleLoadComment} disabled={isLoadingComment} aria-label="Comentário" aria-pressed={showComment} title="Comentário" className={`flex-1 h-11 flex items-center justify-center transition-colors hover:bg-primary/10 hover:text-primary disabled:opacity-60 ${showComment ? 'bg-primary/10 text-primary' : ''}`}>
-            {isLoadingComment ? <Loader2 size={18} className="animate-spin" /> : <MessageSquareText size={18} />}
+            {isLoadingComment ? <Loader2 size={18} className="animate-spin" /> : <Icon3D name="acao-explicar" className="size-6" />}
           </button>
           {user && (
             <>
               <button type="button" onClick={() => toggleFavoriteMutation.mutate()} aria-label={isFavorite ? 'Favoritado' : 'Favoritar'} aria-pressed={isFavorite} title={isFavorite ? 'Favoritado' : 'Favoritar'} className={`flex-1 h-11 flex items-center justify-center transition-colors hover:bg-primary/10 hover:text-primary disabled:opacity-60 ${isFavorite ? 'bg-primary/10 text-primary' : ''}`}>
-                <Star size={18} fill={isFavorite ? 'currentColor' : 'none'} />
+                <Icon3D name="acao-favoritar" off={!isFavorite} className="size-6" />
               </button>
               <button type="button" onClick={() => setShowNoteDialog(true)} aria-label="Nota" title="Nota" className="flex-1 h-11 flex items-center justify-center transition-colors hover:bg-primary/10 hover:text-primary disabled:opacity-60">
-                <StickyNote size={18} />
+                <Icon3D name="perfil-anotacoes" className="size-6" />
               </button>
             </>
           )}
@@ -195,7 +196,7 @@ export default function VerseCard({ verse, bookName, chapterNumber, isFavorite }
           <CollapsibleContent className="mt-4">
             <div className="bg-primary/5 border border-primary/20 rounded-lg p-4">
               <div className="flex items-center gap-2 mb-2">
-                <MessageSquareText size={16} className="text-primary" />
+                <Icon3D name="acao-explicar" className="size-[22px]" />
                 <span className="text-sm font-semibold text-primary">Comentário Teológico</span>
               </div>
               {isLoadingComment ? (

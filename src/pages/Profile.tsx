@@ -1,15 +1,12 @@
-import imgJogos from '@/assets/perfil/progresso/jogos.png';
 import { PageContainer } from "@/components/layout/Page";
-import imgMusicas from '@/assets/perfil/progresso/musicas.png';
-import imgDevocionais from '@/assets/perfil/progresso/devocionais.png';
-import imgSequencia from '@/assets/perfil/progresso/sequencia.png';
 import { useAuth } from '@/contexts/AuthContext';
 import { useUserProgress } from '@/hooks/useUserProgress';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import { Trophy, Star, Target, Activity, LogOut, Camera, BookOpen, StickyNote, Trash2, Lock, Crown, Pencil, Loader2, Sparkles } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
+import { Icon3D, type Icon3DName } from "@/components/Icon3D";
 import { useSubscription } from '@/hooks/useSubscription';
 import { APP_BUNDLE_VERSION, getPlatform, getSubscriptionStore, type SubscriptionStore } from '@/lib/revenuecat';
 import { Paywall } from '@/components/Paywall';
@@ -227,7 +224,7 @@ const Profile = () => {
               title="Editar nome"
               aria-label="Editar nome"
             >
-              <Pencil className="h-4 w-4" />
+              <Icon3D name="acao-editar" className="size-[22px]" />
             </button>
           }
         >
@@ -245,21 +242,21 @@ const Profile = () => {
                 title="Alterar foto"
                 aria-label="Alterar foto"
               >
-                <Camera className="h-4 w-4" />
+                <Icon3D name="acao-camera" className="size-[22px]" />
               </button>
             </div>
             <div className="w-full flex-1 space-y-3 text-center md:text-left">
               <p className="flex items-center justify-center gap-1.5 text-sm text-muted-foreground md:justify-start">
                 {user.email?.includes('privaterelay.appleid.com') ? (
-                  <><Lock className="h-3.5 w-3.5" /><span>E-mail protegido pela Apple</span></>
+                  <><Icon3D name="aviso-cadeado" className="size-5" /><span>E-mail protegido pela Apple</span></>
                 ) : (
                   <span className="truncate">{user.email}</span>
                 )}
               </p>
               <div className="flex flex-wrap justify-center gap-1.5 md:justify-start">
-                <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary"><Trophy className="h-3 w-3" />Nível {progress.level}</span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary"><Star className="h-3 w-3" />{progress.total_points} pontos</span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary"><Target className="h-3 w-3" />{badges.length} conquistas</span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary"><Icon3D name="perfil-trofeu" className="size-[18px]" />Nível {progress.level}</span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary"><Icon3D name="acao-favoritar" className="size-[18px]" />{progress.total_points} pontos</span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary"><Icon3D name="perfil-medalha" className="size-[18px]" />{badges.length} conquistas</span>
               </div>
               <div className="space-y-1.5">
                 <div className="flex justify-between text-xs">
@@ -273,12 +270,12 @@ const Profile = () => {
 
           <div className={`${SPLIT_BAR} mt-5`}>
             <button type="button" onClick={handleLogout} className="flex h-11 flex-1 items-center justify-center gap-2 text-sm font-medium text-destructive transition-colors hover:bg-destructive/10">
-              <LogOut className="h-4 w-4" /> Sair da Conta
+              <Icon3D name="topo-sair" className="size-[22px]" /> Sair da Conta
             </button>
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <button type="button" disabled={deleting} className="flex h-11 flex-1 items-center justify-center gap-2 text-sm font-medium text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-50">
-                  <Trash2 className="h-4 w-4" /> {deleting ? 'Excluindo...' : 'Excluir Conta'}
+                  <Icon3D name="acao-excluir" className="size-[22px]" /> {deleting ? 'Excluindo...' : 'Excluir Conta'}
                 </button>
               </AlertDialogTrigger>
               <AlertDialogContent>
@@ -308,7 +305,7 @@ const Profile = () => {
           <BubbleSection title={isPremium ? 'Assinante Premium' : 'Seja Premium'}>
             <div className="flex items-center gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/15">
-                <Crown className="h-6 w-6 text-primary" />
+                <Icon3D name="perfil-premium" className="size-8" />
               </div>
               <p className="text-sm text-muted-foreground">
                 {isPremium
@@ -330,14 +327,14 @@ const Profile = () => {
 
         <BubbleSection title="Seu progresso">
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            {[
-              { img: imgJogos, value: progress.games_completed, label: 'jogos completados', title: 'Jogos' },
-              { img: imgMusicas, value: progress.ebooks_read, label: 'músicas ouvidas', title: 'Músicas' },
-              { img: imgDevocionais, value: progress.devotionals_completed ?? 0, label: 'devocionais lidos', title: 'Devocionais' },
-              { img: imgSequencia, value: progress.streak_days, label: 'dias seguidos', title: 'Sequência' },
-            ].map(({ img, value, label, title }) => (
+            {([
+              { img: 'games', value: progress.games_completed, label: 'jogos completados', title: 'Jogos' },
+              { img: 'bibliafy', value: progress.ebooks_read, label: 'músicas ouvidas', title: 'Músicas' },
+              { img: 'devocional', value: progress.devotionals_completed ?? 0, label: 'devocionais lidos', title: 'Devocionais' },
+              { img: 'perfil-sequencia', value: progress.streak_days, label: 'dias seguidos', title: 'Sequência' },
+            ] as { img: Icon3DName; value: number; label: string; title: string }[]).map(({ img, value, label, title }) => (
               <div key={title} className="flex flex-col items-center rounded-2xl border border-border bg-card p-3 text-center">
-                <img src={img} alt="" loading="lazy" width={256} height={256} className="mb-1 h-14 w-14 object-contain" />
+                <Icon3D name={img} className="mb-1 size-14" />
                 <p className="text-2xl font-black text-primary">{value}</p>
                 <p className="text-xs font-semibold text-foreground">{title}</p>
                 <p className="text-[11px] text-muted-foreground">{label}</p>
@@ -349,19 +346,19 @@ const Profile = () => {
         <BubbleSection title="Minha jornada" className="relative z-10">
           <Tabs defaultValue={new URLSearchParams(window.location.search).get('aba') === 'figurinhas' ? 'figurinhas' : 'badges'}>
             <TabsList className={`${SPLIT_BAR} !h-auto p-0`}>
-              {[
-                { v: 'badges', l: 'Conquistas', i: Trophy },
-                { v: 'figurinhas', l: 'Figurinhas', i: Sparkles },
-                { v: 'activities', l: 'Atividades', i: Activity },
-                { v: 'devotionals', l: 'Devocionais', i: BookOpen },
-                { v: 'notes', l: 'Anotações', i: StickyNote },
-              ].map(({ v, l, i: Icon }) => (
+              {([
+                { v: 'badges', l: 'Conquistas', i: 'perfil-trofeu' },
+                { v: 'figurinhas', l: 'Figurinhas', i: 'perfil-figurinhas' },
+                { v: 'activities', l: 'Atividades', i: 'perfil-atividades' },
+                { v: 'devotionals', l: 'Devocionais', i: 'devocional' },
+                { v: 'notes', l: 'Anotações', i: 'perfil-anotacoes' },
+              ] as { v: string; l: string; i: Icon3DName }[]).map(({ v, l, i }) => (
                 <TabsTrigger
                   key={v}
                   value={v}
-                  className="flex h-14 min-w-0 flex-1 flex-col gap-0.5 rounded-none px-1 text-[10px] text-muted-foreground shadow-none data-[state=active]:bg-primary/10 data-[state=active]:font-semibold data-[state=active]:text-primary data-[state=active]:shadow-none"
+                  className="flex h-16 min-w-0 flex-1 flex-col gap-0.5 rounded-none px-1 text-[10px] text-muted-foreground shadow-none data-[state=active]:bg-primary/10 data-[state=active]:font-semibold data-[state=active]:text-primary data-[state=active]:shadow-none"
                 >
-                  <Icon className="h-[18px] w-[18px]" />
+                  <Icon3D name={i} className="size-7" />
                   <span className="max-w-full truncate">{l}</span>
                 </TabsTrigger>
               ))}
@@ -381,7 +378,7 @@ const Profile = () => {
                         key={badge.id}
                         className="flex flex-col items-center rounded-2xl border border-border bg-card p-4"
                       >
-                        <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-full bg-primary/10"><Trophy className="h-5 w-5 text-primary" /></div>
+                        <Icon3D name={badgeIcon(badge.badge_type)} className="mb-2 size-14" />
                         <p className="text-sm text-center font-medium">
                           {getBadgeName(badge.badge_type)}
                         </p>
@@ -407,7 +404,7 @@ const Profile = () => {
                         className="flex items-center justify-between rounded-2xl border border-border bg-card p-3"
                       >
                         <div className="flex items-center gap-3">
-                          <Activity className="w-5 h-5 text-primary" />
+                          <Icon3D name={activityIcon(activity.activity_type)} className="size-9" />
                           <div>
                             <p className="font-medium">{activity.activity_title}</p>
                             <p className="text-xs text-muted-foreground">
@@ -494,6 +491,13 @@ const Profile = () => {
     </div>
   );
 };
+
+const badgeIcon = (type: string): Icon3DName =>
+  /game/.test(type) ? 'games' : /ebook/.test(type) ? 'bibliafy' : /coloring/.test(type) ? 'colorir'
+    : /devotional/.test(type) ? 'devocional' : /streak/.test(type) ? 'perfil-sequencia' : 'perfil-medalha';
+
+const activityIcon = (type: string): Icon3DName =>
+  /game/.test(type) ? 'games' : /ebook|music/.test(type) ? 'bibliafy' : /coloring/.test(type) ? 'colorir' : 'perfil-atividades';
 
 const getBadgeName = (badgeType: string): string => {
   const names: { [key: string]: string } = {

@@ -5,7 +5,7 @@ import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 import { GlassCard } from "@/components/GlassCard";
 import { EbookItemSkeleton } from "@/components/skeletons/EbookItemSkeleton";
 import { supabase } from "@/integrations/supabase/client";
-import { Music } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { EmptyState } from "@/components/EmptyState";
 import { toast } from "sonner";
 import { useUserProgress } from "@/hooks/useUserProgress";
@@ -136,7 +136,7 @@ const Audiofy = () => {
               </div>
             ) : audioTracks.length === 0 ? (
               <EmptyState
-                icon={<Music size={40} strokeWidth={1.5} />}
+                icon={<Icon3D name="bibliafy" className="size-16" />}
                 title="Músicas em construção"
                 description="Estamos preparando uma coleção especial de músicas cristãs para você!"
                 className="my-8"

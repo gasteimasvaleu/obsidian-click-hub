@@ -8,7 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { GlassCard } from "@/components/GlassCard";
-import { BookOpen, Search } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { useNavigate } from "react-router-dom";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 import bibliaTopoVideo from "@/assets/biblia/biblia-topo.mp4.asset.json";
@@ -86,7 +86,7 @@ export default function BibliaPage() {
           />
         ) : (
           <div className={`p-3 rounded-lg bg-gradient-to-br ${GRADIENT_PALETTE[index % GRADIENT_PALETTE.length]}`}>
-            <BookOpen className="text-white" size={24} />
+            <Icon3D name="biblia" className="size-8" />
           </div>
         )}
         <div>
@@ -134,7 +134,7 @@ export default function BibliaPage() {
         </div>
 
         <div className="relative mb-6">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground" size={20} />
+          <Icon3D name="aviso-busca" className="size-[22px] absolute left-3 top-1/2 transform -translate-y-1/2" />
           <Input
             type="text"
             placeholder="Buscar livro..."

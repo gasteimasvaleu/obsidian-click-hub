@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Send, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CommentItem } from "./CommentItem";
@@ -118,12 +119,12 @@ export const CommentSection = ({ postId }: CommentSectionProps) => {
           disabled={!newComment.trim() || addCommentMutation.isPending}
           size="sm"
           variant="ghost"
-          className="text-muted-foreground hover:text-emerald-400 hover:bg-muted h-8 px-2"
+          className="h-8 w-8 rounded-full bg-primary p-0 text-primary-foreground hover:bg-primary/90"
         >
           {addCommentMutation.isPending ? (
             <Loader2 size={14} className="animate-spin" />
           ) : (
-            <Send size={14} />
+            <Icon3D name="acao-enviar" className="size-5" />
           )}
         </Button>
       </div>

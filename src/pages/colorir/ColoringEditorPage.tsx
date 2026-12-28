@@ -11,7 +11,8 @@ import { BrushSizeSlider } from '@/components/colorir/BrushSizeSlider';
 import { GlassCard } from '@/components/GlassCard';
 import { BubbleTitleText } from '@/components/ui/bubble-title-text';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, Save, Loader2 } from 'lucide-react';
+import { Loader2 } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { ColoringEditorSkeleton } from '@/components/skeletons/ColoringEditorSkeleton';
 import { toast } from 'sonner';
 import { useUserProgress } from '@/hooks/useUserProgress';
@@ -150,7 +151,7 @@ const ColoringEditorPage = () => {
         />
         <ColorPalette selectedColor={canvas.color} onColorChange={canvas.setColor} />
         <Button onClick={handleSave} disabled={saving} className="w-full h-11">
-          {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
+          {saving ? <Loader2 size={18} className="animate-spin" /> : <Icon3D name="acao-salvar" className="size-6" />}
           Salvar
         </Button>
       </div>

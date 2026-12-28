@@ -1,6 +1,6 @@
 import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MoreVertical } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { cn } from "@/lib/utils";
 
 export type ExpandMenuItemType = {
@@ -67,7 +67,7 @@ export function ExpandMenu({ items, showLabels = false, className }: ExpandMenuP
             transition={{ type: "spring", stiffness: 400, damping: 28 }}
             className="flex items-center justify-center"
           >
-            <MoreVertical size={18} />
+            <Icon3D name="topo-menu" className="size-6" />
           </motion.span>
         </motion.button>
         <AnimatePresence>

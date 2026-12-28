@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { ChevronLeft, Send, Loader2 } from "lucide-react";
+import { ChevronLeft, Loader2 } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { BubbleTitleText } from "@/components/ui/bubble-title-text";
-import amigoDivinoImg from "@/assets/more-menu/amigo-divino.png";
+import amigoDivinoImg from "@/assets/icons-3d/amigo-divino.webp";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useAIConsent } from "@/hooks/useAIConsent";
@@ -331,7 +332,7 @@ export const ChatInterface = ({ open, onClose }: ChatInterfaceProps) => {
                 {isLoading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
-                  <Send className="h-4 w-4" />
+                  <Icon3D name="acao-enviar" className="size-[22px]" />
                 )}
               </Button>
             </div>

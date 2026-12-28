@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Input } from "@/components/ui/input";
 import { SPLIT_BAR } from "@/components/ui/bubble-section";
-import { BookOpen, Flame, TrendingUp, StickyNote } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { DevotionalCard } from "./DevotionalCard";
 import { DevotionalDetailModal } from "./DevotionalDetailModal";
 import { Card, CardContent } from "@/components/ui/card";
@@ -137,7 +137,7 @@ export const DevotionalHistoryTab = ({ userId }: DevotionalHistoryTabProps) => {
       <div className="grid grid-cols-3 gap-3">
         <Card className="glass border-primary/20">
           <CardContent className="p-4 text-center">
-            <BookOpen className="w-5 h-5 text-primary mx-auto mb-1" />
+            <Icon3D name="devocional" className="size-[26px] mx-auto mb-1" />
             <p className="text-2xl font-bold text-primary">{stats.totalRead}</p>
             <p className="text-xs text-muted-foreground">Lidos</p>
           </CardContent>
@@ -145,7 +145,7 @@ export const DevotionalHistoryTab = ({ userId }: DevotionalHistoryTabProps) => {
         
         <Card className="glass border-primary/20">
           <CardContent className="p-4 text-center">
-            <Flame className="w-5 h-5 text-orange-500 mx-auto mb-1" />
+            <Icon3D name="perfil-sequencia" className="size-[26px] mx-auto mb-1" />
             <p className="text-2xl font-bold text-orange-500">{stats.streak}</p>
             <p className="text-xs text-muted-foreground">Sequência</p>
           </CardContent>
@@ -153,7 +153,7 @@ export const DevotionalHistoryTab = ({ userId }: DevotionalHistoryTabProps) => {
         
         <Card className="glass border-primary/20">
           <CardContent className="p-4 text-center">
-            <TrendingUp className="w-5 h-5 text-green-500 mx-auto mb-1" />
+            <Icon3D name="perfil-media" className="size-[26px] mx-auto mb-1" />
             <p className="text-2xl font-bold text-green-500">{stats.weeklyAvg}</p>
             <p className="text-xs text-muted-foreground">Média/sem</p>
           </CardContent>
@@ -189,7 +189,7 @@ export const DevotionalHistoryTab = ({ userId }: DevotionalHistoryTabProps) => {
             onClick={() => setShowOnlyWithNotes(!showOnlyWithNotes)}
             className={`flex h-11 flex-1 items-center justify-center gap-2 text-sm transition-colors ${showOnlyWithNotes ? 'bg-primary/10 font-semibold text-primary' : 'text-muted-foreground hover:bg-muted/50'}`}
           >
-            <StickyNote className="h-4 w-4" />
+            <Icon3D name="perfil-anotacoes" className="size-[22px]" />
             Com anotações
           </button>
         </div>
@@ -198,7 +198,7 @@ export const DevotionalHistoryTab = ({ userId }: DevotionalHistoryTabProps) => {
       {/* Lista de devocionais */}
       {filteredHistory.length === 0 ? (
         <EmptyState 
-          icon={<BookOpen className="w-12 h-12" />}
+          icon={<Icon3D name="devocional" className="size-[72px]" />}
           title="Nenhum devocional encontrado"
           description={searchTerm ? "Tente ajustar sua busca ou filtros" : "Complete devocionais para vê-los aqui"}
         />

@@ -2,7 +2,8 @@ import { useState } from "react";
 import { PageContainer } from "@/components/layout/Page";
 import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Award, Check, Lock } from "lucide-react";
+import { Check } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { toast } from "sonner";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
@@ -157,7 +158,7 @@ const Sacramentos = () => {
                   <button key={i} type="button" disabled={!livre} onClick={() => abrir(i)}
                     className={`flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition ${livre ? "border-border bg-card hover:shadow-md" : "border-dashed border-border bg-muted/40"}`}>
                     <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-black ${feita ? "bg-success text-white" : livre ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>
-                      {feita ? <Check className="h-5 w-5" /> : livre ? i + 1 : <Lock className="h-4 w-4" />}
+                      {feita ? <Check className="h-5 w-5" /> : livre ? i + 1 : <Icon3D name="aviso-cadeado" className="size-[22px]" />}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className={`block font-bold ${livre ? "text-foreground" : "text-muted-foreground"}`}>{e.titulo}</span>
@@ -171,7 +172,7 @@ const Sacramentos = () => {
               <div className="mt-6">
                 <BubbleSection title="Certificado">
                   <div className="text-center">
-                    <Award className="mx-auto h-12 w-12 text-primary" />
+                    <Icon3D name="perfil-certificado" className="size-[72px] mx-auto" />
                     <p className="mt-2 font-bold text-foreground">Parabéns! A preparação para a {t.nome} foi concluída.</p>
                     <Input value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Nome da criança" className="mx-auto mt-4 max-w-xs text-center text-base" aria-label="Nome da criança" />
                     <button type="button" disabled={!nome.trim()} onClick={() => baixarCertificado(nome.trim(), t.nome)}

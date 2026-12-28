@@ -1,4 +1,5 @@
-import { Star, Share2, Copy, Check } from "lucide-react";
+import { Check } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { GlassCard } from "@/components/GlassCard";
 import { BubbleTitleText } from "@/components/ui/bubble-title-text";
 import { useState } from "react";
@@ -64,17 +65,17 @@ export const PrayerCard = ({
           className="absolute top-1/2 right-3 -translate-y-1/2 p-2 rounded-full transition-all hover:bg-primary-foreground/10"
           aria-label={isFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos"}
         >
-          <Star size={22} className={isFavorite ? "fill-current" : "opacity-80"} />
+          <Icon3D name="acao-favoritar" className={isFavorite ? "size-7" : "size-7 opacity-80 brightness-200 saturate-0"} />
         </button>
       </div>
       <GlassCard className="-mt-4 pt-7 rounded-t-none">
         <p className="text-foreground/80 leading-relaxed whitespace-pre-line">{content}</p>
         <div className="mt-4 flex overflow-hidden rounded-full border border-primary/30 divide-x divide-primary/20">
           <button onClick={handleCopy} aria-label="Copiar" className="flex h-11 flex-1 items-center justify-center text-primary transition-colors hover:bg-primary/10">
-            {copied ? <Check size={20} /> : <Copy size={20} />}
+            {copied ? <Check size={20} /> : <Icon3D name="acao-copiar" className="size-[26px]" />}
           </button>
           <button onClick={handleShare} aria-label="Compartilhar" className="flex h-11 flex-1 items-center justify-center text-primary transition-colors hover:bg-primary/10">
-            <Share2 size={20} />
+            <Icon3D name="acao-compartilhar" className="size-[26px]" />
           </button>
         </div>
       </GlassCard>

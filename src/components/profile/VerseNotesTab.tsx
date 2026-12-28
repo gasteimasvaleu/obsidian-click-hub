@@ -22,7 +22,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { Search, BookOpen, Pencil, Trash2, StickyNote, Loader2 } from 'lucide-react';
+import { Loader2 } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 
@@ -173,13 +174,13 @@ export const VerseNotesTab = ({ userId }: VerseNotesTabProps) => {
     <div className="space-y-4">
       {/* Stats */}
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
-        <StickyNote className="w-4 h-4" />
+        <Icon3D name="perfil-anotacoes" className="size-[22px]" />
         <span>{notes?.length || 0} anotações salvas</span>
       </div>
 
       {/* Search */}
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+        <Icon3D name="aviso-busca" className="size-[22px] absolute left-3 top-1/2 -translate-y-1/2" />
         <Input
           placeholder="Buscar por referência ou texto..."
           value={searchTerm}
@@ -191,7 +192,7 @@ export const VerseNotesTab = ({ userId }: VerseNotesTabProps) => {
       {/* Notes List */}
       {!filteredNotes || filteredNotes.length === 0 ? (
         <div className="text-center py-12">
-          <StickyNote className="w-12 h-12 mx-auto text-muted-foreground/50 mb-4" />
+          <Icon3D name="perfil-anotacoes" className="size-[72px] mx-auto mb-4" />
           <p className="text-muted-foreground">
             {searchTerm ? 'Nenhuma anotação encontrada.' : 'Você ainda não tem anotações. Faça anotações nos versículos da Bíblia!'}
           </p>
@@ -229,7 +230,7 @@ export const VerseNotesTab = ({ userId }: VerseNotesTabProps) => {
                       className="flex-1 border-primary/30 hover:bg-primary/10"
                       onClick={() => handleNavigateToVerse(note)}
                     >
-                      <BookOpen className="w-4 h-4 mr-1" />
+                      <Icon3D name="biblia" className="size-[22px] mr-1" />
                       Ver versículo
                     </Button>
                     <Button
@@ -238,7 +239,7 @@ export const VerseNotesTab = ({ userId }: VerseNotesTabProps) => {
                       className="border-primary/30 hover:bg-primary/10"
                       onClick={() => handleEdit(note)}
                     >
-                      <Pencil className="w-4 h-4" />
+                      <Icon3D name="acao-editar" className="size-[22px]" />
                     </Button>
                     <Button
                       variant="outline"
@@ -246,7 +247,7 @@ export const VerseNotesTab = ({ userId }: VerseNotesTabProps) => {
                       className="border-red-500/30 text-red-500 hover:bg-red-500/10"
                       onClick={() => setDeletingNote(note)}
                     >
-                      <Trash2 className="w-4 h-4" />
+                      <Icon3D name="acao-excluir" className="size-[22px]" />
                     </Button>
                   </div>
                 </div>

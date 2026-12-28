@@ -5,7 +5,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Download, Share2 } from 'lucide-react';
+import { Icon3D } from "@/components/Icon3D";
 import { toast } from 'sonner';
 
 interface ShareModalProps {
@@ -66,11 +66,11 @@ export const ShareModal = ({ open, onClose, imageUrl, title }: ShareModalProps) 
           </div>
           <div className="flex gap-3">
             <Button onClick={handleDownload} variant="outline" className="flex-1">
-              <Download size={16} />
+              <Icon3D name="acao-baixar" className="size-[22px]" />
               Baixar
             </Button>
             <Button onClick={handleShare} className="flex-1">
-              <Share2 size={16} />
+              <Icon3D name="acao-compartilhar" className="size-[22px]" />
               Compartilhar
             </Button>
           </div>

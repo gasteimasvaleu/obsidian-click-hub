@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Lock } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
 import { useStickers } from "@/hooks/useStickers";
@@ -26,7 +26,7 @@ export function StickerAlbum() {
               className={`flex flex-col items-center rounded-2xl border p-2 text-center transition ${ok ? "border-primary/30 bg-card hover:-translate-y-0.5 hover:shadow-md" : "border-dashed border-border bg-muted/40"}`}>
               <div className="relative aspect-square w-full">
                 <img src={imagemFigurinha(f.id)} alt="" loading="lazy" className={`h-full w-full object-contain ${ok ? "" : "opacity-15 brightness-0"}`} />
-                {!ok && <Lock className="absolute inset-0 m-auto h-5 w-5 text-muted-foreground" aria-hidden />}
+                {!ok && <Icon3D name="aviso-cadeado" className="size-[26px] absolute inset-0 m-auto" />}
               </div>
               <p className={`mt-1 line-clamp-2 text-[11px] font-semibold leading-tight ${ok ? "text-foreground" : "text-muted-foreground"}`}>{ok ? f.nome : f.dica}</p>
             </button>

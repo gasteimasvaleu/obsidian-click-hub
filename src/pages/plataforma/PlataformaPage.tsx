@@ -1,11 +1,11 @@
 import homeVideo from "@/assets/home_intro_video.mp4.asset.json";
+import cursosCapelo from "@/assets/cursos-capelo.png.asset.json";
 import homePoster from "@/assets/home_intro_poster.webp";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { ResponsiveHeroBanner } from "@/components/plataforma/ResponsiveHeroBanner";
 import { CourseCarousel, SectionHeader } from "@/components/plataforma/CourseCarousel";
 import { Skeleton } from "@/components/ui/skeleton";
-import { GraduationCap } from "lucide-react";
 import { PlataformaLayout } from "@/components/plataforma/PlataformaLayout";
 
 interface Course {
@@ -136,7 +136,7 @@ export default function PlataformaPage() {
   if (!courses || courses.length === 0) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center pb-24 px-[13px]">
-        <GraduationCap className="h-16 w-16 text-muted-foreground mb-4" />
+        <img src={cursosCapelo.url} alt="" className="mb-4 size-24 object-contain" />
         <h1 className="text-lg font-bold text-foreground mb-2">
           Plataforma de Cursos
         </h1>

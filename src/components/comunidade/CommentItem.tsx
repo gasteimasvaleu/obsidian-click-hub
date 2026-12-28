@@ -1,4 +1,4 @@
-import { Trash2 } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useAuth } from "@/contexts/AuthContext";
 import { formatDistanceToNow } from "date-fns";
@@ -58,7 +58,7 @@ export const CommentItem = ({ comment, onDelete, isDeleting }: CommentItemProps)
           disabled={isDeleting}
           className="text-muted-foreground hover:text-red-400 transition-colors flex-shrink-0 self-start mt-1"
         >
-          <Trash2 size={12} />
+          <Icon3D name="acao-excluir" className="size-[18px]" />
         </button>
       )}
     </div>

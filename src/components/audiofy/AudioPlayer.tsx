@@ -1,19 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import { Slider } from "@/components/ui/slider";
-import { 
-  Play, 
-  Pause, 
-  SkipBack, 
-  SkipForward, 
-  Volume2, 
-  VolumeX,
-  Shuffle,
-  Repeat,
-  Repeat1,
-  X,
-  Music,
-  ChevronDown
-} from "lucide-react";
+import { X, ChevronDown } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
 import { GlassCard } from "@/components/GlassCard";
 import { stripEmoji } from "@/lib/stripEmoji";
@@ -237,7 +225,7 @@ export const AudioPlayer = ({
       <img src={currentTrack.thumbnail_url} alt="" className={cn("object-cover", className)} />
     ) : (
       <div className={cn("flex items-center justify-center bg-primary/15", className)}>
-        <Music className={cn("text-primary", iconClass)} />
+        <Icon3D name="bibliafy" className={iconClass} />
       </div>
     );
 
@@ -250,7 +238,7 @@ export const AudioPlayer = ({
         size === "lg" ? "h-14 w-14" : "h-11 w-11"
       )}
     >
-      {isPlaying ? <Pause className={size === "lg" ? "h-7 w-7" : "h-5 w-5"} /> : <Play className={cn("ml-0.5", size === "lg" ? "h-7 w-7" : "h-5 w-5")} />}
+      <Icon3D name={isPlaying ? "som-pausar" : "som-tocar"} className={cn(!isPlaying && "ml-0.5", size === "lg" ? "size-9" : "size-7")} />
     </button>
   );
 
@@ -284,7 +272,7 @@ export const AudioPlayer = ({
               aria-label="Próxima"
               className="rounded-full p-2 text-primary hover:bg-primary/10"
             >
-              <SkipForward className="h-5 w-5" />
+              <Icon3D name="som-proxima" className="size-[26px]" />
             </button>
             {onClose && (
               <button
@@ -337,27 +325,27 @@ export const AudioPlayer = ({
                 aria-label="Aleatório"
                 className={cn("rounded-full p-2.5 transition-colors", shuffle ? "bg-primary/15 text-primary" : "text-muted-foreground hover:text-foreground")}
               >
-                <Shuffle className="h-5 w-5" />
+                <Icon3D name="som-aleatorio" off={!shuffle} className="size-[26px]" />
               </button>
               <button onClick={handlePrev} aria-label="Anterior" className="rounded-full p-2.5 text-primary hover:bg-primary/10">
-                <SkipBack className="h-7 w-7" />
+                <Icon3D name="som-anterior" className="size-[34px]" />
               </button>
               <PlayButton size="lg" />
               <button onClick={handleNext} aria-label="Próxima" className="rounded-full p-2.5 text-primary hover:bg-primary/10">
-                <SkipForward className="h-7 w-7" />
+                <Icon3D name="som-proxima" className="size-[34px]" />
               </button>
               <button
                 onClick={cycleRepeat}
                 aria-label="Repetir"
                 className={cn("rounded-full p-2.5 transition-colors", repeat !== 'none' ? "bg-primary/15 text-primary" : "text-muted-foreground hover:text-foreground")}
               >
-                {repeat === 'one' ? <Repeat1 className="h-5 w-5" /> : <Repeat className="h-5 w-5" />}
+                <Icon3D name={repeat === 'one' ? "som-repetir-uma" : "som-repetir"} off={repeat === 'none'} className="size-[26px]" />
               </button>
             </div>
 
             <div className="mb-4 hidden items-center justify-center gap-2 sm:flex">
               <button onClick={toggleMute} aria-label="Volume" className="rounded-full p-1.5 text-muted-foreground hover:text-foreground">
-                {isMuted || volume === 0 ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                {isMuted || volume === 0 ? <Icon3D name="som-desligado" className="size-[22px]" /> : <Icon3D name="som-ligado" className="size-[22px]" />}
               </button>
               <Slider value={[isMuted ? 0 : volume]} max={1} step={0.01} onValueChange={handleVolumeChange} className="w-40" />
             </div>

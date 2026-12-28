@@ -1,7 +1,8 @@
 import { stripEmoji } from "@/lib/stripEmoji";
 import { format, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { Share2, X } from "lucide-react";
+import { X } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -115,7 +116,7 @@ ${stripEmoji(dev.prayer)}
             </div>
             <div className="flex gap-2">
               <Button variant="outline" size="icon" onClick={handleShare}>
-                <Share2 className="w-4 h-4" />
+                <Icon3D name="acao-compartilhar" className="size-[22px]" />
               </Button>
               <Button variant="ghost" size="icon" onClick={onClose}>
                 <X className="w-4 h-4" />

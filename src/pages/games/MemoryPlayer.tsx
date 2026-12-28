@@ -8,7 +8,7 @@ import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 import { GlassCard } from "@/components/GlassCard";
 import { GridSkeleton } from "@/components/skeletons/GridSkeleton";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowLeft, RotateCcw } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { fireCompleteConfetti } from "@/lib/confetti";
 import { useUserProgress } from "@/hooks/useUserProgress";
 import { useAuth } from "@/contexts/AuthContext";
@@ -248,7 +248,7 @@ export default function MemoryPlayer() {
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button onClick={handleReplay} className="gap-2">
-                <RotateCcw size={20} />
+                <Icon3D name="acao-recomecar" className="size-[26px]" />
                 Jogar Novamente
               </Button>
               <ArrowNavButton direction="left" label="Voltar aos Jogos" onClick={() => navigate("/games")} />

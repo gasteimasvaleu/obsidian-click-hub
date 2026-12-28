@@ -11,7 +11,7 @@ import { GlassCard } from "@/components/GlassCard";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
-import { CheckCircle2, Share2, FileDown } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { DevotionalSkeleton } from "@/components/skeletons/DevotionalSkeleton";
 import { toast } from "sonner";
 import { format, parseISO } from "date-fns";
@@ -485,7 +485,7 @@ ${stripEmoji(devotional.prayer)}
               aria-label={isCompleted ? "Concluído" : "Marcar como lido"}
               className="relative z-[2] flex flex-col items-center gap-1 py-3 text-primary-foreground text-xs font-semibold transition-colors hover:bg-primary-foreground/10 active:bg-foreground/10 disabled:cursor-default disabled:hover:bg-transparent"
             >
-              <CheckCircle2 size={22} className={isCompleted ? "fill-primary-foreground/30" : ""} />
+              <Icon3D name="aviso-certo" className={isCompleted ? "size-7" : "size-7 opacity-80 brightness-150 saturate-0"} />
               {isCompleted ? "Concluído" : "Lido"}
             </button>
           )}
@@ -495,7 +495,7 @@ ${stripEmoji(devotional.prayer)}
             aria-label="Compartilhar"
             className="relative z-[2] flex flex-col items-center gap-1 py-3 text-primary-foreground text-xs font-semibold transition-colors hover:bg-primary-foreground/10 active:bg-foreground/10"
           >
-            <Share2 size={22} />
+            <Icon3D name="acao-compartilhar" className="size-7" />
             Compartilhar
           </button>
           <button
@@ -504,7 +504,7 @@ ${stripEmoji(devotional.prayer)}
             aria-label="Salvar em PDF"
             className="relative z-[2] flex flex-col items-center gap-1 py-3 text-primary-foreground text-xs font-semibold transition-colors hover:bg-primary-foreground/10 active:bg-foreground/10"
           >
-            <FileDown size={22} />
+            <Icon3D name="arquivo-pdf" className="size-7" />
             PDF
           </button>
         </div>

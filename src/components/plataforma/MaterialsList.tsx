@@ -1,4 +1,4 @@
-import { Download, FileText, FileSpreadsheet, File } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { Button } from "@/components/ui/button";
 
 interface Material {
@@ -23,9 +23,9 @@ export function MaterialsList({ materials }: MaterialsListProps) {
   };
 
   const getFileIcon = (fileType: string) => {
-    if (fileType.includes("pdf")) return FileText;
-    if (fileType.includes("sheet") || fileType.includes("excel")) return FileSpreadsheet;
-    return File;
+    if (fileType.includes("pdf")) return "arquivo-pdf" as const;
+    if (fileType.includes("sheet") || fileType.includes("excel")) return "arquivo-planilha" as const;
+    return "arquivo-documento" as const;
   };
 
   const getFileTypeLabel = (fileType: string) => {
@@ -52,14 +52,14 @@ export function MaterialsList({ materials }: MaterialsListProps) {
   return (
     <div className="space-y-2">
       {materials.map((material) => {
-        const Icon = getFileIcon(material.file_type);
+        const icon = getFileIcon(material.file_type);
         return (
           <div
             key={material.id}
             className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg group hover:bg-muted transition-colors"
           >
             <div className="flex-shrink-0 h-10 w-10 rounded bg-primary/10 flex items-center justify-center">
-              <Icon className="h-5 w-5 text-primary" />
+              <Icon3D name={icon} className="size-8" />
             </div>
             <div className="flex-1 min-w-0">
               <p className="font-medium text-sm text-foreground truncate">
@@ -76,7 +76,7 @@ export function MaterialsList({ materials }: MaterialsListProps) {
               onClick={() => handleDownload(material)}
               className="flex-shrink-0"
             >
-              <Download className="h-4 w-4" />
+              <Icon3D name="acao-baixar" className="size-[22px]" />
             </Button>
           </div>
         );

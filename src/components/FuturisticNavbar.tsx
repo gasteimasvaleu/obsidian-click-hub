@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { Info, UserCircle, LogOut, LogIn, Settings } from "lucide-react";
+import { Icon3D } from "@/components/Icon3D";
 import { ExpandMenu } from "@/components/ui/expand-menu";
 import { BrandLogo } from "@/components/BrandLogo";
 import { useAuth } from "@/contexts/AuthContext";
@@ -23,14 +23,14 @@ export const FuturisticNavbar = (_props: { light?: boolean }) => {
           items={[
             ...(user
               ? [
-                  { icon: <UserCircle size={18} />, label: "Meu Perfil", onClick: () => navigate("/profile") },
-                  ...(isAdmin ? [{ icon: <Settings size={18} />, label: "Painel Admin", onClick: () => navigate("/admin") }] : []),
+                  { icon: <Icon3D name="perfil" className="size-6" />, label: "Meu Perfil", onClick: () => navigate("/profile") },
+                  ...(isAdmin ? [{ icon: <Icon3D name="topo-painel" className="size-6" />, label: "Painel Admin", onClick: () => navigate("/admin") }] : []),
                 ]
               : []),
-            { icon: <Info size={18} />, label: "Sobre", onClick: () => navigate("/sobre") },
+            { icon: <Icon3D name="sobre" className="size-6" />, label: "Sobre", onClick: () => navigate("/sobre") },
             user
-              ? { icon: <LogOut size={18} />, label: "Sair", onClick: () => signOut(), className: "text-destructive hover:text-destructive" }
-              : { icon: <LogIn size={18} />, label: "Entrar", onClick: () => navigate("/login") },
+              ? { icon: <Icon3D name="topo-sair" className="size-6" />, label: "Sair", onClick: () => signOut(), className: "text-destructive hover:text-destructive" }
+              : { icon: <Icon3D name="topo-entrar" className="size-6" />, label: "Entrar", onClick: () => navigate("/login") },
           ]}
         />
       </div>
