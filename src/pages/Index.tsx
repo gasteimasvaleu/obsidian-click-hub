@@ -8,7 +8,7 @@ import homePoster from "@/assets/home_intro_poster.webp";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, GraduationCap } from "lucide-react";
 
 import { useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -96,24 +96,17 @@ const Index = () => {
 
         <LiturgicalBanner className="mb-4" />
 
-        <Button
-          variant="ghost"
+        <button
+          type="button"
           onClick={mainAction.action}
-          className="aura-card glow-user relative mb-6 flex h-[100px] w-full justify-between overflow-visible rounded-3xl pl-28 pr-5 text-feature-foreground hover:bg-transparent hover:text-feature-foreground"
+          className="course-cta mb-6"
         >
-          {/* The people stand taller than the button; the frame rounds only their bottom corner to match it. */}
-          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-[25px] bottom-0 overflow-hidden rounded-b-3xl">
-            <img
-              src="https://fnksvazibtekphseknob.supabase.co/storage/v1/object/public/criativos/botaocursos4.png"
-              alt=""
-              className="absolute bottom-0 left-2 h-[125px] w-[95px] object-contain object-bottom"
-            />
+          <span className="course-cta__slider" aria-hidden="true">
+            <ArrowRight className="course-cta__icon course-cta__icon--arrow" />
+            <GraduationCap className="course-cta__icon course-cta__icon--course" />
           </span>
-          <span className="bubble-title flex-1 text-center"><BubbleTitleText text={mainAction.title} /></span>
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-feature-foreground/40 bg-feature-foreground/20 text-feature-foreground">
-            <ArrowRight className="!h-5 !w-5" aria-hidden="true" />
-          </span>
-        </Button>
+          <span className="course-cta__label">{mainAction.title}</span>
+        </button>
 
         <CylinderCarousel
           label="Funções do app"
