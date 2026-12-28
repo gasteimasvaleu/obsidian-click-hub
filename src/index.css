@@ -649,11 +649,12 @@ All colors MUST be HSL.
   }
   .course-cta__icon {
     position: absolute;
-    left: 1.125rem;
+    left: 0.625rem;
     top: 50%;
-    width: 1.75rem;
-    height: 1.75rem;
-    margin-top: -0.875rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-top: -1.375rem;
+    object-fit: contain;
   }
   .course-cta__icon--arrow {
     opacity: 1;
@@ -668,8 +669,8 @@ All colors MUST be HSL.
   .course-cta__label {
     position: absolute;
     z-index: 1;
-    left: 5.5rem;
-    right: 1.25rem;
+    left: 5rem;
+    right: 5rem;
     color: hsl(0 0% 100%);
     font-size: 1.0625rem;
     font-weight: 700;

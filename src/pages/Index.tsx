@@ -8,7 +8,8 @@ import homePoster from "@/assets/home_intro_poster.webp";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
-import { ArrowRight, GraduationCap } from "lucide-react";
+import cursosSeta from "@/assets/cursos-seta.png.asset.json";
+import cursosCapelo from "@/assets/cursos-capelo.png.asset.json";
 
 import { useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -102,8 +103,8 @@ const Index = () => {
           className="course-cta mb-6"
         >
           <span className="course-cta__slider" aria-hidden="true">
-            <ArrowRight className="course-cta__icon course-cta__icon--arrow" />
-            <GraduationCap className="course-cta__icon course-cta__icon--course" />
+            <img src={cursosSeta.url} alt="" className="course-cta__icon course-cta__icon--arrow" />
+            <img src={cursosCapelo.url} alt="" className="course-cta__icon course-cta__icon--course" />
           </span>
           <span className="course-cta__label">{mainAction.title}</span>
         </button>
