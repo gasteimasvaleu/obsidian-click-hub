@@ -18,6 +18,12 @@ export const ICON_NAMES = [
   "perfil-anotacoes", "perfil-atividades", "perfil-certificado", "perfil-figurinhas", "perfil-medalha",
   "perfil-media", "perfil-premium", "perfil-sequencia", "perfil-trofeu", "som-aleatorio", "som-anterior",
   "som-desligado", "som-ligado", "som-pausar", "som-proxima", "som-repetir", "som-repetir-uma", "som-tocar",
+  "tempo-advento", "tempo-anunciacao", "tempo-aparecida", "tempo-apresentacao", "tempo-arcanjos", "tempo-ascensao",
+  "tempo-batismo", "tempo-ceia", "tempo-cinzas", "tempo-comum", "tempo-corpus-christi", "tempo-cristo-rei",
+  "tempo-epifania", "tempo-finados", "tempo-guadalupe", "tempo-natal", "tempo-nossa-senhora", "tempo-paixao",
+  "tempo-pascoa", "tempo-pentecostes", "tempo-quaresma", "tempo-ramos", "tempo-ressurreicao",
+  "tempo-sagrado-coracao", "tempo-sao-francisco", "tempo-sao-jose", "tempo-sao-pedro", "tempo-semana-santa",
+  "tempo-sepulcro", "tempo-todos-santos", "tempo-transfiguracao", "tempo-trindade",
   "topo-entrar", "topo-menu", "topo-painel", "topo-sair",
 ] as const;
 

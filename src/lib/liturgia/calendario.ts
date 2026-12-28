@@ -25,9 +25,13 @@ export function adventoInicio(y: number): Date {
 }
 
 /** Epifania no Brasil: domingo entre 2 e 8 de janeiro. Batismo do Senhor: domingo seguinte (ou segunda, se Epifania for 7 ou 8). */
-export function batismoDoSenhor(y: number): Date {
+/** No Brasil, o domingo entre 2 e 8 de janeiro. */
+export function epifania(y: number): Date {
   const jan2 = d(y, 1, 2);
-  const epif = add(jan2, (7 - jan2.getDay()) % 7);
+  return add(jan2, (7 - jan2.getDay()) % 7);
+}
+export function batismoDoSenhor(y: number): Date {
+  const epif = epifania(y);
   return epif.getDate() >= 7 ? add(epif, 1) : add(epif, 7);
 }
 
@@ -60,6 +64,8 @@ export function diaLiturgico(input: Date): DiaLiturgico {
     base = { tempo: "Advento", semana, cor: semana === 3 && dt.getDay() === 0 ? "rosa" : "roxo" };
   } else if (dt >= d(y, 12, 25) || dt <= batismo) {
     base = { tempo: "Natal", cor: "branco" };
+    if (+dt === +epifania(y)) base.festa = "Epifania do Senhor";
+    if (+dt === +batismo) base.festa = "Batismo do Senhor";
   } else if (dt >= cinzas && dt < ramos) {
     const semana = dt < add(p, -42) ? 0 : Math.floor(diff(dt, add(p, -42)) / 7) + 1;
     base = { tempo: "Quaresma", semana: semana || undefined, cor: semana === 4 && dt.getDay() === 0 ? "rosa" : "roxo" };
