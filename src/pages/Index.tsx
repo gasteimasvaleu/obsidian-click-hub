@@ -75,9 +75,10 @@ const Index = () => {
   };
 
   return (
-    <div className="home-light min-h-screen bg-background text-foreground relative flex flex-col">
+    <div className="home-light min-h-screen text-foreground relative flex flex-col">
+      <div aria-hidden className="home-backdrop" />
       <FuturisticNavbar light />
-      <PageContainer>
+      <PageContainer className="relative z-10">
         <div className="flex justify-center pb-4">
           <div className="glass-panel relative w-full max-w-[500px] md:max-w-none overflow-hidden rounded-3xl">
           <video

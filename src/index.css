@@ -784,6 +784,21 @@ All colors MUST be HSL.
       inset 0 -4px 8px -3px hsl(var(--progress) / 0.3),
       0 6px 12px -6px hsl(var(--progress-strong) / 0.45);
   }
+
+  /* Home backdrop: the page grey in the middle, the user's action colour as a soft
+     frame at the viewport edges. Fixed so the frame stays put while the Home scrolls
+     inside #root (an absolute layer would stretch it over the whole document). */
+  .home-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      125% 125% at 50% 10%,
+      hsl(var(--background)) 40%,
+      color-mix(in srgb, hsl(var(--user-accent)) 55%, hsl(var(--background))) 100%
+    );
+  }
 }
 
 /* ============================================================
