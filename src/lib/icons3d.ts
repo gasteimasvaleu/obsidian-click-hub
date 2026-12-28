@@ -11,7 +11,7 @@ export const ICON_NAMES = [
   "ferramenta-afastar", "ferramenta-ajustar", "ferramenta-aproximar", "ferramenta-balde", "ferramenta-borracha",
   "ferramenta-desfazer", "ferramenta-pincel", "ferramenta-refazer", "filtro-contos", "filtro-personagens",
   "jogo-caca-palavras", "jogo-memoria", "jogo-quebra-cabeca", "jogo-quiz", "login-email", "login-esconder-senha",
-  "login-ver-senha", "menu-cursos", "menu-inicio", "menu-mais", "oracao-amigos", "oracao-escola",
+  "login-ver-senha", "menu-biblia", "menu-cursos", "menu-guia-pais", "menu-inicio", "menu-mais", "oracao-amigos", "oracao-escola",
   "oracao-espirito-santo", "oracao-essencial", "oracao-eucaristica", "oracao-familia", "oracao-favoritos",
   "oracao-gratidao", "oracao-manha", "oracao-maria", "oracao-misericordia", "oracao-noite", "oracao-penitencia",
   "oracao-protecao", "oracao-refeicao", "oracao-sacramentos", "oracao-santos", "oracao-saude", "oracao-vocacao",

@@ -89,9 +89,9 @@ const NavBarWrapper = ({ items }: { items: typeof navItems }) => {
 // Bottom bar: 5 positions, the main action (Cursos) in the middle; everything else goes to "Mais".
 const navItems: NavItem[] = [
   { name: 'Início', url: '/', icon: 'menu-inicio' },
-  { name: 'Bíblia', url: '/biblia', icon: 'biblia' },
+  { name: 'Bíblia', url: '/biblia', icon: 'menu-biblia' },
   { name: 'Cursos', url: '/plataforma', icon: 'menu-cursos', isCenter: true },
-  { name: 'Guia para Pais', url: '/guia-pais', icon: 'guia-pais', shortName: 'Guia Pais' },
+  { name: 'Guia para Pais', url: '/guia-pais', icon: 'menu-guia-pais', shortName: 'Guia Pais' },
   { name: 'Mais', url: '#more', icon: 'menu-mais', isMenu: true },
 ];
 
