@@ -95,7 +95,7 @@ const Index = () => {
           </div>
         </div>
 
-        <LiturgicalBanner className="mb-4" />
+        <LiturgicalBanner className="mb-3" />
 
         <button
           type="button"

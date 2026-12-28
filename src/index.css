@@ -40,6 +40,7 @@ All colors MUST be HSL.
        light ones (lime, yellow, cyan, orange) take dark text (≥6:1). */
     --glow-vivid-blue: 212 100% 48%;
     --glow-lime: 82 90% 50%;
+    --glow-liturgical-green: 147 80% 29%;
     --glow-vivid-purple: 276 95% 55%;
     --glow-yellow: 48 100% 52%;
     --glow-hot-pink: 326 100% 48%;
@@ -555,6 +556,7 @@ All colors MUST be HSL.
   .glow-electric-blue { --glow: var(--glow-electric-blue); }
   /* Light tones: dark text and a dark arrow circle (set in Index.tsx). */
   .glow-lime { --glow: var(--glow-lime); color: hsl(var(--foreground)); }
+  .glow-liturgical-green { --glow: var(--glow-liturgical-green); }
   .glow-yellow { --glow: var(--glow-yellow); color: hsl(var(--foreground)); }
   .glow-cyan { --glow: var(--glow-cyan); color: hsl(var(--foreground)); }
   .glow-orange { --glow: var(--glow-orange); color: hsl(var(--foreground)); }
@@ -595,6 +597,25 @@ All colors MUST be HSL.
   .aura-card.aura-compact.glow-orange { --aura-deep: hsl(16 95% 33%); }
   .aura-card.aura-compact.glow-lime { --aura-deep: hsl(104 85% 19%); }
   .aura-card.aura-compact.glow-cyan { --aura-deep: hsl(192 95% 23%); }
+
+  /* Wide pill with text from side to side: the deep centre spreads, so white text stays readable. */
+  .aura-card.aura-pill { --aura-core: 78% 130% at 52% 64%; --aura-deep: color-mix(in srgb, var(--aura) 62%, black); }
+  .gold-pill {
+    color: hsl(24 85% 15%);
+    background:
+      linear-gradient(180deg, hsl(52 100% 88%) 0%, hsl(50 100% 72% / 0.5) 22%, transparent 48%),
+      linear-gradient(0deg, hsl(50 100% 80% / 0.7) 0%, transparent 18%),
+      linear-gradient(100deg, hsl(48 100% 58%), hsl(43 100% 52%));
+    box-shadow: inset 0 0 0 1px hsl(0 0% 100% / 0.55), 0 18px 34px -20px hsl(42 100% 45%);
+  }
+  .pill-orb {
+    background: hsl(0 0% 100% / 0.38);
+    box-shadow: inset 0 2px 4px hsl(0 0% 100% / 0.55), inset 0 -3px 5px hsl(0 0% 0% / 0.12);
+  }
+  .pill-orb-night {
+    background: linear-gradient(180deg, hsl(232 70% 42%), hsl(238 75% 18%));
+    box-shadow: inset 0 2px 4px hsl(0 0% 100% / 0.35), inset 0 -3px 5px hsl(0 0% 0% / 0.25);
+  }
 
   /* Home courses CTA: dark pill with the user's action colour as the sliding core. */
   .course-cta {
