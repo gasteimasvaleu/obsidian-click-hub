@@ -241,7 +241,7 @@ const Login = () => {
   const platform = getPlatform();
 
   return (
-    <div className="relative min-h-screen bg-background flex flex-col items-center px-5 pt-[max(35vh,76vw)] md:pt-[40vh] pb-[calc(env(safe-area-inset-bottom)+2rem)] overflow-x-hidden">
+    <div className="relative mt-[calc(env(safe-area-inset-top)*-1)] min-h-screen bg-background flex flex-col items-center px-5 pt-[max(35vh,76vw)] md:pt-[40vh] pb-[calc(env(safe-area-inset-bottom)+2rem)] overflow-x-hidden">
       {/* Background art: the open book sits in the top third, the form below it on the light area. */}
       <picture aria-hidden className="pointer-events-none fixed inset-0">
         <source media="(min-width: 768px)" srcSet={fundoTablet} />

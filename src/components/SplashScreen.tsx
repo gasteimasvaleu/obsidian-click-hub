@@ -1,111 +1,56 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import splashImage from "@/assets/splash/abertura-frame-inicial.png.asset.json";
-import splashVideo from "@/assets/splash/abertura-bibliatoon.mp4.asset.json";
+import { OrbitLoader } from "@/components/OrbitLoader";
+import fundoCelular from "@/assets/login/fundo-celular.webp";
+import fundoTablet from "@/assets/login/fundo-tablet.webp";
+import logo from "@/assets/splash/logo.webp";
+
+const SPLASH_DURATION_MS = 3000;
+const FADE_MS = 500;
+/** The app mounts this long before the fade, so its own "Carregando..." is over when it shows. */
+const MOUNT_AHEAD_MS = 700;
 
 interface SplashScreenProps {
+  /** Time to mount the app, still hidden under the splash. */
   onComplete: () => void;
+  /** The fade ended and the splash can be removed. */
+  onGone: () => void;
 }
 
-const SPLASH_IMAGE_URL = splashImage.url;
-const SPLASH_VIDEO_URL = splashVideo.url;
-const SPLASH_DURATION_MS = 6000;
-
-export const SplashScreen = ({ onComplete }: SplashScreenProps) => {
-  const [fadeOut, setFadeOut] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
-  const completedRef = useRef(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  const triggerExit = () => {
-    if (completedRef.current) return;
-    completedRef.current = true;
-    setFadeOut(true);
-    setTimeout(() => onComplete(), 400);
-  };
+/**
+ * Opening screen. Same background and logo position as Login, as the first paint in index.html and as the
+ * iPhone launch screen (LaunchScreen.storyboard), so each turns into the next without a jump.
+ */
+export const SplashScreen = ({ onComplete, onGone }: SplashScreenProps) => {
+  const [leaving, setLeaving] = useState(false);
+  const callbacks = useRef({ onComplete, onGone });
+  callbacks.current = { onComplete, onGone };
 
   useEffect(() => {
-    // Absolute max timeout — always exits no matter what
-    const maxTimer = setTimeout(() => {
-      triggerExit();
-    }, SPLASH_DURATION_MS);
-
-    return () => clearTimeout(maxTimer);
-  }, []);
-
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    const primeAndPlay = () => {
-      // iOS WKWebView (iOS 17/18) ignora atributos React no 1º render.
-      // Forçamos os atributos imperativamente antes do play().
-      v.muted = true;
-      v.defaultMuted = true;
-      v.playsInline = true;
-      v.setAttribute('muted', '');
-      v.setAttribute('playsinline', '');
-      v.setAttribute('webkit-playsinline', '');
-      if (!v.paused && !v.ended) return;
-      if (v.ended) return;
-      v.play().catch(() => {});
-    };
-    const tryPlay = () => primeAndPlay();
-    tryPlay();
-    const onVis = () => { if (document.visibilityState === 'visible') tryPlay(); };
-    v.addEventListener('loadeddata', tryPlay);
-    v.addEventListener('canplay', tryPlay);
-    document.addEventListener('visibilitychange', onVis);
-    document.addEventListener('touchstart', tryPlay, { once: true, passive: true });
+    const mount = setTimeout(() => callbacks.current.onComplete(), SPLASH_DURATION_MS - MOUNT_AHEAD_MS);
+    const exit = setTimeout(() => setLeaving(true), SPLASH_DURATION_MS);
+    const gone = setTimeout(() => callbacks.current.onGone(), SPLASH_DURATION_MS + FADE_MS);
     return () => {
-      v.removeEventListener('loadeddata', tryPlay);
-      v.removeEventListener('canplay', tryPlay);
-      document.removeEventListener('visibilitychange', onVis);
-      document.removeEventListener('touchstart', tryPlay);
+      clearTimeout(mount);
+      clearTimeout(exit);
+      clearTimeout(gone);
     };
   }, []);
-
-  const handleVideoLoad = () => {
-    console.log("SplashScreen: video loaded");
-    setVideoReady(true);
-  };
 
   return (
     <div
       className={cn(
-        "fixed inset-0 z-[9999] bg-card flex items-center justify-center overflow-hidden transition-opacity duration-400",
-        fadeOut ? "opacity-0 pointer-events-none" : "opacity-100"
+        "fixed inset-0 z-[10000] flex flex-col items-center overflow-hidden bg-[#edf1f8] px-5 pt-[max(35vh,76vw)] transition-opacity ease-out md:pt-[40vh]",
+        leaving && "pointer-events-none opacity-0",
       )}
+      style={{ transitionDuration: `${FADE_MS}ms` }}
     >
-      {/* Always show branding image as base layer */}
-      <img
-        src={SPLASH_IMAGE_URL}
-        alt="BíbliaToon Club"
-        className={cn(
-          "absolute inset-0 w-full h-full object-cover transition-opacity duration-300",
-          videoReady ? "opacity-0" : "opacity-100"
-        )}
-      />
-
-      {/* Video as enhancement layer — not a dependency */}
-      <video
-        ref={videoRef}
-        className={cn(
-          "w-full h-full object-cover transition-opacity duration-300",
-          videoReady ? "opacity-100" : "opacity-0"
-        )}
-        autoPlay
-        muted
-        playsInline
-        // @ts-ignore - iOS WKWebView legacy attribute
-        webkit-playsinline=""
-        preload="auto"
-        onLoadedData={handleVideoLoad}
-        onError={() => {
-          console.warn("SplashScreen: video failed to load, using image fallback");
-        }}
-      >
-        <source src={SPLASH_VIDEO_URL} type="video/mp4" />
-      </video>
+      <picture aria-hidden className="pointer-events-none absolute inset-0">
+        <source media="(min-width: 768px)" srcSet={fundoTablet} />
+        <img src={fundoCelular} alt="" decoding="sync" className="h-full w-full object-cover object-top" />
+      </picture>
+      <img src={logo} alt="BíbliaToon Club" decoding="sync" className="logo-pop relative h-11 w-auto md:h-14" />
+      <OrbitLoader className="mt-8 md:mt-12 md:scale-150" />
     </div>
   );
 };

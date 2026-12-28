@@ -4,19 +4,75 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17105"/>
-        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--View Controller-->
+        <!--Same picture and logo position as src/components/SplashScreen.tsx: change both together.-->
         <scene sceneID="EHf-IW-A2E">
             <objects>
                 <viewController id="01J-lp-oVM" sceneMemberID="viewController">
-                    <imageView key="view" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Splash" id="snD-IY-ifK">
+                    <view key="view" clipsSubviews="YES" contentMode="scaleToFill" id="Abe-Ra-View">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
-                        <autoresizingMask key="autoresizingMask"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                    </imageView>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" image="AberturaFundo" translatesAutoresizingMaskIntoConstraints="NO" id="Abe-Fu-Img">
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="812.5"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" secondItem="Abe-Fu-Img" secondAttribute="width" multiplier="2000:923" id="Abe-Fu-Fon"/>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" secondItem="Abe-Fu-Img" secondAttribute="width" multiplier="2000:1499" id="Abe-Fu-Pad"/>
+                                </constraints>
+                                <variation key="default">
+                                    <mask key="constraints">
+                                        <exclude reference="Abe-Fu-Pad"/>
+                                    </mask>
+                                </variation>
+                                <variation key="heightClass=regular-widthClass=regular">
+                                    <mask key="constraints">
+                                        <exclude reference="Abe-Fu-Fon"/>
+                                        <include reference="Abe-Fu-Pad"/>
+                                    </mask>
+                                </variation>
+                            </imageView>
+                            <view hidden="YES" userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Abe-Es-Pac">
+                                <rect key="frame" x="0.0" y="0.0" width="1" height="285"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="1" id="Abe-Es-Wid"/>
+                                </constraints>
+                            </view>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="AberturaLogo" translatesAutoresizingMaskIntoConstraints="NO" id="Abe-Lo-Img">
+                                <rect key="frame" x="87.5" y="283" width="200" height="48"/>
+                            </imageView>
+                        </subviews>
+                        <color key="backgroundColor" red="0.92941176470588238" green="0.94509803921568625" blue="0.97254901960784312" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="Abe-Fu-Img" firstAttribute="top" secondItem="Abe-Ra-View" secondAttribute="top" id="Abe-C0-001"/>
+                            <constraint firstItem="Abe-Fu-Img" firstAttribute="centerX" secondItem="Abe-Ra-View" secondAttribute="centerX" id="Abe-C0-002"/>
+                            <constraint firstItem="Abe-Fu-Img" firstAttribute="width" secondItem="Abe-Ra-View" secondAttribute="width" id="Abe-C0-003"/>
+                            <constraint firstItem="Abe-Fu-Img" firstAttribute="height" relation="greaterThanOrEqual" secondItem="Abe-Ra-View" secondAttribute="height" id="Abe-C0-004"/>
+                            <constraint firstItem="Abe-Fu-Img" firstAttribute="height" secondItem="Abe-Ra-View" secondAttribute="height" priority="800" id="Abe-C0-005"/>
+                            <constraint firstItem="Abe-Es-Pac" firstAttribute="top" secondItem="Abe-Ra-View" secondAttribute="top" id="Abe-C0-006"/>
+                            <constraint firstItem="Abe-Es-Pac" firstAttribute="leading" secondItem="Abe-Ra-View" secondAttribute="leading" id="Abe-C0-007"/>
+                            <constraint firstItem="Abe-Es-Pac" firstAttribute="height" relation="greaterThanOrEqual" secondItem="Abe-Ra-View" secondAttribute="height" multiplier="0.35" id="Abe-Fo-035"/>
+                            <constraint firstItem="Abe-Es-Pac" firstAttribute="height" relation="greaterThanOrEqual" secondItem="Abe-Ra-View" secondAttribute="width" multiplier="0.76" id="Abe-Fo-076"/>
+                            <constraint firstItem="Abe-Es-Pac" firstAttribute="height" secondItem="Abe-Ra-View" secondAttribute="height" multiplier="0.35" priority="800" id="Abe-Fo-Low"/>
+                            <constraint firstItem="Abe-Es-Pac" firstAttribute="height" secondItem="Abe-Ra-View" secondAttribute="height" multiplier="0.4" id="Abe-Pa-040"/>
+                            <constraint firstItem="Abe-Lo-Img" firstAttribute="centerX" secondItem="Abe-Ra-View" secondAttribute="centerX" id="Abe-C0-008"/>
+                            <constraint firstItem="Abe-Lo-Img" firstAttribute="top" secondItem="Abe-Es-Pac" secondAttribute="bottom" constant="-2" id="Abe-C0-009"/>
+                        </constraints>
+                        <variation key="default">
+                            <mask key="constraints">
+                                <exclude reference="Abe-Pa-040"/>
+                            </mask>
+                        </variation>
+                        <variation key="heightClass=regular-widthClass=regular">
+                            <mask key="constraints">
+                                <exclude reference="Abe-Fo-035"/>
+                                <exclude reference="Abe-Fo-076"/>
+                                <exclude reference="Abe-Fo-Low"/>
+                                <include reference="Abe-Pa-040"/>
+                            </mask>
+                        </variation>
+                    </view>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="iYj-Kq-Ea1" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
@@ -24,9 +80,7 @@
         </scene>
     </scenes>
     <resources>
-        <image name="Splash" width="1366" height="1366"/>
-        <systemColor name="systemBackgroundColor">
-            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
+        <image name="AberturaFundo" width="307.66" height="666.66"/>
+        <image name="AberturaLogo" width="200" height="48"/>
     </resources>
 </document>

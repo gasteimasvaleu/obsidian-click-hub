@@ -785,3 +785,50 @@ All colors MUST be HSL.
       0 6px 12px -6px hsl(var(--progress-strong) / 0.45);
   }
 }
+
+/* ============================================================
+   OrbitLoader: four dots with different orbits and speeds; scale and
+   opacity give the depth. Used on the opening screen.
+   ============================================================ */
+[data-orbit] {
+  animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+[data-orbit="red"] { animation-duration: 3.8s; }
+[data-orbit="blue"] { animation-duration: 5.6s; }
+[data-orbit="yellow"] { animation-duration: 3.1s; }
+[data-orbit="green"] { animation-duration: 6.4s; animation-direction: alternate; }
+@keyframes orbit-red {
+  0%, 100% { transform: translate3d(-46px, 7px, 0) scale(0.72); opacity: 0.45; }
+  25% { transform: translate3d(-23px, -7px, 0) scale(0.95); opacity: 0.78; }
+  50% { transform: translate3d(46px, 0, 0) scale(1.18); opacity: 1; }
+  75% { transform: translate3d(23px, 7px, 0) scale(0.95); opacity: 0.78; }
+}
+@keyframes orbit-blue {
+  0%, 100% { transform: translate3d(38px, -4px, 0) scale(1); opacity: 0.95; }
+  25% { transform: translate3d(19px, 7px, 0) scale(0.88); opacity: 0.72; }
+  50% { transform: translate3d(-38px, 3px, 0) scale(0.68); opacity: 0.42; }
+  75% { transform: translate3d(-19px, -7px, 0) scale(0.88); opacity: 0.72; }
+}
+@keyframes orbit-yellow {
+  0%, 100% { transform: translate3d(-27px, 2px, 0) scale(0.82); opacity: 0.65; }
+  20% { transform: translate3d(-17px, -5px, 0) scale(0.94); opacity: 0.82; }
+  50% { transform: translate3d(27px, 0, 0) scale(1.08); opacity: 1; }
+  80% { transform: translate3d(17px, 5px, 0) scale(0.94); opacity: 0.82; }
+}
+@keyframes orbit-green {
+  0% { transform: translate3d(64px, 6px, 0) scale(0.52); opacity: 0.25; }
+  20% { transform: translate3d(43px, -5px, 0) scale(0.68); opacity: 0.45; }
+  50% { transform: translate3d(0, 3px, 0) scale(1); opacity: 0.9; }
+  80% { transform: translate3d(-43px, -5px, 0) scale(0.68); opacity: 0.45; }
+  100% { transform: translate3d(-64px, 6px, 0) scale(0.52); opacity: 0.25; }
+}
+/* Without motion: the four dots stand side by side instead of on top of each other. */
+@media (prefers-reduced-motion: reduce) {
+  [data-orbit] { animation: none; }
+  [data-orbit="red"] { transform: translateX(-42px); }
+  [data-orbit="yellow"] { transform: translateX(-14px); }
+  [data-orbit="green"] { transform: translateX(14px); }
+  [data-orbit="blue"] { transform: translateX(42px); }
+}

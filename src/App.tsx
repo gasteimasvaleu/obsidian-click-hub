@@ -102,6 +102,7 @@ const App = () => {
     const splashShown = sessionStorage.getItem('splashShown');
     return !splashShown;
   });
+  const [showSplash, setShowSplash] = useState(isLoading);
 
   // Initialize RevenueCat after splash
   useEffect(() => {
@@ -120,19 +121,16 @@ const App = () => {
 
   console.log("App rendering, isLoading:", isLoading);
 
-  // Show splash screen first
-  if (isLoading) {
-    return (
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <SplashScreen onComplete={handleSplashComplete} />
-        </TooltipProvider>
-      </QueryClientProvider>
-    );
-  }
-
-  // Show main app after splash
   return (
+    <>
+      {showSplash && <SplashScreen onComplete={handleSplashComplete} onGone={() => setShowSplash(false)} />}
+      {!isLoading && <MainApp />}
+    </>
+  );
+};
+
+/** Mounted just before the splash fades, so nothing plays or loads behind it for long. */
+const MainApp = () => (
     <QueryClientProvider client={queryClient}>
       <ThemePreferencesProvider>
         <AuthProvider>
@@ -209,7 +207,6 @@ const App = () => {
         </AuthProvider>
       </ThemePreferencesProvider>
     </QueryClientProvider>
-  );
-};
+);
 
 export default App;
