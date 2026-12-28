@@ -145,10 +145,13 @@ const correctDir = path.join(javaBase, ...CORRECT_PACKAGE_DIR.split("/"));
 const wrongFile = path.join(wrongDir, "MainActivity.java");
 const correctFile = path.join(correctDir, "MainActivity.java");
 const samePath = wrongFile === correctFile;
+// Written on every sync: change MainActivity.java here too, or the change is lost.
 const mainActivityContent = `package ${CORRECT_PACKAGE};
 
 import android.content.Intent;
+import android.os.Bundle;
 import android.util.Log;
+import androidx.core.content.ContextCompat;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginHandle;
@@ -157,6 +160,13 @@ import ee.forgr.capacitor.social.login.SocialLoginPlugin;
 import ee.forgr.capacitor.social.login.ModifiedMainActivityForSocialLoginPlugin;
 
 public class MainActivity extends BridgeActivity implements ModifiedMainActivityForSocialLoginPlugin {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // Until the page paints itself, show the opening colour instead of white.
+        getBridge().getWebView().setBackgroundColor(ContextCompat.getColor(this, R.color.ic_launcher_background));
+    }
+
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
