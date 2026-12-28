@@ -9,7 +9,7 @@ const getProductId = (): string => {
 };
 
 // App version marker for debugging Live Updates bundles
-export const APP_BUNDLE_VERSION = '2026-10-16-v1';
+export const APP_BUNDLE_VERSION = '2026-12-28-v1';
 
 export const isNativePlatform = (): boolean => {
   try {

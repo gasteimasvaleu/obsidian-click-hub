@@ -1,308 +1,193 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import { ArrowNavButton } from "@/components/plataforma/BackArrowButton";
-import { PageContainer } from "@/components/layout/Page";
-import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { supabase } from "@/integrations/supabase/client";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
+import { GameBar, GameScreen, gameButton } from "@/components/games/GameScreen";
+import { GameEndCard } from "@/components/games/GameEndCard";
+import { GameLoadError } from "@/components/games/GameLoadError";
+import { GameOptions } from "@/components/games/GameOptions";
 import { GlassCard } from "@/components/GlassCard";
-import { GridSkeleton } from "@/components/skeletons/GridSkeleton";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { Icon3D } from "@/components/Icon3D";
-import { toast } from "sonner";
-import { fireCompleteConfetti } from "@/lib/confetti";
-import { useUserProgress } from "@/hooks/useUserProgress";
+import { PageContainer } from "@/components/layout/Page";
+import { GamePlayerSkeleton } from "@/components/skeletons/GamePlayerSkeleton";
+import { BubbleTitleText } from "@/components/ui/bubble-title-text";
+import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
+import { appGame } from "@/games/catalog";
+import { loadImage } from "@/games/core/loadImage";
+import { sfx } from "@/games/core/sfx";
+import { PIECE_OPTIONS } from "@/games/puzzle/pieces";
+import { bibleScenes, withPictures, type PuzzleSceneInfo } from "@/games/puzzle/scenes";
+import { prefersReducedMotion, usePhaserGame } from "@/games/usePhaserGame";
+import { useUserProgress } from "@/hooks/useUserProgress";
+import { supabase } from "@/integrations/supabase/client";
+import { fireCompleteConfetti } from "@/lib/confetti";
 
-interface PuzzleScene {
+/** Points by number of pieces. */
+const POINTS: Record<number, number> = { 9: 15, 16: 25, 25: 40 };
+
+interface PuzzleData {
   title: string;
-  description: string;
-  verse: string;
-  pieces: number;
+  scenes: PuzzleSceneInfo[];
 }
 
-interface PuzzleGame {
-  title: string;
-  scenes: PuzzleScene[];
+async function loadPuzzle(id: string | undefined): Promise<PuzzleData> {
+  const bible = { title: appGame("cenas-da-biblia").title, scenes: bibleScenes() };
+  if (appGame(id)) return bible;
+  const { data, error } = await supabase.from("games").select("title, content_json").eq("id", id).single();
+  if (error) throw error;
+  const { scenes } = data.content_json as unknown as { scenes: { title: string; verse: string }[] };
+  const ready = withPictures(scenes);
+  // A puzzle from the admin area whose pictures are not in the app yet opens the Bible scenes instead.
+  return ready.length ? { title: data.title, scenes: ready } : bible;
 }
 
 export default function PuzzlePlayer() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const isMobile = useIsMobile();
   const { user } = useAuth();
   const { addActivity } = useUserProgress();
-  
-  const [game, setGame] = useState<PuzzleGame | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [currentSceneIndex, setCurrentSceneIndex] = useState(0);
-  const [tiles, setTiles] = useState<number[]>([]);
-  const [correctTiles, setCorrectTiles] = useState<Set<number>>(new Set());
-  const [draggedTile, setDraggedTile] = useState<number | null>(null);
-  const [completed, setCompleted] = useState(false);
+  const [puzzle, setPuzzle] = useState<PuzzleData | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [pieces, setPieces] = useState<number>(PIECE_OPTIONS[0].value);
+  const [current, setCurrent] = useState<number | null>(null);
+  const [finished, setFinished] = useState<Set<number>>(new Set());
 
   useEffect(() => {
-    loadGame();
+    setPuzzle(null);
+    loadPuzzle(id).then(setPuzzle).catch((error) => {
+      console.error("Erro ao carregar jogo:", error);
+      setFailed(true);
+    });
   }, [id]);
 
-  useEffect(() => {
-    if (game && game.scenes[currentSceneIndex]) {
-      initializePuzzle();
-    }
-  }, [currentSceneIndex, game]);
-
-  const loadGame = async () => {
-    try {
-      setLoading(true);
-      const { data, error } = await supabase
-        .from("games")
-        .select("*")
-        .eq("id", id)
-        .single();
-
-      if (error) throw error;
-      if (!data) throw new Error("Jogo não encontrado");
-
-      setGame(data.content_json as unknown as PuzzleGame);
-    } catch (error) {
-      console.error("Erro ao carregar jogo:", error);
-      toast.error("Erro ao carregar o jogo");
-    } finally {
-      setLoading(false);
-    }
+  const open = (index: number) => {
+    sfx.unlock();
+    setCurrent(index);
   };
 
-  const initializePuzzle = () => {
-    if (!game) return;
-    
-    const pieceCount = game.scenes[currentSceneIndex].pieces;
-    const initialTiles = Array.from({ length: pieceCount }, (_, i) => i);
-    setTiles(shuffleArray([...initialTiles]));
-    setCorrectTiles(new Set());
-    setCompleted(false);
-  };
+  if (failed) return <GameLoadError />;
+  if (!puzzle) return <GamePlayerSkeleton />;
 
-  const shuffleArray = (array: number[]) => {
-    const shuffled = [...array];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled;
-  };
-
-  const handleDragStart = (tile: number, index: number) => {
-    setDraggedTile(index);
-  };
-
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-  };
-
-  const handleDrop = (targetIndex: number) => {
-    if (draggedTile === null) return;
-
-    const newTiles = [...tiles];
-    [newTiles[draggedTile], newTiles[targetIndex]] = [newTiles[targetIndex], newTiles[draggedTile]];
-    setTiles(newTiles);
-    setDraggedTile(null);
-
-    checkCompletion(newTiles);
-  };
-
-  const handleTouchStart = (index: number) => {
-    setDraggedTile(index);
-  };
-
-  const handleTouchEnd = (targetIndex: number) => {
-    if (draggedTile === null) return;
-    handleDrop(targetIndex);
-  };
-
-  const checkCompletion = (currentTiles: number[]) => {
-    const newCorrectTiles = new Set<number>();
-    let allCorrect = true;
-
-    currentTiles.forEach((tile, index) => {
-      if (tile === index) {
-        newCorrectTiles.add(index);
-      } else {
-        allCorrect = false;
-      }
-    });
-
-    setCorrectTiles(newCorrectTiles);
-
-    if (allCorrect && currentTiles.length > 0) {
-      setCompleted(true);
-      toast.success("Parabéns! Você completou o quebra-cabeça!");
-      fireCompleteConfetti();
-      
-      // Registrar se é a última cena
-      if (game && user) {
-        const isLastScene = currentSceneIndex === game.scenes.length - 1;
-        
-        if (isLastScene) {
-          const pointsEarned = 60;
-          addActivity(
-            'game_completed',
-            id || '',
-            game.title,
-            pointsEarned
-          );
-        }
-      }
-    }
-  };
-
-  const handleNextScene = () => {
-    if (game && currentSceneIndex < game.scenes.length - 1) {
-      setCurrentSceneIndex(currentSceneIndex + 1);
-    }
-  };
-
-  const handlePrevScene = () => {
-    if (currentSceneIndex > 0) {
-      setCurrentSceneIndex(currentSceneIndex - 1);
-    }
-  };
-
-  if (loading) {
+  if (current !== null) {
+    const scene = puzzle.scenes[current];
+    const next = (current + 1) % puzzle.scenes.length;
     return (
-      <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
-        <FuturisticNavbar />
-        <PageContainer>
-          <div className="max-w-4xl mx-auto space-y-6">
-            <GlassCard className="space-y-4">
-              <Skeleton className="h-8 w-64 bg-muted" />
-              <Skeleton className="h-4 w-full bg-muted" />
-              <Skeleton className="h-4 w-3/4 bg-muted" />
-            </GlassCard>
-            <GlassCard>
-              <GridSkeleton rows={4} cols={4} className="max-w-md mx-auto" />
-            </GlassCard>
-          </div>
-        </PageContainer>
-      </div>
+      <PuzzleBoard
+        key={`${current}-${pieces}`}
+        scene={scene}
+        pieces={pieces}
+        hasNext={next !== current}
+        onNext={() => open(next)}
+        onLeave={() => setCurrent(null)}
+        onDone={() => {
+          setFinished((done) => new Set(done).add(current));
+          fireCompleteConfetti();
+          if (user) addActivity("game_completed", appGame(id) ? null : id, `Quebra-cabeça: ${scene.title}`, POINTS[pieces]);
+        }}
+      />
     );
   }
-
-  if (!game) {
-    return (
-      <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
-        <FuturisticNavbar />
-        <PageContainer>
-          <GlassCard className="max-w-md mx-auto text-center">
-            <p className="text-destructive mb-4">Jogo não encontrado</p>
-            <ArrowNavButton direction="left" label="Voltar aos Jogos" onClick={() => navigate("/games")} />
-          </GlassCard>
-        </PageContainer>
-      </div>
-    );
-  }
-
-  const currentScene = game.scenes[currentSceneIndex];
-  const gridSize = Math.sqrt(currentScene.pieces);
-  const progress = (correctTiles.size / currentScene.pieces) * 100;
-  const tileSize = isMobile ? "w-16 h-16" : "w-20 h-20";
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
+    <div className="min-h-screen bg-background">
       <FuturisticNavbar />
       <PageContainer>
-        <div className="max-w-4xl mx-auto space-y-6">
-          {/* Header */}
-          <GlassCard>
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h1 className="text-xl md:text-2xl font-bold text-primary">{game.title}</h1>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={initializePuzzle}
-                  disabled={completed}
-                >
-                  <Icon3D name="som-aleatorio" className="size-[22px] mr-2" />
-                  Embaralhar
-                </Button>
-              </div>
-              
-              <div className="space-y-2">
-                <h2 className="text-lg font-semibold">{currentScene.title}</h2>
-                <p className="text-muted-foreground">{currentScene.description}</p>
-                <p className="text-sm italic text-primary/80">"{currentScene.verse}"</p>
-              </div>
-
-              <div className="space-y-2">
-                <div className="flex justify-between text-sm">
-                  <span>Progresso</span>
-                  <span>{Math.round(progress)}%</span>
-                </div>
-                <Progress value={progress} />
-              </div>
+        <div className="mx-auto max-w-3xl space-y-5">
+          <div>
+            <div className="glow-card glow-user relative z-[2] rounded-3xl px-4 py-3 text-feature-foreground">
+              <h1 className="bubble-title relative"><BubbleTitleText text={puzzle.title} /></h1>
             </div>
-          </GlassCard>
-
-          {/* Puzzle Grid */}
-          <GlassCard>
-            <div 
-              className="grid gap-2 mx-auto w-fit"
-              style={{ 
-                gridTemplateColumns: `repeat(${gridSize}, minmax(0, 1fr))`
-              }}
-            >
-              {tiles.map((tile, index) => (
-                <div
-                  key={index}
-                  draggable={!completed}
-                  onDragStart={() => handleDragStart(tile, index)}
-                  onDragOver={handleDragOver}
-                  onDrop={() => handleDrop(index)}
-                  onTouchStart={() => handleTouchStart(index)}
-                  onTouchEnd={() => handleTouchEnd(index)}
-                  className={`
-                    ${tileSize}
-                    flex items-center justify-center
-                    rounded-lg border-2 transition-all cursor-move
-                    ${correctTiles.has(index) 
-                      ? 'bg-primary/20 border-primary' 
-                      : 'bg-secondary border-secondary-foreground/20 hover:border-primary/50'
-                    }
-                    ${draggedTile === index ? 'opacity-50' : ''}
-                    ${completed ? 'cursor-default' : ''}
-                  `}
-                >
-                  <span className="text-2xl font-bold">{tile + 1}</span>
-                </div>
-              ))}
-            </div>
-
-            {completed && (
-              <div className="mt-6 text-center">
-                <p className="text-lg font-bold text-primary mb-4">Quebra-cabeça concluído!
-                </p>
-              </div>
-            )}
-          </GlassCard>
-
-          {/* Navigation */}
-          <div className="flex justify-between items-center">
-            <ArrowNavButton direction="left" label="Anterior" onClick={handlePrevScene} disabled={currentSceneIndex === 0} className="flex-1" />
-
-            <span className="text-sm text-muted-foreground">
-              Cena {currentSceneIndex + 1} de {game.scenes.length}
-            </span>
-
-            <ArrowNavButton direction="right" label="Próxima" onClick={handleNextScene} disabled={currentSceneIndex === game.scenes.length - 1} className="flex-1" />
+            <GlassCard className="-mt-4 rounded-t-none pt-7">
+              <p className="mb-3 text-sm text-muted-foreground">Escolha quantas peças e toque na cena que quer montar.</p>
+              <GameOptions label="Quantidade de peças" options={PIECE_OPTIONS} value={pieces} onChange={setPieces} />
+            </GlassCard>
           </div>
 
-          <div className="text-center">
-            <ArrowNavButton direction="left" label="Voltar aos Jogos" onClick={() => navigate("/games")} />
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {puzzle.scenes.map((scene, index) => (
+              <button
+                key={scene.title}
+                type="button"
+                onClick={() => open(index)}
+                className="relative flex flex-col overflow-hidden rounded-3xl bg-card text-left shadow-lg ring-1 ring-border transition-transform active:scale-[0.97]"
+              >
+                <img src={scene.image} alt="" loading="lazy" className="aspect-square w-full object-cover" />
+                <span className="block px-3 pb-3 pt-2">
+                  <span className="block text-sm font-bold leading-tight text-foreground">{scene.title}</span>
+                  <span className="mt-0.5 block text-xs text-muted-foreground">{scene.verse}</span>
+                </span>
+                {finished.has(index) && <Icon3D name="aviso-certo" className="absolute right-2 top-2 size-9 drop-shadow-lg" />}
+              </button>
+            ))}
           </div>
+          <ArrowNavButton direction="left" label="Voltar aos Jogos" onClick={() => navigate("/games")} />
         </div>
       </PageContainer>
     </div>
+  );
+}
+
+interface PuzzleBoardProps {
+  scene: PuzzleSceneInfo;
+  pieces: number;
+  hasNext: boolean;
+  onNext: () => void;
+  onLeave: () => void;
+  onDone: () => void;
+}
+
+function PuzzleBoard({ scene, pieces, hasNext, onNext, onLeave, onDone }: PuzzleBoardProps) {
+  const [placed, setPlaced] = useState(0);
+  const [done, setDone] = useState(false);
+  const finish = () => {
+    setDone(true);
+    onDone();
+  };
+  const finishRef = useRef(finish);
+  finishRef.current = finish;
+
+  const start = useCallback(async (host: HTMLElement) => {
+    const [{ startPuzzle }, image] = await Promise.all([import("@/games/puzzle/PuzzleScene"), loadImage(scene.image)]);
+    return startPuzzle(host, {
+      image,
+      pieces,
+      reducedMotion: prefersReducedMotion(),
+      onProgress: setPlaced,
+      onDone: () => finishRef.current(),
+    });
+  }, [scene.image, pieces]);
+  const { hostRef, handleRef, state } = usePhaserGame(start);
+
+  return (
+    <GameScreen
+      title={scene.title}
+      onBack={onLeave}
+      status={<GameBar value={placed / pieces} label={`${placed}/${pieces}`} />}
+      actions={
+        <button type="button" aria-label="Ver a imagem pronta" className={gameButton} onClick={() => handleRef.current?.peek()}>
+          <Icon3D name="login-ver-senha" loading="eager" className="size-7" />
+        </button>
+      }
+    >
+      <div ref={hostRef} className="relative mb-[env(safe-area-inset-bottom)] min-h-0 flex-1" />
+      {state === "error" && (
+        <GameEndCard title="Ops!" picture={<Icon3D name="aviso-atencao" className="size-20" />} message="O quebra-cabeça não abriu. Tente de novo.">
+          <ArrowNavButton direction="left" label="Voltar às cenas" onClick={onLeave} />
+        </GameEndCard>
+      )}
+      {done && (
+        <GameEndCard
+          title="Você conseguiu!"
+          picture={<img src={scene.image} alt="" className="w-44 rounded-3xl shadow-lg" />}
+          message={scene.lesson || scene.title}
+          verse={scene.verse}
+          points={POINTS[pieces]}
+        >
+          {hasNext && <Button size="lg" className="w-full rounded-2xl text-base font-bold" onClick={onNext}>Próxima cena</Button>}
+          <ArrowNavButton direction="left" label="Voltar às cenas" onClick={onLeave} />
+        </GameEndCard>
+      )}
+    </GameScreen>
   );
 }

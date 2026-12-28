@@ -1,313 +1,108 @@
-import { ArrowNavButton } from "@/components/plataforma/BackArrowButton";
-import { PageContainer } from "@/components/layout/Page";
-import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { supabase } from "@/integrations/supabase/client";
-import { Button } from "@/components/ui/button";
-import { FuturisticNavbar } from "@/components/FuturisticNavbar";
-import { GlassCard } from "@/components/GlassCard";
-import { GridSkeleton } from "@/components/skeletons/GridSkeleton";
-import { Skeleton } from "@/components/ui/skeleton";
+import { useMemo, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { GameEndCard } from "@/components/games/GameEndCard";
+import { GameLoadError } from "@/components/games/GameLoadError";
+import { GameOptions } from "@/components/games/GameOptions";
+import { GameBar, GameScreen } from "@/components/games/GameScreen";
+import { MemoryBoard } from "@/components/games/MemoryBoard";
 import { Icon3D } from "@/components/Icon3D";
-import { fireCompleteConfetti } from "@/lib/confetti";
-import { useUserProgress } from "@/hooks/useUserProgress";
+import { ArrowNavButton } from "@/components/plataforma/BackArrowButton";
+import { GamePlayerSkeleton } from "@/components/skeletons/GamePlayerSkeleton";
+import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
+import { appGame } from "@/games/catalog";
+import { sfx } from "@/games/core/sfx";
+import { lessonFor, shortTitle } from "@/games/lessons";
+import { deal, memoryPoints, PAIR_OPTIONS, pairsFromAdmin, saintPairs, type MemoryPair } from "@/games/memory/memory";
+import { useGameContent } from "@/games/useGameContent";
+import { useUserProgress } from "@/hooks/useUserProgress";
+import { fireCompleteConfetti } from "@/lib/confetti";
 
-interface MemoryPair {
-  card1: string;
-  card2: string;
-  category: string;
-}
-
-interface MemoryContent {
-  pairs: MemoryPair[];
-}
-
-interface Game {
-  id: string;
-  title: string;
-  description: string;
-  difficulty: string;
-  content_json: MemoryContent;
-}
-
-interface Card {
-  id: number;
-  content: string;
-  pairId: number;
-  isFlipped: boolean;
-  isMatched: boolean;
-}
+const SAINTS_LESSON = { message: "Os santos são amigos de Jesus e nossos amigos também!", verse: "“Sede santos, porque eu sou santo.” (1 Pedro 1,16)" };
 
 export default function MemoryPlayer() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
   const { addActivity } = useUserProgress();
-  const [game, setGame] = useState<Game | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [cards, setCards] = useState<Card[]>([]);
-  const [flippedCards, setFlippedCards] = useState<number[]>([]);
-  const [moves, setMoves] = useState(0);
-  const [matchedPairs, setMatchedPairs] = useState(0);
-  const [gameFinished, setGameFinished] = useState(false);
-  const [canFlip, setCanFlip] = useState(true);
+  const local = appGame(id);
+  const { game, failed } = useGameContent<{ pairs: { card1: string; card2: string }[] }>(local ? null : id);
+  const title = local?.title ?? game?.title ?? "";
+  const deck = useMemo(() => (local ? saintPairs() : pairsFromAdmin(game?.content.pairs ?? [])), [local, game]);
 
-  useEffect(() => {
-    loadGame();
-  }, [id]);
+  const [size, setSize] = useState<number>(PAIR_OPTIONS[0].value);
+  const [phase, setPhase] = useState<"intro" | "playing" | "end">("intro");
+  const [round, setRound] = useState<{ number: number } & ReturnType<typeof deal>>({ number: 0, pairs: [], cards: [] });
+  const [found, setFound] = useState(0);
+  const [last, setLast] = useState<MemoryPair | null>(null);
+  const [attempts, setAttempts] = useState(0);
 
-  const loadGame = async () => {
-    try {
-      setLoading(true);
-      const { data, error } = await supabase
-        .from("games")
-        .select("*")
-        .eq("id", id)
-        .single();
-
-      if (error) throw error;
-      if (!data) throw new Error("Jogo não encontrado");
-
-      setGame(data as unknown as Game);
-      initializeCards(data as unknown as Game);
-    } catch (error) {
-      console.error("Erro ao carregar jogo:", error);
-    } finally {
-      setLoading(false);
-    }
+  const leave = () => navigate("/games");
+  const play = () => {
+    sfx.unlock();
+    setRound({ number: round.number + 1, ...deal(deck, size) });
+    setFound(0);
+    setLast(null);
+    setPhase("playing");
+  };
+  const finish = (total: number) => {
+    setAttempts(total);
+    setPhase("end");
+    fireCompleteConfetti();
+    if (user) addActivity("game_completed", local ? null : id, title, memoryPoints(round.pairs.length, total));
   };
 
-  const initializeCards = (gameData: Game) => {
-    const pairs = gameData.content_json.pairs;
-    const cardsList: Card[] = [];
-    
-    pairs.forEach((pair, index) => {
-      cardsList.push({
-        id: index * 2,
-        content: pair.card1,
-        pairId: index,
-        isFlipped: false,
-        isMatched: false,
-      });
-      cardsList.push({
-        id: index * 2 + 1,
-        content: pair.card2,
-        pairId: index,
-        isFlipped: false,
-        isMatched: false,
-      });
-    });
+  if (failed) return <GameLoadError />;
+  if (!local && !game) return <GamePlayerSkeleton />;
 
-    // Embaralhar as cartas
-    const shuffled = cardsList.sort(() => Math.random() - 0.5);
-    setCards(shuffled);
-  };
-
-  const handleCardClick = (cardId: number) => {
-    if (!canFlip) return;
-    if (flippedCards.includes(cardId)) return;
-    if (cards.find(c => c.id === cardId)?.isMatched) return;
-    if (flippedCards.length >= 2) return;
-
-    const newFlippedCards = [...flippedCards, cardId];
-    setFlippedCards(newFlippedCards);
-
-    if (newFlippedCards.length === 2) {
-      setMoves(moves + 1);
-      checkMatch(newFlippedCards);
-    }
-  };
-
-  const checkMatch = (flippedIds: number[]) => {
-    setCanFlip(false);
-    const [id1, id2] = flippedIds;
-    const card1 = cards.find(c => c.id === id1);
-    const card2 = cards.find(c => c.id === id2);
-
-    if (card1 && card2 && card1.pairId === card2.pairId) {
-      // Match!
-      setTimeout(() => {
-        setCards(prev =>
-          prev.map(card =>
-            card.id === id1 || card.id === id2
-              ? { ...card, isMatched: true }
-              : card
-          )
-        );
-        const newMatchedPairs = matchedPairs + 1;
-        setMatchedPairs(newMatchedPairs);
-        setFlippedCards([]);
-        setCanFlip(true);
-
-        // Verificar se jogo completou
-        if (game && newMatchedPairs === game.content_json.pairs.length) {
-          setGameFinished(true);
-          fireCompleteConfetti();
-          
-          if (user) {
-            const pointsEarned = calculateMemoryPoints(moves + 1, game.content_json.pairs.length);
-            addActivity(
-              'game_completed',
-              game.id,
-              game.title,
-              pointsEarned
-            );
-          }
-        }
-      }, 600);
-    } else {
-      // No match
-        setTimeout(() => {
-          setFlippedCards([]);
-          setCanFlip(true);
-        }, 3000);
-    }
-  };
-
-  const handleReplay = () => {
-    if (game) {
-      initializeCards(game);
-      setFlippedCards([]);
-      setMoves(0);
-      setMatchedPairs(0);
-      setGameFinished(false);
-      setCanFlip(true);
-    }
-  };
-
-  const calculateMemoryPoints = (moves: number, totalPairs: number): number => {
-    const perfectMoves = totalPairs;
-    let points = 40;
-    
-    // Bônus por eficiência
-    if (moves <= perfectMoves) return points + 40; // Perfeito!
-    if (moves <= perfectMoves * 1.5) return points + 20;
-    if (moves <= perfectMoves * 2) return points + 10;
-    
-    return points;
-  };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
-        <FuturisticNavbar />
-        <PageContainer>
-          <GlassCard className="max-w-4xl mx-auto space-y-4">
-            <Skeleton className="h-8 w-64 bg-muted" />
-            <GridSkeleton rows={4} cols={6} className="max-w-2xl mx-auto" />
-          </GlassCard>
-        </PageContainer>
-      </div>
-    );
-  }
-
-  if (!game) {
-    return (
-      <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
-        <FuturisticNavbar />
-        <PageContainer>
-          <GlassCard>
-            <p className="text-destructive text-center">Jogo não encontrado</p>
-            <ArrowNavButton direction="left" label="Voltar aos Jogos" onClick={() => navigate("/games")} />
-          </GlassCard>
-        </PageContainer>
-      </div>
-    );
-  }
-
-  if (gameFinished) {
-    const rating = moves <= game.content_json.pairs.length * 1.5 ? "Excelente!" : 
-                   moves <= game.content_json.pairs.length * 2 ? "Muito Bom!" : "Bom!";
-
-    return (
-      <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
-        <FuturisticNavbar />
-        <PageContainer>
-          <GlassCard className="max-w-2xl mx-auto text-center">
-            <h2 className="text-2xl font-bold text-primary mb-4">Parabéns!</h2>
-            <p className="text-base mb-6">Você completou o jogo da memória!</p>
-            
-            <div className="space-y-4 mb-8">
-              <div className="glass rounded-lg p-4">
-                <p className="text-lg">
-                  <span className="text-muted-foreground">Tentativas:</span>{" "}
-                  <span className="font-bold text-primary">{moves}</span>
-                </p>
-              </div>
-              <div className="glass rounded-lg p-4">
-                <p className="text-lg">
-                  <span className="text-muted-foreground">Pares encontrados:</span>{" "}
-                  <span className="font-bold text-primary">{matchedPairs}/{game.content_json.pairs.length}</span>
-                </p>
-              </div>
-              <div className="glass rounded-lg p-4">
-                <p className="text-2xl font-bold text-primary">{rating}</p>
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button onClick={handleReplay} className="gap-2">
-                <Icon3D name="acao-recomecar" className="size-[26px]" />
-                Jogar Novamente
-              </Button>
-              <ArrowNavButton direction="left" label="Voltar aos Jogos" onClick={() => navigate("/games")} />
-            </div>
-          </GlassCard>
-        </PageContainer>
-      </div>
-    );
-  }
+  const total = round.pairs.length;
+  const lesson = local ? SAINTS_LESSON : lessonFor(title);
+  const options = <GameOptions label="Quantidade de pares" options={PAIR_OPTIONS.filter((option) => option.value <= deck.length)} value={size} onChange={setSize} />;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
-      <FuturisticNavbar />
-      <PageContainer>
-        <GlassCard className="max-w-4xl mx-auto">
-          <div className="mb-6">
-            <h1 className="text-xl md:text-2xl font-bold text-primary mb-2">{game.title}</h1>
-            <div className="flex justify-between items-center text-sm text-muted-foreground">
-              <span>Tentativas: {moves}</span>
-              <span>Pares: {matchedPairs}/{game.content_json.pairs.length}</span>
-            </div>
+    <GameScreen title={shortTitle(title)} onBack={leave} status={phase !== "intro" && <GameBar value={found / total} label={`${found}/${total}`} />}>
+      {phase !== "intro" && (
+        <>
+          <MemoryBoard
+            key={round.number}
+            pairs={round.pairs}
+            cards={round.cards}
+            onMatch={(pair, count) => { setLast(pair); setFound(count); }}
+            onDone={finish}
+          />
+          <div aria-live="polite" className="mx-3 mb-[calc(env(safe-area-inset-bottom)+0.75rem)] mt-2 flex h-[100px] shrink-0 items-center justify-center">
+            {last ? (
+              <div key={last.name} className="flex max-h-full w-full max-w-xl animate-scale-in items-center gap-2.5 overflow-hidden rounded-3xl bg-white/90 p-2.5 pr-4 shadow-lg ring-1 ring-white">
+                {last.image ? <img src={last.image} alt="" className="size-14 shrink-0 rounded-2xl bg-primary/5 object-contain" /> : <Icon3D name="aviso-certo" loading="eager" className="size-11" />}
+                <p className="min-w-0 text-[13px] leading-[1.3] text-foreground md:text-base md:leading-snug"><strong className="block text-sm text-primary md:text-base">{last.name}</strong><span className="line-clamp-4">{last.text}</span></p>
+              </div>
+            ) : (
+              <p className="text-sm font-bold text-primary">Toque nas cartas e ache os pares!</p>
+            )}
           </div>
+        </>
+      )}
 
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
-            {cards.map((card) => {
-              const isFlipped = flippedCards.includes(card.id) || card.isMatched;
-              
-              return (
-                <button
-                  key={card.id}
-                  onClick={() => handleCardClick(card.id)}
-                  disabled={!canFlip || isFlipped}
-                  className={`
-                    aspect-square rounded-lg p-2 text-sm font-medium
-                    transition-all duration-300 transform
-                    ${isFlipped ? 'bg-primary text-primary-foreground scale-105' : 'glass hover:scale-105'}
-                    ${card.isMatched ? 'opacity-60' : ''}
-                    disabled:cursor-not-allowed
-                  `}
-                >
-                  {isFlipped ? (
-                    <span className="flex items-center justify-center h-full text-xs md:text-sm break-words">
-                      {card.content}
-                    </span>
-                  ) : (
-                    <span className="flex items-center justify-center h-full text-2xl">
-                      ?
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-6 flex justify-center">
-            <ArrowNavButton direction="left" label="Voltar aos Jogos" onClick={() => navigate("/games")} />
-          </div>
-        </GlassCard>
-      </PageContainer>
-    </div>
+      {phase === "intro" && (
+        <GameEndCard title={title} picture={<Icon3D name="jogo-memoria" loading="eager" className="size-24" />} message="Vire duas cartas de cada vez e ache os pares iguais.">
+          {options}
+          <Button size="lg" className="w-full rounded-2xl text-base font-bold" onClick={play}>Começar</Button>
+        </GameEndCard>
+      )}
+      {phase === "end" && (
+        <GameEndCard
+          title="Você conseguiu!"
+          picture={<Icon3D name="perfil-trofeu" loading="eager" className="size-20" />}
+          message={lesson.message}
+          verse={lesson.verse}
+          points={memoryPoints(total, attempts)}
+        >
+          <p className="text-sm text-muted-foreground">{total} pares em {attempts} tentativas</p>
+          {options}
+          <Button size="lg" className="w-full rounded-2xl text-base font-bold" onClick={play}>Jogar de novo</Button>
+          <ArrowNavButton direction="left" label="Voltar aos Jogos" onClick={leave} />
+        </GameEndCard>
+      )}
+    </GameScreen>
   );
 }

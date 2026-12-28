@@ -1,6 +1,6 @@
 import { ArrowNavButton } from "@/components/plataforma/BackArrowButton";
 import { PageContainer } from "@/components/layout/Page";
-import { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
@@ -11,6 +11,9 @@ import QuizPlayer from "./QuizPlayer";
 import MemoryPlayer from "./MemoryPlayer";
 import WordSearchPlayer from "./WordSearchPlayer";
 import PuzzlePlayer from "./PuzzlePlayer";
+import { appGame } from "@/games/catalog";
+
+const AdventurePlayer = lazy(() => import("./AdventurePlayer"));
 
 export default function GamePlayer() {
   const { id } = useParams();
@@ -24,6 +27,12 @@ export default function GamePlayer() {
   }, [id]);
 
   const loadGameType = async () => {
+    const local = appGame(id);
+    if (local) {
+      setGameType(local.type);
+      setLoading(false);
+      return;
+    }
     try {
       setLoading(true);
       const { data, error } = await supabase
@@ -72,6 +81,8 @@ export default function GamePlayer() {
       return <WordSearchPlayer />;
     case "puzzle":
       return <PuzzlePlayer />;
+    case "adventure":
+      return <Suspense fallback={<GamePlayerSkeleton />}><AdventurePlayer key={id} /></Suspense>;
     default:
       return (
         <div className="min-h-screen bg-gradient-to-b from-background to-background/80">

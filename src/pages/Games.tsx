@@ -20,30 +20,22 @@ import quizImg from "@/assets/icons-3d/jogo-quiz.webp";
 import memoryImg from "@/assets/icons-3d/jogo-memoria.webp";
 import wordsearchImg from "@/assets/icons-3d/jogo-caca-palavras.webp";
 import puzzleImg from "@/assets/icons-3d/jogo-quebra-cabeca.webp";
+import { ADVENTURES } from "@/games/adventures";
+import { APP_GAMES, type GameSummary } from "@/games/catalog";
+import { gamePicture } from "@/games/core/art";
 import gamesTopoVideo from "@/assets/games/games-topo.mp4.asset.json";
 
 const TYPE_IMAGES: Record<string, string> = { quiz: quizImg, memory: memoryImg, wordsearch: wordsearchImg, puzzle: puzzleImg };
-const TYPE_LABELS: Record<string, string> = { quiz: "Quiz", memory: "Memória", wordsearch: "Caça-palavras", puzzle: "Quebra-cabeça" };
+const TYPE_LABELS: Record<string, string> = { quiz: "Quiz", memory: "Memória", wordsearch: "Caça-palavras", puzzle: "Quebra-cabeça", adventure: "Aventura" };
 const DIFF_STYLES: Record<string, string> = {
   "Fácil": "bg-success/10 text-success",
   "Médio": "bg-warning/10 text-warning",
   "Difícil": "bg-destructive/10 text-destructive",
 };
 
-interface Game {
-  id: string;
-  title: string;
-  description: string;
-  type: string;
-  difficulty: string;
-  available: boolean;
-  icon_name: string;
-  color: string;
-}
-
 const Games = () => {
   const navigate = useNavigate();
-  const [games, setGames] = useState<Game[]>([]);
+  const [games, setGames] = useState<GameSummary[]>(APP_GAMES);
   const [loading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [selectedType, setSelectedType] = useState<string>("all");
@@ -64,7 +56,7 @@ const Games = () => {
       toast.error('Erro ao carregar jogos');
       console.error(error);
     } else {
-      setGames(data || []);
+      setGames([...APP_GAMES, ...(data ?? [])]);
     }
     setLoading(false);
   };
@@ -81,6 +73,7 @@ const Games = () => {
     { value: "memory", label: "Memória", icon: "jogo-memoria" },
     { value: "wordsearch", label: "Caça-palavras", icon: "jogo-caca-palavras" },
     { value: "puzzle", label: "Quebra-cabeça", icon: "jogo-quebra-cabeca" },
+    { value: "adventure", label: "Aventura", icon: "aviso-escudo" },
   ];
 
   const difficulties = [
@@ -221,7 +214,7 @@ const Games = () => {
             )
           ) : (
             filteredGames.map((game) => {
-              const img = TYPE_IMAGES[game.type];
+              const img = game.type === "adventure" ? gamePicture(ADVENTURES[game.id].picture) : TYPE_IMAGES[game.type];
               const isOpen = !!expanded[game.id];
               const play = () => navigate(`/games/${game.id}/play`);
               return (
