@@ -92,14 +92,11 @@ export function NavBar({ items, className }: NavBarProps) {
                   aria-haspopup="dialog"
                   aria-expanded={moreOpen}
                   onClick={() => { setMoreOpen(true); vibrate() }}
-                  className={cn(
-                    "relative isolate flex h-full min-w-0 flex-col items-center justify-center gap-1 transition-colors",
-                    active ? "text-progress-strong" : "text-muted-foreground hover:text-foreground",
-                  )}
+                  className="relative isolate flex h-full min-w-0 items-center justify-center"
                 >
                   {active && <ActiveDrop />}
-                  <Icon3D name={item.icon} loading="eager" className={cn("-my-0.5 size-8 transition-transform", active && "scale-110")} />
-                  <span className="text-[11px] font-semibold leading-none">{label}</span>
+                  <Icon3D name={item.icon} loading="eager" className={cn("size-11 transition-transform", active && "scale-105")} />
+                  <span className="sr-only">{label}</span>
                 </button>
               )
             }
@@ -113,25 +110,17 @@ export function NavBar({ items, className }: NavBarProps) {
                   to={item.url}
                   aria-current={active ? "page" : undefined}
                   onClick={vibrate}
-                  className="relative isolate flex h-full flex-col items-center justify-center gap-1"
+                  className="relative isolate flex h-full items-center justify-center"
                 >
-                  {active && <ActiveDrop />}
                   <span
                     className={cn(
-                      "-mt-7 grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_10px_24px_-10px_hsl(var(--primary)/0.8)] ring-4 ring-white/90 transition-transform active:scale-95",
-                      active && "ring-progress/70",
+                      "-mt-6 grid size-16 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_10px_24px_-10px_hsl(var(--primary)/0.8)] ring-4 ring-white/90 transition-transform active:scale-95",
+                      active && "ring-progress",
                     )}
                   >
-                    <Icon3D name={item.icon} loading="eager" className="size-10" />
+                    <Icon3D name={item.icon} loading="eager" className="size-12" />
                   </span>
-                  <span
-                    className={cn(
-                      "text-[11px] font-semibold leading-none",
-                      active ? "text-progress-strong" : "text-muted-foreground",
-                    )}
-                  >
-                    {label}
-                  </span>
+                  <span className="sr-only">{label}</span>
                 </Link>
               )
             }
@@ -142,14 +131,11 @@ export function NavBar({ items, className }: NavBarProps) {
                 to={item.url}
                 aria-current={active ? "page" : undefined}
                 onClick={vibrate}
-                className={cn(
-                  "relative isolate flex h-full min-w-0 flex-col items-center justify-center gap-1 transition-colors",
-                  active ? "text-progress-strong" : "text-muted-foreground hover:text-foreground",
-                )}
+                className="relative isolate flex h-full min-w-0 items-center justify-center"
               >
                 {active && <ActiveDrop />}
-                <Icon3D name={item.icon} loading="eager" className={cn("-my-0.5 size-8 transition-transform", active && "scale-110")} />
-                <span className="max-w-[72px] truncate text-[11px] font-semibold leading-none">{label}</span>
+                <Icon3D name={item.icon} loading="eager" className={cn("size-11 transition-transform", active && "scale-105")} />
+                <span className="sr-only">{label}</span>
               </Link>
             )
           })}
