@@ -17,6 +17,25 @@ export function moverItem<T>(lista: T[], de: number, para: number): T[] {
   return nova;
 }
 
+/**
+ * Arrastar numa lista que mostra vários grupos juntos (ex.: módulos de todos os cursos).
+ * Devolve só os itens do grupo do item arrastado, já na nova ordem, ou `null` quando
+ * ele foi solto em cima de um item de outro grupo.
+ */
+export function moverNoGrupo<T>(
+  lista: T[],
+  de: number,
+  para: number,
+  grupoDe: (item: T) => string,
+): T[] | null {
+  const origem = lista[de];
+  const destino = lista[para];
+  if (!origem || !destino) return null;
+  const grupo = grupoDe(origem);
+  if (grupoDe(destino) !== grupo) return null;
+  return moverItem(lista, de, para).filter((item) => grupoDe(item) === grupo);
+}
+
 /** Renumera a lista de 1 a n, na ordem em que está, e devolve só quem mudou de posição. */
 export function posicoesAlteradas(lista: ItemOrdenado[]): ItemOrdenado[] {
   return lista

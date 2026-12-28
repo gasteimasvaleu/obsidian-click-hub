@@ -33,6 +33,7 @@ import { Plus, Pencil, Trash2, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { SortableList, SortableTableRow } from "@/components/admin/SortableRows";
 import { proximaPosicaoNoBanco, useReordenar } from "@/hooks/useOrdemAdmin";
+import { ordenarPorGrupo } from "@/lib/admin/filtro";
 
 interface Course {
   id: string;
@@ -83,7 +84,7 @@ export default function ModulesManager() {
     },
   });
 
-  const { data: modules, isLoading } = useQuery({
+  const { data: modulesData, isLoading } = useQuery({
     queryKey: ["admin-modules", selectedCourseFilter],
     queryFn: async () => {
       let query = supabase
@@ -101,7 +102,17 @@ export default function ModulesManager() {
     },
   });
 
-  const reordenar = useReordenar("course_modules", ["admin-modules", selectedCourseFilter], ["admin-modules", "admin-modules-select"]);
+  // Sempre agrupado por curso (na ordem dos cursos) e, dentro dele, pela posição do módulo.
+  const modules = modulesData
+    ? ordenarPorGrupo(modulesData, (courses ?? []).map((course) => course.id), (module) => module.course_id)
+    : modulesData;
+
+  const reordenar = useReordenar<CourseModule>(
+    "course_modules",
+    ["admin-modules", selectedCourseFilter],
+    ["admin-modules", "admin-modules-select"],
+    (module) => module.course_id,
+  );
 
   const createMutation = useMutation({
     mutationFn: async (data: ModuleFormData) => {
@@ -247,15 +258,9 @@ export default function ModulesManager() {
           </div>
         ) : (
           <div className="border rounded-lg">
-            {selectedCourseFilter === "all" && (
-              <p className="border-b px-4 py-2 text-sm text-muted-foreground">
-                Escolha um curso no filtro para arrastar e organizar os módulos.
-              </p>
-            )}
             <SortableList
               ids={modules.map((item) => item.id)}
               onReorder={(de, para) => reordenar(modules, de, para)}
-              disabled={selectedCourseFilter === "all"}
             >
             <Table>
               <TableHeader>

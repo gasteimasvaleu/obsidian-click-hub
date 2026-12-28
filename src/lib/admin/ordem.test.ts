@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { moverItem, posicoesAlteradas, proximaPosicao } from "./ordem";
+import { moverItem, moverNoGrupo, posicoesAlteradas, proximaPosicao } from "./ordem";
 
 describe("ordem das publicações no painel", () => {
   it("uma nova publicação entra por último, mesmo com posições puladas", () => {
@@ -35,5 +35,39 @@ describe("ordem das publicações no painel", () => {
         { id: "b", display_order: 2 },
       ]),
     ).toEqual([]);
+  });
+
+  describe("lista com módulos de vários cursos", () => {
+    const lista = [
+      { id: "genesis", curso: "falada", display_order: 1 },
+      { id: "exodo", curso: "falada", display_order: 2 },
+      { id: "levitico", curso: "falada", display_order: 3 },
+      { id: "intro", curso: "catequese", display_order: 1 },
+      { id: "credo", curso: "catequese", display_order: 2 },
+    ];
+    const cursoDe = (item: (typeof lista)[number]) => item.curso;
+
+    it("arrastar dentro do curso renumera só os módulos desse curso", () => {
+      const grupo = moverNoGrupo(lista, 2, 0, cursoDe);
+      expect(grupo?.map((item) => item.id)).toEqual(["levitico", "genesis", "exodo"]);
+      expect(posicoesAlteradas(grupo ?? [])).toEqual([
+        { id: "levitico", display_order: 1 },
+        { id: "genesis", display_order: 2 },
+        { id: "exodo", display_order: 3 },
+      ]);
+    });
+
+    it("o segundo curso continua numerado a partir de 1", () => {
+      const grupo = moverNoGrupo(lista, 4, 3, cursoDe);
+      expect(posicoesAlteradas(grupo ?? [])).toEqual([
+        { id: "credo", display_order: 1 },
+        { id: "intro", display_order: 2 },
+      ]);
+    });
+
+    it("soltar em cima de um módulo de outro curso não muda nada", () => {
+      expect(moverNoGrupo(lista, 1, 4, cursoDe)).toBeNull();
+      expect(moverNoGrupo(lista, 1, 9, cursoDe)).toBeNull();
+    });
   });
 });

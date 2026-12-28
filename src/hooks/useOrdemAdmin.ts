@@ -1,7 +1,7 @@
 import { useQueryClient, type QueryKey } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { moverItem, posicoesAlteradas, proximaPosicao, type ItemOrdenado } from "@/lib/admin/ordem";
+import { moverItem, moverNoGrupo, posicoesAlteradas, proximaPosicao, type ItemOrdenado } from "@/lib/admin/ordem";
 
 type TabelaOrdenada = "courses" | "course_modules" | "module_lessons" | "lesson_materials";
 
@@ -25,24 +25,41 @@ export async function proximaPosicaoNoBanco(
 /**
  * Salva a nova ordem depois de arrastar: mostra na hora, grava só as linhas que mudaram
  * e volta ao que era se a gravação falhar.
+ * Com `grupoDe`, a lista pode mostrar vários grupos juntos: o item só muda de lugar dentro
+ * do seu grupo, e só esse grupo é renumerado.
  */
 export function useReordenar<T extends ItemOrdenado>(
   tabela: TabelaOrdenada,
   chaveDaLista: QueryKey,
   chavesParaAtualizar: string[],
+  grupoDe?: (item: T) => string,
 ) {
   const queryClient = useQueryClient();
 
   return async (itens: T[], de: number, para: number) => {
-    const nova = moverItem(itens, de, para);
+    const nova = grupoDe ? moverNoGrupo(itens, de, para, grupoDe) : moverItem(itens, de, para);
+    if (!nova) {
+      toast.info("Arraste dentro do mesmo curso.");
+      return;
+    }
     const mudancas = posicoesAlteradas(nova);
     if (mudancas.length === 0) return;
 
     const anterior = queryClient.getQueryData(chaveDaLista);
-    queryClient.setQueryData(
-      chaveDaLista,
-      nova.map((item, indice) => ({ ...item, display_order: indice + 1 })),
-    );
+    if (grupoDe) {
+      // A tela ordena por grupo e posição: basta trocar a posição de quem mudou.
+      const novaPosicao = new Map(mudancas.map((m) => [m.id, m.display_order]));
+      queryClient.setQueryData(chaveDaLista, (atual: T[] | undefined) =>
+        atual?.map((item) =>
+          novaPosicao.has(item.id) ? { ...item, display_order: novaPosicao.get(item.id) } : item,
+        ),
+      );
+    } else {
+      queryClient.setQueryData(
+        chaveDaLista,
+        nova.map((item, indice) => ({ ...item, display_order: indice + 1 })),
+      );
+    }
 
     const resultados = await Promise.all(
       mudancas.map((m) =>
