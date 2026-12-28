@@ -22,8 +22,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { MediaUploader } from "@/components/plataforma/MediaUploader";
-import { Plus, Pencil, Trash2, GripVertical, Eye, EyeOff } from "lucide-react";
+import { Plus, Pencil, Trash2, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
+import { SortableList, SortableTableRow } from "@/components/admin/SortableRows";
+import { proximaPosicaoNoBanco, useReordenar } from "@/hooks/useOrdemAdmin";
 
 interface Course {
   id: string;
@@ -76,9 +78,14 @@ export default function CoursesManager() {
     },
   });
 
+  const reordenar = useReordenar("courses", ["admin-courses"], ["admin-courses"]);
+
   const createMutation = useMutation({
     mutationFn: async (data: CourseFormData) => {
-      const { error } = await supabase.from("courses").insert([data]);
+      const display_order = await proximaPosicaoNoBanco("courses");
+      const { error } = await supabase
+        .from("courses")
+        .insert([{ ...data, display_order }]);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -196,10 +203,14 @@ export default function CoursesManager() {
           </div>
         ) : (
           <div className="border rounded-lg">
+            <SortableList
+              ids={courses.map((item) => item.id)}
+              onReorder={(de, para) => reordenar(courses, de, para)}
+            >
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-12">#</TableHead>
+                  <TableHead className="w-12" />
                   <TableHead>Título</TableHead>
                   <TableHead>Descrição</TableHead>
                   <TableHead className="w-24">Status</TableHead>
@@ -208,10 +219,7 @@ export default function CoursesManager() {
               </TableHeader>
               <TableBody>
                 {courses.map((course) => (
-                  <TableRow key={course.id}>
-                    <TableCell>
-                      <GripVertical className="h-4 w-4 text-muted-foreground" />
-                    </TableCell>
+                  <SortableTableRow key={course.id} id={course.id}>
                     <TableCell className="font-medium">{course.title}</TableCell>
                     <TableCell className="max-w-xs truncate">
                       {course.description}
@@ -251,10 +259,11 @@ export default function CoursesManager() {
                         </Button>
                       </div>
                     </TableCell>
-                  </TableRow>
+                  </SortableTableRow>
                 ))}
               </TableBody>
             </Table>
+            </SortableList>
           </div>
         )}
 

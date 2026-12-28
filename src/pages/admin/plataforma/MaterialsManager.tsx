@@ -29,6 +29,8 @@ import {
 import { MediaUploader } from "@/components/plataforma/MediaUploader";
 import { Plus, Trash2, FileText, Download } from "lucide-react";
 import { toast } from "sonner";
+import { SortableList, SortableTableRow } from "@/components/admin/SortableRows";
+import { proximaPosicaoNoBanco, useReordenar } from "@/hooks/useOrdemAdmin";
 
 interface Course {
   id: string;
@@ -142,9 +144,14 @@ export default function MaterialsManager() {
     },
   });
 
+  const reordenar = useReordenar("lesson_materials", ["admin-materials", selectedLesson], ["admin-materials"]);
+
   const createMutation = useMutation({
     mutationFn: async (data: MaterialFormData) => {
-      const { error } = await supabase.from("lesson_materials").insert([data]);
+      const display_order = await proximaPosicaoNoBanco("lesson_materials", { coluna: "lesson_id", id: data.lesson_id });
+      const { error } = await supabase
+        .from("lesson_materials")
+        .insert([{ ...data, display_order }]);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -300,9 +307,20 @@ export default function MaterialsManager() {
           </div>
         ) : (
           <div className="border rounded-lg">
+            {selectedLesson === "all" && (
+              <p className="border-b px-4 py-2 text-sm text-muted-foreground">
+                Escolha uma aula no filtro para arrastar e organizar os materiais.
+              </p>
+            )}
+            <SortableList
+              ids={materials.map((item) => item.id)}
+              onReorder={(de, para) => reordenar(materials, de, para)}
+              disabled={selectedLesson === "all"}
+            >
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-12" />
                   <TableHead>Aula</TableHead>
                   <TableHead>Título</TableHead>
                   <TableHead className="w-24">Tipo</TableHead>
@@ -312,7 +330,7 @@ export default function MaterialsManager() {
               </TableHeader>
               <TableBody>
                 {materials.map((material) => (
-                  <TableRow key={material.id}>
+                  <SortableTableRow key={material.id} id={material.id}>
                     <TableCell className="text-muted-foreground">
                       {getLessonName(material.lesson_id)}
                     </TableCell>
@@ -346,10 +364,11 @@ export default function MaterialsManager() {
                         </Button>
                       </div>
                     </TableCell>
-                  </TableRow>
+                  </SortableTableRow>
                 ))}
               </TableBody>
             </Table>
+            </SortableList>
           </div>
         )}
 

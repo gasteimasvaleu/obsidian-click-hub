@@ -33,6 +33,8 @@ import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { MediaUploader } from "@/components/plataforma/MediaUploader";
 import { Plus, Pencil, Trash2, Eye, EyeOff, Clock, Check } from "lucide-react";
 import { toast } from "sonner";
+import { SortableList, SortableTableRow } from "@/components/admin/SortableRows";
+import { proximaPosicaoNoBanco, useReordenar } from "@/hooks/useOrdemAdmin";
 
 // Helper functions for video URL parsing
 const extractVideoId = (url: string): { type: "youtube" | "vimeo"; id: string } | null => {
@@ -165,9 +167,14 @@ export default function LessonsManager() {
     },
   });
 
+  const reordenar = useReordenar("module_lessons", ["admin-lessons", selectedModule], ["admin-lessons", "admin-lessons-select"]);
+
   const createMutation = useMutation({
     mutationFn: async (data: LessonFormData) => {
-      const { error } = await supabase.from("module_lessons").insert([data]);
+      const display_order = await proximaPosicaoNoBanco("module_lessons", { coluna: "module_id", id: data.module_id });
+      const { error } = await supabase
+        .from("module_lessons")
+        .insert([{ ...data, display_order }]);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -332,9 +339,20 @@ export default function LessonsManager() {
           </div>
         ) : (
           <div className="border rounded-lg">
+            {selectedModule === "all" && (
+              <p className="border-b px-4 py-2 text-sm text-muted-foreground">
+                Escolha um módulo no filtro para arrastar e organizar as aulas.
+              </p>
+            )}
+            <SortableList
+              ids={lessons.map((item) => item.id)}
+              onReorder={(de, para) => reordenar(lessons, de, para)}
+              disabled={selectedModule === "all"}
+            >
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-12" />
                   <TableHead>Módulo</TableHead>
                   <TableHead>Título</TableHead>
                   <TableHead className="w-24">Duração</TableHead>
@@ -344,7 +362,7 @@ export default function LessonsManager() {
               </TableHeader>
               <TableBody>
                 {lessons.map((lesson) => (
-                  <TableRow key={lesson.id}>
+                  <SortableTableRow key={lesson.id} id={lesson.id}>
                     <TableCell className="text-muted-foreground">
                       {getModuleName(lesson.module_id)}
                     </TableCell>
@@ -390,10 +408,11 @@ export default function LessonsManager() {
                         </Button>
                       </div>
                     </TableCell>
-                  </TableRow>
+                  </SortableTableRow>
                 ))}
               </TableBody>
             </Table>
+            </SortableList>
           </div>
         )}
 

@@ -31,6 +31,8 @@ import {
 import { MediaUploader } from "@/components/plataforma/MediaUploader";
 import { Plus, Pencil, Trash2, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
+import { SortableList, SortableTableRow } from "@/components/admin/SortableRows";
+import { proximaPosicaoNoBanco, useReordenar } from "@/hooks/useOrdemAdmin";
 
 interface Course {
   id: string;
@@ -99,9 +101,14 @@ export default function ModulesManager() {
     },
   });
 
+  const reordenar = useReordenar("course_modules", ["admin-modules", selectedCourseFilter], ["admin-modules", "admin-modules-select"]);
+
   const createMutation = useMutation({
     mutationFn: async (data: ModuleFormData) => {
-      const { error } = await supabase.from("course_modules").insert([data]);
+      const display_order = await proximaPosicaoNoBanco("course_modules", { coluna: "course_id", id: data.course_id });
+      const { error } = await supabase
+        .from("course_modules")
+        .insert([{ ...data, display_order }]);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -240,9 +247,20 @@ export default function ModulesManager() {
           </div>
         ) : (
           <div className="border rounded-lg">
+            {selectedCourseFilter === "all" && (
+              <p className="border-b px-4 py-2 text-sm text-muted-foreground">
+                Escolha um curso no filtro para arrastar e organizar os módulos.
+              </p>
+            )}
+            <SortableList
+              ids={modules.map((item) => item.id)}
+              onReorder={(de, para) => reordenar(modules, de, para)}
+              disabled={selectedCourseFilter === "all"}
+            >
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-12" />
                   <TableHead>Curso</TableHead>
                   <TableHead>Título</TableHead>
                   <TableHead>Descrição</TableHead>
@@ -252,7 +270,7 @@ export default function ModulesManager() {
               </TableHeader>
               <TableBody>
                 {modules.map((module) => (
-                  <TableRow key={module.id}>
+                  <SortableTableRow key={module.id} id={module.id}>
                     <TableCell className="text-muted-foreground">
                       {getCourseName(module.course_id)}
                     </TableCell>
@@ -295,10 +313,11 @@ export default function ModulesManager() {
                         </Button>
                       </div>
                     </TableCell>
-                  </TableRow>
+                  </SortableTableRow>
                 ))}
               </TableBody>
             </Table>
+            </SortableList>
           </div>
         )}
 
