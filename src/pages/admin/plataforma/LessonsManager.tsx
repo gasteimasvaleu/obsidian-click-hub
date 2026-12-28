@@ -35,6 +35,7 @@ import { Plus, Pencil, Trash2, Eye, EyeOff, Clock, Check } from "lucide-react";
 import { toast } from "sonner";
 import { SortableList, SortableTableRow } from "@/components/admin/SortableRows";
 import { proximaPosicaoNoBanco, useReordenar } from "@/hooks/useOrdemAdmin";
+import { idsDoFiltro, ordenarPorGrupo } from "@/lib/admin/filtro";
 
 // Helper functions for video URL parsing
 const extractVideoId = (url: string): { type: "youtube" | "vimeo"; id: string } | null => {
@@ -149,25 +150,36 @@ export default function LessonsManager() {
     },
   });
 
-  const { data: lessons, isLoading } = useQuery({
-    queryKey: ["admin-lessons", selectedModule],
+  // Com um curso escolhido e "Todos os módulos", valem só os módulos desse curso.
+  const cursoFiltrado = selectedCourse !== "all";
+  const filtroModulos = idsDoFiltro(selectedModule, cursoFiltrado, modules);
+  const aguardandoModulos = selectedModule === "all" && cursoFiltrado && !modules;
+  const lessonsKey = ["admin-lessons", selectedModule, selectedCourse, filtroModulos?.join(",") ?? "all"];
+
+  const { data: lessons, isLoading: isLoadingLessons } = useQuery({
+    queryKey: lessonsKey,
+    enabled: !aguardandoModulos,
     queryFn: async () => {
+      if (filtroModulos && filtroModulos.length === 0) return [] as ModuleLesson[];
+
       let query = supabase
         .from("module_lessons")
         .select("*")
         .order("display_order");
 
-      if (selectedModule !== "all") {
-        query = query.eq("module_id", selectedModule);
+      if (filtroModulos) {
+        query = query.in("module_id", filtroModulos);
       }
 
       const { data, error } = await query;
       if (error) throw error;
-      return data as ModuleLesson[];
+      const aulas = data as ModuleLesson[];
+      return filtroModulos ? ordenarPorGrupo(aulas, filtroModulos, (aula) => aula.module_id) : aulas;
     },
   });
+  const isLoading = isLoadingLessons || aguardandoModulos;
 
-  const reordenar = useReordenar("module_lessons", ["admin-lessons", selectedModule], ["admin-lessons", "admin-lessons-select"]);
+  const reordenar = useReordenar("module_lessons", lessonsKey, ["admin-lessons", "admin-lessons-select"]);
 
   const createMutation = useMutation({
     mutationFn: async (data: LessonFormData) => {

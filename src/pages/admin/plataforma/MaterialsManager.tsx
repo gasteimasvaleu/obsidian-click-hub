@@ -31,6 +31,7 @@ import { Plus, Trash2, FileText, Download } from "lucide-react";
 import { toast } from "sonner";
 import { SortableList, SortableTableRow } from "@/components/admin/SortableRows";
 import { proximaPosicaoNoBanco, useReordenar } from "@/hooks/useOrdemAdmin";
+import { idsDoFiltro, ordenarPorGrupo } from "@/lib/admin/filtro";
 
 interface Course {
   id: string;
@@ -108,43 +109,63 @@ export default function MaterialsManager() {
     },
   });
 
+  // Os filtros valem em cascata: curso → módulo → aula.
+  const cursoFiltrado = selectedCourse !== "all";
+  const filtroModulos = idsDoFiltro(selectedModule, cursoFiltrado, modules);
+  const aguardandoModulos = selectedModule === "all" && cursoFiltrado && !modules;
+
   const { data: lessons } = useQuery({
-    queryKey: ["admin-lessons-select", selectedModule],
+    queryKey: ["admin-lessons-select", selectedModule, selectedCourse, filtroModulos?.join(",") ?? "all"],
+    enabled: !aguardandoModulos,
     queryFn: async () => {
+      if (filtroModulos && filtroModulos.length === 0) return [] as ModuleLesson[];
+
       let query = supabase
         .from("module_lessons")
-        .select("id, module_id, title")
+        .select("id, module_id, title, display_order")
         .order("display_order");
 
-      if (selectedModule !== "all") {
-        query = query.eq("module_id", selectedModule);
+      if (filtroModulos) {
+        query = query.in("module_id", filtroModulos);
       }
 
       const { data, error } = await query;
       if (error) throw error;
-      return data as ModuleLesson[];
+      return filtroModulos
+        ? ordenarPorGrupo(data, filtroModulos, (aula) => aula.module_id)
+        : (data as ModuleLesson[]);
     },
   });
 
-  const { data: materials, isLoading } = useQuery({
-    queryKey: ["admin-materials", selectedLesson],
+  const aulasFiltradas = cursoFiltrado || selectedModule !== "all";
+  const filtroAulas = idsDoFiltro(selectedLesson, aulasFiltradas, lessons);
+  const aguardandoAulas = selectedLesson === "all" && aulasFiltradas && !lessons;
+  const materialsKey = ["admin-materials", selectedLesson, selectedModule, selectedCourse, filtroAulas?.join(",") ?? "all"];
+
+  const { data: materials, isLoading: isLoadingMaterials } = useQuery({
+    queryKey: materialsKey,
+    enabled: !aguardandoAulas,
     queryFn: async () => {
+      if (filtroAulas && filtroAulas.length === 0) return [] as LessonMaterial[];
+
       let query = supabase
         .from("lesson_materials")
         .select("*")
         .order("display_order");
 
-      if (selectedLesson !== "all") {
-        query = query.eq("lesson_id", selectedLesson);
+      if (filtroAulas) {
+        query = query.in("lesson_id", filtroAulas);
       }
 
       const { data, error } = await query;
       if (error) throw error;
-      return data as LessonMaterial[];
+      const lista = data as LessonMaterial[];
+      return filtroAulas ? ordenarPorGrupo(lista, filtroAulas, (m) => m.lesson_id) : lista;
     },
   });
+  const isLoading = isLoadingMaterials || aguardandoAulas;
 
-  const reordenar = useReordenar("lesson_materials", ["admin-materials", selectedLesson], ["admin-materials"]);
+  const reordenar = useReordenar("lesson_materials", materialsKey, ["admin-materials"]);
 
   const createMutation = useMutation({
     mutationFn: async (data: MaterialFormData) => {
