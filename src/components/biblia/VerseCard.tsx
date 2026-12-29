@@ -21,11 +21,13 @@ interface VerseCardProps {
     theological_comment?: string | null;
   };
   bookName: string;
+  /** Card tone of the book's group, from bookTone(). */
+  tone: string;
   chapterNumber: number;
   isFavorite: boolean;
 }
 
-export default function VerseCard({ verse, bookName, chapterNumber, isFavorite }: VerseCardProps) {
+export default function VerseCard({ verse, bookName, tone, chapterNumber, isFavorite }: VerseCardProps) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [showNoteDialog, setShowNoteDialog] = useState(false);
@@ -156,20 +158,15 @@ export default function VerseCard({ verse, bookName, chapterNumber, isFavorite }
       <GlassCard 
         className={`p-4 ${isFavorite ? 'bg-yellow-500/5 border-yellow-400/30' : ''}`}
       >
-        <div className="flex flex-col sm:flex-row gap-4">
-          <div className="flex-shrink-0">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
-              <span className="text-foreground font-bold">{verse.verse_number}</span>
-            </div>
-          </div>
-
-          <div className="flex-1">
-            <p className="text-foreground text-lg mb-3">{verse.text}</p>
-            <p className="text-muted-foreground text-sm mb-3">{reference}</p>
-          </div>
+        <div className="flex items-center gap-3">
+          <span aria-hidden className={`aura-card aura-number ${tone} flex h-11 min-w-11 flex-shrink-0 items-center justify-center rounded-2xl px-1.5 text-lg font-extrabold leading-none tabular-nums text-white`}>
+            {verse.verse_number}
+          </span>
+          <p className="text-sm font-semibold text-muted-foreground">{reference}</p>
         </div>
+        <p className="mt-3 text-lg text-foreground">{verse.text}</p>
 
-        <div className="mt-3 flex w-full divide-x divide-border overflow-hidden rounded-full border border-border bg-card/60 text-foreground">
+        <div className="mt-4 flex w-full divide-x divide-border overflow-hidden rounded-full border border-border bg-card/60 text-foreground">
           <button type="button" onClick={handleCopy} aria-label="Copiar" title="Copiar" className="flex-1 h-11 flex items-center justify-center transition-colors hover:bg-primary/10 hover:text-primary disabled:opacity-60">
             <Icon3D name="acao-copiar" className="size-6" />
           </button>

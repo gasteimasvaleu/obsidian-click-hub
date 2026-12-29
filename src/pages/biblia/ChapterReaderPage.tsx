@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { FuturisticNavbar } from "@/components/FuturisticNavbar";
 import VerseCard from "@/components/biblia/VerseCard";
-import { GlassCard } from "@/components/GlassCard";
+import { bookTone } from "@/lib/cardTones";
 
 const VERSES_PER_PAGE = 15;
 
@@ -95,6 +95,7 @@ export default function ChapterReaderPage() {
               key={verse.id}
               verse={verse}
               bookName={book?.name || ''}
+              tone={bookTone(book?.category)}
               chapterNumber={parseInt(chapterNumber!)}
               isFavorite={favorites?.includes(verse.id) || false}
             />

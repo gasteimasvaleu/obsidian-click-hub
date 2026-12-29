@@ -20,3 +20,20 @@ export const cardTone = (index: number): string => CARD_TONES[index % CARD_TONES
 const GAME_TONES = CARD_TONES.filter((tone) => tone !== "glow-vivid-purple");
 
 export const gameTone = (index: number): string => GAME_TONES[index % GAME_TONES.length];
+
+/** One tone per group of Bible books (bible_books.category). The book pictures avoid their group's tone. */
+const BOOK_TONES: Record<string, string> = {
+  pentateuco: "glow-vivid-purple",
+  historicos: "glow-lime",
+  poeticos: "glow-hot-pink",
+  profetas_maiores: "glow-vivid-blue",
+  profetas_menores: "glow-orange",
+  deuterocanonicos: "glow-cyan",
+  evangelhos: "glow-vivid-red",
+  historico: "glow-vivid-purple",
+  cartas_paulo: "glow-vivid-blue",
+  cartas_gerais: "glow-lime",
+  profetico: "glow-hot-pink",
+};
+
+export const bookTone = (category?: string | null): string => BOOK_TONES[category ?? ""] ?? "glow-vivid-purple";

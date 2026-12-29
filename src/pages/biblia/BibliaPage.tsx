@@ -1,6 +1,7 @@
 import { SPLIT_BAR } from "@/components/ui/bubble-section";
 import { PageContainer } from "@/components/layout/Page";
 import { getBookIllustration } from "@/data/bookIllustrations";
+import { bookTone } from "@/lib/cardTones";
 import { SectionHeader } from "@/components/plataforma/CourseCarousel";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -40,22 +41,21 @@ export default function BibliaPage() {
     );
   };
 
-  // One card tone per group. The pictures avoid the tone of their own group.
   const categories = {
     antigo: [
-      { name: 'Pentateuco', filter: 'pentateuco', tone: 'glow-vivid-purple' },
-      { name: 'Históricos', filter: 'historicos', tone: 'glow-lime' },
-      { name: 'Poéticos', filter: 'poeticos', tone: 'glow-hot-pink' },
-      { name: 'Profetas Maiores', filter: 'profetas_maiores', tone: 'glow-vivid-blue' },
-      { name: 'Profetas Menores', filter: 'profetas_menores', tone: 'glow-orange' },
-      { name: 'Deuterocanônicos', filter: 'deuterocanonicos', tone: 'glow-cyan' }
+      { name: 'Pentateuco', filter: 'pentateuco' },
+      { name: 'Históricos', filter: 'historicos' },
+      { name: 'Poéticos', filter: 'poeticos' },
+      { name: 'Profetas Maiores', filter: 'profetas_maiores' },
+      { name: 'Profetas Menores', filter: 'profetas_menores' },
+      { name: 'Deuterocanônicos', filter: 'deuterocanonicos' }
     ],
     novo: [
-      { name: 'Evangelhos', filter: 'evangelhos', tone: 'glow-vivid-red' },
-      { name: 'Históricos', filter: 'historico', tone: 'glow-vivid-purple' },
-      { name: 'Cartas Paulinas', filter: 'cartas_paulo', tone: 'glow-vivid-blue' },
-      { name: 'Cartas Gerais', filter: 'cartas_gerais', tone: 'glow-lime' },
-      { name: 'Profético', filter: 'profetico', tone: 'glow-hot-pink' }
+      { name: 'Evangelhos', filter: 'evangelhos' },
+      { name: 'Históricos', filter: 'historico' },
+      { name: 'Cartas Paulinas', filter: 'cartas_paulo' },
+      { name: 'Cartas Gerais', filter: 'cartas_gerais' },
+      { name: 'Profético', filter: 'profetico' }
     ]
   };
 
@@ -152,7 +152,7 @@ export default function BibliaPage() {
                       <BookCard
                         key={book.id}
                         book={book}
-                        tone={category.tone}
+                        tone={bookTone(category.filter)}
                         wide={i === categoryBooks.length - 1 && i % 2 === 0}
                       />
                     ))}
@@ -175,7 +175,7 @@ export default function BibliaPage() {
                       <BookCard
                         key={book.id}
                         book={book}
-                        tone={category.tone}
+                        tone={bookTone(category.filter)}
                         wide={i === categoryBooks.length - 1 && i % 2 === 0}
                       />
                     ))}
