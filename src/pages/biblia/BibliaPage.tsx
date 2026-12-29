@@ -40,62 +40,51 @@ export default function BibliaPage() {
     );
   };
 
+  // One card tone per group. The pictures avoid the tone of their own group.
   const categories = {
     antigo: [
-      { name: 'Pentateuco', filter: 'pentateuco' },
-      { name: 'Históricos', filter: 'historicos' },
-      { name: 'Poéticos', filter: 'poeticos' },
-      { name: 'Profetas Maiores', filter: 'profetas_maiores' },
-      { name: 'Profetas Menores', filter: 'profetas_menores' },
-      { name: 'Deuterocanônicos', filter: 'deuterocanonicos' }
+      { name: 'Pentateuco', filter: 'pentateuco', tone: 'glow-vivid-purple' },
+      { name: 'Históricos', filter: 'historicos', tone: 'glow-lime' },
+      { name: 'Poéticos', filter: 'poeticos', tone: 'glow-hot-pink' },
+      { name: 'Profetas Maiores', filter: 'profetas_maiores', tone: 'glow-vivid-blue' },
+      { name: 'Profetas Menores', filter: 'profetas_menores', tone: 'glow-orange' },
+      { name: 'Deuterocanônicos', filter: 'deuterocanonicos', tone: 'glow-cyan' }
     ],
     novo: [
-      { name: 'Evangelhos', filter: 'evangelhos' },
-      { name: 'Históricos', filter: 'historico' },
-      { name: 'Cartas Paulinas', filter: 'cartas_paulo' },
-      { name: 'Cartas Gerais', filter: 'cartas_gerais' },
-      { name: 'Profético', filter: 'profetico' }
+      { name: 'Evangelhos', filter: 'evangelhos', tone: 'glow-vivid-red' },
+      { name: 'Históricos', filter: 'historico', tone: 'glow-vivid-purple' },
+      { name: 'Cartas Paulinas', filter: 'cartas_paulo', tone: 'glow-vivid-blue' },
+      { name: 'Cartas Gerais', filter: 'cartas_gerais', tone: 'glow-lime' },
+      { name: 'Profético', filter: 'profetico', tone: 'glow-hot-pink' }
     ]
   };
 
-  const GRADIENT_PALETTE = [
-    'from-blue-500 to-purple-500',
-    'from-purple-500 to-pink-500',
-    'from-yellow-400 to-orange-500',
-    'from-red-500 to-pink-500',
-    'from-lime-400 to-green-500',
-    'from-green-500 to-cyan-500',
-    'from-pink-500 to-red-500',
-    'from-indigo-500 to-blue-500'
-  ];
-
-  const BookCard = ({ book, index }: { book: any; index: number }) => (
-    <GlassCard
-      hoverable
-      pressable
-      onClick={() => navigate(`/biblia/${book.id}`)}
-      className="p-4 cursor-pointer"
-    >
-      <div className="flex items-center gap-3">
-        {getBookIllustration(book.name) ? (
-          <img
-            src={getBookIllustration(book.name)}
-            alt=""
-            loading="lazy"
-            className="h-14 w-14 flex-shrink-0 object-contain"
-          />
-        ) : (
-          <div className={`p-3 rounded-lg bg-gradient-to-br ${GRADIENT_PALETTE[index % GRADIENT_PALETTE.length]}`}>
-            <Icon3D name="biblia" className="size-8" />
-          </div>
-        )}
-        <div>
-          <h3 className="text-[1.0625rem] font-bold leading-snug text-foreground">{book.name}</h3>
-          <p className="text-muted-foreground text-base">{book.chapters_count} capítulos</p>
+  // On phones the last book of an odd group takes the whole row, at the same height.
+  const BookCard = ({ book, tone, wide }: { book: any; tone: string; wide: boolean }) => {
+    const picture = getBookIllustration(book.name);
+    return (
+      <GlassCard
+        hoverable
+        pressable
+        onClick={() => navigate(`/biblia/${book.id}`)}
+        className={`aura-card aura-book ${tone} ${wide ? "max-md:col-span-2" : ""} flex cursor-pointer flex-col border-0 p-0 text-white`}
+      >
+        <div className={`flex aspect-[6/5] min-h-0 items-end justify-center px-3 pt-3 ${wide ? "max-md:aspect-[62/25]" : ""}`}>
+          {picture ? (
+            <img src={picture} alt="" loading="lazy" className="h-full w-full object-contain object-bottom" />
+          ) : (
+            <Icon3D name="biblia" className="mb-4 size-20" />
+          )}
         </div>
-      </div>
-    </GlassCard>
-  );
+        <div className="book-label flex flex-1 flex-col items-center justify-center px-2 py-2.5 text-center">
+          <h3 className="text-balance text-[0.9375rem] font-bold leading-tight">{book.name}</h3>
+          <p className="mt-0.5 text-xs">
+            {book.chapters_count} {book.chapters_count === 1 ? "capítulo" : "capítulos"}
+          </p>
+        </div>
+      </GlassCard>
+    );
+  };
 
   if (isLoading) {
     return (
@@ -158,8 +147,15 @@ export default function BibliaPage() {
               return (
                 <div key={category.filter} className="mb-8">
                   <SectionHeader title={category.name} className="mb-4" />
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {categoryBooks.map((book, idx) => <BookCard key={book.id} book={book} index={idx} />)}
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                    {categoryBooks.map((book, i) => (
+                      <BookCard
+                        key={book.id}
+                        book={book}
+                        tone={category.tone}
+                        wide={i === categoryBooks.length - 1 && i % 2 === 0}
+                      />
+                    ))}
                   </div>
                 </div>
               );
@@ -174,8 +170,15 @@ export default function BibliaPage() {
               return (
                 <div key={category.filter} className="mb-8">
                   <SectionHeader title={category.name} className="mb-4" />
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {categoryBooks.map((book, idx) => <BookCard key={book.id} book={book} index={idx} />)}
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                    {categoryBooks.map((book, i) => (
+                      <BookCard
+                        key={book.id}
+                        book={book}
+                        tone={category.tone}
+                        wide={i === categoryBooks.length - 1 && i % 2 === 0}
+                      />
+                    ))}
                   </div>
                 </div>
               );
