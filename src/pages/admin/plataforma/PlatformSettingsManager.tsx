@@ -189,7 +189,7 @@ export default function PlatformSettingsManager() {
                     }
                     dimensions="2560x1440"
                     aspectRatio={2560 / 1440}
-                    maxSizeMB={5}
+                    maxSizeMB={50}
                   />
                   <MediaUploader
                     label="Banner Mobile"
@@ -204,7 +204,7 @@ export default function PlatformSettingsManager() {
                     }
                     dimensions="1080x1920"
                     aspectRatio={1080 / 1920}
-                    maxSizeMB={5}
+                    maxSizeMB={50}
                   />
                 </div>
               )}

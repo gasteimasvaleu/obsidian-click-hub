@@ -406,7 +406,7 @@ export default function ModulesManager() {
                   onRemove={() => setFormData({ ...formData, thumbnail: null })}
                   dimensions="300x580"
                   aspectRatio={300 / 580}
-                  maxSizeMB={5}
+                  maxSizeMB={50}
                 />
               </div>
 
@@ -426,7 +426,7 @@ export default function ModulesManager() {
                     }
                     dimensions="1440x730"
                     aspectRatio={1440 / 730}
-                    maxSizeMB={5}
+                    maxSizeMB={50}
                   />
                   <MediaUploader
                     label="Banner Mobile"
@@ -441,7 +441,7 @@ export default function ModulesManager() {
                     }
                     dimensions="300x580"
                     aspectRatio={300 / 580}
-                    maxSizeMB={5}
+                    maxSizeMB={50}
                   />
                 </div>
               </div>

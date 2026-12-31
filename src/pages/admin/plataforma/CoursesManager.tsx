@@ -339,7 +339,7 @@ export default function CoursesManager() {
                   onRemove={() => setFormData({ ...formData, thumbnail: null })}
                   dimensions="1080x1920"
                   aspectRatio={300 / 580}
-                  maxSizeMB={5}
+                  maxSizeMB={50}
                 />
               </div>
 
@@ -362,7 +362,7 @@ export default function CoursesManager() {
                     }
                     dimensions="1920x1080"
                     aspectRatio={1440 / 730}
-                    maxSizeMB={5}
+                    maxSizeMB={50}
                   />
                   <MediaUploader
                     label="Imagem Mobile"
@@ -377,7 +377,7 @@ export default function CoursesManager() {
                     }
                     dimensions="1080x1920"
                     aspectRatio={1080 / 1920}
-                    maxSizeMB={5}
+                    maxSizeMB={50}
                   />
                 </div>
               </div>
@@ -433,7 +433,7 @@ export default function CoursesManager() {
                       }
                       dimensions="2560x1440"
                       aspectRatio={2560 / 1440}
-                      maxSizeMB={5}
+                      maxSizeMB={50}
                     />
                     <MediaUploader
                       label="Banner Mobile"
@@ -448,7 +448,7 @@ export default function CoursesManager() {
                       }
                       dimensions="1080x1920"
                       aspectRatio={1080 / 1920}
-                      maxSizeMB={5}
+                      maxSizeMB={50}
                     />
                   </div>
                 </div>

@@ -600,7 +600,7 @@ export default function LessonsManager() {
                   onRemove={() => setFormData({ ...formData, thumbnail: null })}
                   dimensions="1440x730"
                   aspectRatio={1440 / 730}
-                  maxSizeMB={5}
+                  maxSizeMB={50}
                 />
               </div>
 
