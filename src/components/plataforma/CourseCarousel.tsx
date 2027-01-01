@@ -120,7 +120,12 @@ export function CourseCarousel({
                         decoding="async"
                         src={thumbFor(item)!}
                         alt={stripEmoji(item.title)}
-                        className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                        className={cn(
+                          "w-full h-full",
+                          stripEmoji(item.title).trim().startsWith("Grandes Aventuras da Bíblia")
+                            ? "object-contain object-center"
+                            : "object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                        )}
                       />
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-primary/30 to-secondary/30 flex items-center justify-center">
